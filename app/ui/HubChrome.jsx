@@ -35,7 +35,7 @@ export function HubHeader() {
         </div>
         <div className="flex flex-wrap items-center gap-gutter-sm">
           <button
-            className="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg hover:bg-light-surface-container transition-colors"
+            className="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors"
             data-back-experience=""
             type="button"
           >
@@ -49,7 +49,7 @@ export function HubHeader() {
           </button>
           <button
             aria-label="Tìm kiếm"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"
             data-open-search=""
             type="button"
           >

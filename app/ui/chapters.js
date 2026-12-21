@@ -1,129 +1,157 @@
-// Keep the Stitch document in normal flow. Resolve stops at gesture time so
-// changing the window size or font size never makes a chapter unreachable.
-function chapterStops(intro, hub) {
-  const header = intro.querySelector("header").offsetHeight;
-  const top = header + 16;
-  const room = innerHeight - top - 16;
-  const hero = intro.querySelector("#exp-hero");
-  const stops = [{ y: 0, section: hero }];
-  function range(section, from, to) {
-    stops.push({ y: from, section });
-    const distance = to - from;
-    const pages = Math.ceil(distance / Math.max(150, room * 0.82));
-    for (let i = 1; i <= pages; i++)
-      stops.push({ y: from + (distance * i) / pages, section });
-  }
-  const heroEnd = hero.getBoundingClientRect().bottom + scrollY - innerHeight;
-  if (heroEnd > header + 24)
-    range(hero, Math.min(heroEnd, room * 0.75), heroEnd);
-  for (const section of intro.querySelectorAll("article")) {
-    const rect = section.getBoundingClientRect();
-    const start = rect.top + scrollY - top;
-    if (rect.height > room) range(section, start, start + rect.height - room);
-    else stops.push({ y: start - (room - rect.height) / 2, section });
-  }
-  stops.push({ y: hub.getBoundingClientRect().top + scrollY });
-  return stops;
-}
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export function chapterWheel(lenis) {
-  const intro = document.getElementById("uth-experience");
-  const hub = document.getElementById("uth-hub");
-  if (!intro || !hub) return;
-  let delta = 0,
-    lastWheel = 0,
-    lastStep = -Infinity,
-    active = null;
+// One sticky stage follows real scroll position, including touch, keyboard
+// and scrollbar input. There is no wheel handler or scroll snapping.
+export function createStory(root) {
+  const stage = root.querySelector(".story-stage");
+  const sections = [...stage.querySelectorAll("section,article")];
+  const travel = sections.length - 1 + 0.25;
+  const progressBar = stage.querySelector(".story-progress");
+  root.style.setProperty("--travel", travel * 82 + "svh");
+  root.dataset.story = "";
 
-  function cancel() {
-    active?.skipTransition();
-    active = null;
-  }
+  const frames = sections.map((section) => {
+    const photo = section.querySelector(".story-photo");
+    const copy = section.querySelector(".story-copy");
+    const image = photo.querySelector("img");
+    const link = stage.querySelector(
+      'header nav a[href="#' + section.id + '"]',
+    );
+    const title = copy.querySelector("h1,h2");
+    section.inert = true;
+    gsap.set([copy, photo], { autoAlpha: 0 });
+    return { section, photo, copy, title, image, link, tween: null };
+  });
+  let current = -1;
 
-  function move(from, to) {
-    // Cross-fade the two scroll positions, with independent timing for copy.
-    // Never snapshot a tall chapter while the reader is paging through it.
-    if (
-      !document.startViewTransition ||
-      !from ||
-      !to.section ||
-      from === to.section
-    ) {
-      lenis.scrollTo(to.y, { duration: 0.72, easing: (t) => 1 - (1 - t) ** 4 });
+  // Finish the dissolve even if scrolling stops at a boundary. Never leave
+  // two sets of faces or text superimposed while the visitor is reading.
+  function show(index, instant) {
+    if (current === index) return;
+    const direction = index > current ? 1 : -1;
+    const prev = frames[current];
+    const next = frames[index];
+    if (prev) {
+      prev.section.inert = true;
+      prev.link?.removeAttribute("aria-current");
+      prev.tween?.kill();
+      prev.tween = gsap
+        .timeline()
+        .to(
+          prev.copy,
+          {
+            autoAlpha: 0,
+            y: direction * -18,
+            duration: instant ? 0 : 0.16,
+            ease: "power1.in",
+          },
+          0,
+        )
+        .to(
+          prev.photo,
+          { autoAlpha: 0, duration: instant ? 0 : 0.64, ease: "power2.inOut" },
+          0,
+        );
+    }
+    current = index;
+    next.section.inert = false;
+    next.link?.setAttribute("aria-current", "step");
+    next.tween?.kill();
+    if (instant) {
+      gsap.set([next.copy, next.photo], { autoAlpha: 1 });
+      gsap.set([next.copy, next.title], { y: 0 });
       return;
     }
-    function copy(section) {
-      return (
-        section.querySelector("h1")?.closest(".grid") ??
-        section.querySelector("h2").parentElement
+    next.tween = gsap
+      .timeline()
+      .to(next.photo, { autoAlpha: 1, duration: 0.64, ease: "power2.inOut" }, 0)
+      .fromTo(
+        next.copy,
+        { autoAlpha: 0, y: direction * 26 },
+        { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        0.16,
+      )
+      .fromTo(
+        next.title,
+        { y: direction * 12 },
+        { y: 0, duration: 0.5, ease: "power3.out" },
+        0.16,
       );
-    }
-    const outgoing = copy(from);
-    const incoming = copy(to.section);
-    const root = document.documentElement;
-    root.dataset.turning = "";
-    outgoing.style.viewTransitionName = "uth-out";
-    const change = document.startViewTransition(() => {
-      outgoing.style.viewTransitionName = "";
-      if (active !== change) return;
-      lenis.scrollTo(to.y, { immediate: true });
-      incoming.style.viewTransitionName = "uth-in";
-    });
-    active = change;
-    change.finished.finally(() => {
-      outgoing.style.viewTransitionName = "";
-      incoming.style.viewTransitionName = "";
-      delete root.dataset.turning;
-      if (active === change) active = null;
-    });
+    const mark = next.photo.querySelector(".story-mark");
+    if (mark)
+      next.tween.fromTo(
+        mark.querySelectorAll("path"),
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        {
+          strokeDashoffset: 0,
+          duration: 1.08,
+          stagger: 0.14,
+          ease: "power2.inOut",
+        },
+        0.1,
+      );
   }
 
-  function wheel({ event, deltaX, deltaY }) {
-    if (
-      event.type !== "wheel" ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      Math.abs(deltaX) > Math.abs(deltaY) ||
-      !deltaY ||
-      event.target.closest?.("[data-lenis-prevent],input,textarea,select") ||
-      !intro.offsetWidth
-    )
-      return true;
-    if (document.querySelector("dialog[open]")) return false;
-    const now = performance.now();
-    const rest = now - lastWheel;
-    lastWheel = now;
-    if (rest > 160 || delta * deltaY < 0) delta = 0;
-    const inFlight =
-      active ||
-      now - lastStep < 660 ||
-      (rest < 100 && now - lastStep < 1050 && Math.abs(deltaY) < 35);
-    const hubTop = hub.getBoundingClientRect().top;
-    if (!inFlight && hubTop <= 2 && (deltaY > 0 || hubTop < -2)) return true;
-    if (!event.cancelable) return false;
-    event.preventDefault();
-    if (inFlight) return false;
-    delta += deltaY;
-    if (Math.abs(delta) < 32) return false;
-    const stops = chapterStops(intro, hub);
-    const from = stops.find((s) => Math.abs(s.y - scrollY) < 6);
-    const to =
-      delta > 0
-        ? stops.find((s) => s.y > scrollY + 6)
-        : stops.reverse().find((s) => s.y < scrollY - 6);
-    delta = 0;
-    if (to) {
-      lastStep = now;
-      move(from?.section, to);
+  function render(progress, instant = false) {
+    const time = progress * travel;
+    // A small dead zone keeps trackpad inertia from toggling the same title.
+    const index = Math.min(Math.round(time), frames.length - 1);
+    if (current < 0 || instant || Math.abs(time - current) > 0.53)
+      show(index, instant);
+    for (
+      let i = Math.max(0, current - 1);
+      i <= Math.min(current + 1, frames.length - 1);
+      i++
+    ) {
+      const frame = frames[i];
+      const t = gsap.utils.clamp(0, 1, (time - i + 1) / 2);
+      const zoom = i % 2 ? t : 1 - t;
+      const amount = frame.section.id === "topic-04" ? 0.03 : 0.115;
+      frame.image.style.transform = "scale(" + (1 + amount * zoom) + ")";
     }
-    return false;
+    progressBar.style.transform = "scaleX(" + progress + ")";
   }
-  function position(section) {
-    if (!intro.contains(section) || !section.matches("article")) return section;
-    return (
-      chapterStops(intro, hub).find((stop) => stop.section === section)?.y ??
-      section
-    );
-  }
-  return { wheel, cancel, position };
+  const distance = () => root.offsetHeight - stage.offsetHeight;
+  const trigger = ScrollTrigger.create({
+    trigger: root,
+    start: "top top",
+    end: () => "+=" + distance(),
+    onUpdate: (self) => render(self.progress),
+    onRefresh: (self) => render(self.progress, true),
+  });
+  render(trigger.progress, true);
+  return {
+    position(el) {
+      const index = sections.indexOf(el);
+      if (index < 0) return;
+      return (
+        root.getBoundingClientRect().top +
+        scrollY +
+        (distance() * index) / travel
+      );
+    },
+    destroy() {
+      trigger.kill();
+      delete root.dataset.story;
+      root.style.removeProperty("--travel");
+      progressBar.style.removeProperty("transform");
+      for (const {
+        section,
+        copy,
+        photo,
+        image,
+        link,
+        title,
+        tween,
+      } of frames) {
+        section.inert = false;
+        link?.removeAttribute("aria-current");
+        tween?.kill();
+        gsap.set([copy, title, photo, image], {
+          clearProps: "opacity,visibility,transform",
+        });
+      }
+    },
+  };
 }

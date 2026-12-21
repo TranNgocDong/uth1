@@ -3,7 +3,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { chapterWheel } from "./chapters";
+import { createStory } from "./chapters";
 import Lenis from "lenis";
 import { useRef } from "react";
 import { ArrowUp } from "lucide-react";
@@ -46,27 +46,26 @@ export default function Motion() {
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      let lenis, transition, step;
+      let lenis, transition, story;
       const curtain = document.querySelector("#hub-transition-curtain");
       media.add(
         "(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
         () => {
           const instance = new Lenis({
-            virtualScroll: (input) => (transition ? false : step?.wheel(input)),
+            virtualScroll: () => !transition,
             lerp: 0.12,
             smoothWheel: true,
             syncTouch: false,
             autoRaf: false,
           });
-          step = chapterWheel(instance);
+
           lenis = instance;
           const tick = (t) => instance.raf(t * 1000);
           instance.on("scroll", ScrollTrigger.update);
           gsap.ticker.add(tick);
           return () => {
             gsap.ticker.remove(tick);
-            step?.cancel();
-            step = null;
+
             instance.destroy();
             lenis = null;
           };
@@ -74,111 +73,19 @@ export default function Motion() {
       );
       media.add(
         {
-          desktop: "(min-width:1024px)",
-          mobile: "(max-width:767px)",
+          mobile: "(width < 768px)",
+          roomy:
+            "(min-height:560px) and (min-width:1024px), (min-height:650px) and (min-width:768px), (min-height:535px) and (width < 768px)",
           all: "all",
           reduce,
         },
         ({ conditions: c }) => {
           if (c.reduce) return;
           const small = c.mobile || navigator.hardwareConcurrency <= 4;
-          const isMobile = c.mobile;
-          const hero = document.querySelector(
-            isMobile ? "#m-hero" : "#exp-hero",
+          const intro = document.querySelector(
+            c.mobile ? "#m-experience" : "#uth-experience",
           );
-          if (hero && scrollY < 10 && !location.hash) {
-            const tl = gsap.timeline({
-              defaults: { ease: "power3.out", duration: small ? 0.45 : 0.8 },
-            });
-            tl.from(
-              hero.previousElementSibling,
-              { opacity: 0.5, y: -10, clearProps: "opacity,transform" },
-              0,
-            )
-              .from(
-                hero.querySelector("img"),
-                {
-                  scale: 1.025,
-                  duration: small ? 0.55 : 0.72,
-                  clearProps: "transform",
-                },
-                0,
-              )
-              .from(
-                hero.querySelector("h1"),
-                {
-                  opacity: 0,
-                  y: small ? 14 : 28,
-                  duration: 0.45,
-                  clearProps: "opacity,transform",
-                },
-                0.1,
-              )
-              .from(
-                hero.querySelectorAll("p,a,button"),
-                {
-                  opacity: 0.2,
-                  y: 12,
-                  stagger: 0.04,
-                  clearProps: "opacity,transform",
-                },
-                0.18,
-              );
-          }
-          const chapters = gsap.utils.toArray(
-            (isMobile ? "#m-experience" : "#uth-experience") + " article",
-          );
-
-          chapters.forEach((el) => {
-            const image = el.querySelector("img");
-            const copy = el.querySelectorAll("h2,p");
-            // Nothing is hidden at rest. Replay only as a chapter enters the viewport.
-            const reveal = gsap.timeline({
-              paused: true,
-              defaults: { ease: "power2.out", immediateRender: false },
-            });
-            reveal.fromTo(
-              el,
-              { opacity: 0.24 },
-              { opacity: 1, duration: 0.53, clearProps: "opacity" },
-              0,
-            );
-            if (image)
-              reveal.fromTo(
-                image,
-                { scale: 1.025 },
-                { scale: 1, duration: 0.72, clearProps: "transform" },
-                0,
-              );
-            reveal.fromTo(
-              copy,
-              { opacity: 0, y: small ? 14 : 28 },
-              {
-                opacity: 1,
-                y: 0,
-                stagger: 0.04,
-                duration: 0.45,
-                clearProps: "opacity,transform",
-              },
-              small ? 0.1 : 0.22,
-            );
-            const enter = () => {
-              if (
-                !document.documentElement.hasAttribute("data-turning") &&
-                !transition
-              )
-                reveal.restart();
-            };
-            ScrollTrigger.create({
-              trigger: el,
-              start: "top 99%",
-              end: "bottom 8%",
-              onEnter: enter,
-              onEnterBack: enter,
-              onLeave: () => reveal.progress(1).pause(),
-              onLeaveBack: () => reveal.progress(1).pause(),
-            });
-          });
+          if (intro && c.roomy) story = createStory(intro);
           for (const el of document.querySelectorAll(
             "#uth-hub main section,.detail main>section,footer",
           )) {
@@ -198,13 +105,21 @@ export default function Motion() {
               },
             });
           }
+          return () => {
+            story?.destroy();
+            story = null;
+          };
         },
       );
       const scrollToEl = (el, instant = false) => {
         if (!el) return;
-        step?.cancel();
-        if (lenis)
-          lenis.scrollTo(step?.position(el) ?? el, {
+        const destination = story?.position(el);
+        if (destination !== undefined) {
+          if (lenis) lenis.scrollTo(destination, { immediate: true });
+          else window.scrollTo({ top: destination, behavior: "instant" });
+          ScrollTrigger.update();
+        } else if (lenis)
+          lenis.scrollTo(el, {
             immediate: instant,
             duration: 0.75,
             easing: (t) => 1 - (1 - t) ** 4,
@@ -219,7 +134,7 @@ export default function Motion() {
         if (location.hash) scrollToEl(targetFor(location.hash), true);
       };
       const initial = requestAnimationFrame(restore);
-      const compact = matchMedia("(max-width:767px)");
+      const compact = matchMedia("(width < 768px)");
       compact.addEventListener("change", restore);
       window.addEventListener("hashchange", restore);
       function click(e) {
@@ -240,7 +155,6 @@ export default function Motion() {
         if (!hash) return;
         e.preventDefault();
         if (transition) return;
-        step?.cancel();
         const change = returning || a.hasAttribute("data-launch-hub");
         const go = () => {
           if (returning && path !== "/") {

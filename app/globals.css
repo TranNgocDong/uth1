@@ -1,5 +1,6 @@
 @import "./tokens.css";
 @import "./media.css";
+@import "./story.css";
 :root {
   --paper: #f8f5ed;
   --ink: #07161b;
@@ -27,7 +28,7 @@
     display: none;
   }
 }
-@media (max-width: 389px) {
+@media (max-width: 404px) {
   #uth-hub header.mobile-only {
     gap: 6px;
   }
@@ -158,11 +159,11 @@ a.rounded-full:active {
   padding: 10px 20px;
   @apply text-label-lg;
 }
-.primary,
-.selected,
 #hub-services .chip[aria-pressed="true"] {
   border: 0;
 }
+.primary,
+.selected,
 .chip[aria-pressed="true"],
 .page-number[aria-pressed="true"] {
   color: var(--on);
@@ -425,9 +426,6 @@ a.rounded-full:active {
   }
 }
 @media (max-width: 1150px) {
-  #uth-experience header nav {
-    display: none;
-  }
   .hub-nav > ul {
     font-size: 12px;
   }
@@ -458,7 +456,7 @@ a.rounded-full:active {
     font-size: 54px;
   }
 }
-@media (max-width: 767px) {
+@media (width < 768px) {
   .desktop-only {
     display: none !important;
   }
@@ -553,7 +551,6 @@ a.rounded-full:active {
     letter-spacing: 0;
   }
   #m-hero h1 {
-    font-size: 32px;
     line-height: 1.12;
   }
 }
@@ -563,59 +560,5 @@ a.rounded-full:active {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-
-/* Only desktop chapter steps use these snapshots. The fixed header stays put. */
-@media (prefers-reduced-motion: no-preference) {
-  html[data-turning] #uth-experience header {
-    view-transition-name: uth-bar;
-  }
-  html[data-turning]::view-transition {
-    pointer-events: none;
-  }
-  html[data-turning]::view-transition-old(root) {
-    animation: uth-out 0.53s ease-in-out both;
-  }
-  html[data-turning]::view-transition-new(root) {
-    animation:
-      uth-in 0.53s ease-in-out both,
-      uth-zoom 0.72s ease-out both;
-  }
-  html[data-turning]::view-transition-old(uth-out) {
-    animation: uth-leave 0.31s ease-in both;
-  }
-  html[data-turning]::view-transition-new(uth-in) {
-    animation: uth-enter 0.45s 0.28s ease-out both;
-  }
-  html[data-turning]::view-transition-group(uth-bar) {
-    z-index: 1;
-  }
-}
-@keyframes uth-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes uth-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes uth-zoom {
-  from {
-    transform: scale(1.025);
-  }
-}
-@keyframes uth-leave {
-  to {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
-}
-@keyframes uth-enter {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
   }
 }
