@@ -27,6 +27,14 @@
     display: none;
   }
 }
+@media (max-width: 389px) {
+  #uth-hub header.mobile-only {
+    gap: 6px;
+  }
+  #uth-hub header.mobile-only .font-mono {
+    font-size: 10px;
+  }
+}
 body {
   background: #07161b;
   color: #fcf6e9;
@@ -152,6 +160,9 @@ a.rounded-full:active {
 }
 .primary,
 .selected,
+#hub-services .chip[aria-pressed="true"] {
+  border: 0;
+}
 .chip[aria-pressed="true"],
 .page-number[aria-pressed="true"] {
   color: var(--on);
@@ -171,6 +182,19 @@ a.rounded-full:active {
   height: 36px;
   @apply font-mono text-mono-md;
 }
+#exp-hero {
+  min-height: 100svh;
+}
+#m-hero {
+  min-height: 78svh;
+  min-height: round(down, 78svh, 1px);
+}
+:is(#m-experience, #uth-experience) {
+  min-height: 100svh;
+}
+:is(#m-experience, #uth-experience) article {
+  scroll-margin-top: 88px;
+}
 #hub-news,
 #hub-services,
 #hub-units,
@@ -178,6 +202,28 @@ a.rounded-full:active {
 #hub-footer {
   scroll-margin-top: 144px;
 }
+#m-news {
+  scroll-margin-top: 90px;
+}
+#uth-hub {
+  min-height: 100svh;
+}
+.hub-body {
+  padding: 48px 24px;
+  gap: 64px;
+}
+.hub-nav li > :is(a, button) {
+  padding: 8px 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hub-nav button span {
+  font-size: 16px;
+}
+.hub-nav li > :is(a, button):hover,
+.hub-nav [aria-expanded="true"],
 .detail nav a:hover,
 .results a:hover,
 .choices a {
@@ -373,10 +419,71 @@ a.rounded-full:active {
     text-decoration: underline;
   }
 }
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+@media (max-width: 1150px) {
+  #uth-experience header nav {
+    display: none;
+  }
+  .hub-nav > ul {
+    font-size: 12px;
+  }
+  .hub-nav li > :is(a, button) {
+    padding: 8px 6px;
+  }
+  #uth-hub header.desktop-only > div > div:first-child span.font-mono {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hub-nav > ul {
+    overflow: visible;
+    flex-wrap: wrap;
+    justify-content: start;
+  }
+  #uth-hub header.desktop-only > div > div:last-child {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  #uth-hub header.desktop-only > div > div:first-child > div:last-child {
+    display: none;
+  }
+  #uth-hub header.desktop-only > div {
+    flex-wrap: nowrap;
+  }
+  #uth-experience h1 {
+    font-size: 54px;
+  }
+}
 @media (max-width: 767px) {
+  .desktop-only {
+    display: none !important;
+  }
+  #m-experience header [data-launch-hub] {
+    display: inline-flex;
+    align-items: center;
+  }
+  #m-experience header,
+  .mobile-only header {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  #uth-hub:not(.direct) .hub-body {
+    padding: 0;
+    gap: 0;
+  }
+  .hub-body,
   .detail main {
     padding: 24px 16px;
     gap: 28px;
+  }
+  .direct #hub-news.desktop-only {
+    display: flex !important;
+  }
+  .direct #m-news {
+    display: none;
   }
   .detail header > div,
   .detail nav {
@@ -394,18 +501,24 @@ a.rounded-full:active {
     padding: 9px 12px;
     font-size: 12px;
   }
-  .detail :is(.text-display-md, .text-headline-lg) {
+  .detail :is(.text-display-md, .text-headline-lg),
+  .hub-body .text-headline-lg {
     font-size: 28px;
     line-height: 1.22;
   }
   .detail .p-8 {
     padding: 18px;
   }
-  .detail main {
+  .detail main,
+  .hub-body {
     overflow-wrap: anywhere;
   }
-  .detail .grid > * {
+  .detail .grid > *,
+  .hub-body .grid > * {
     min-width: 0;
+  }
+  .service-card {
+    padding: 12px;
   }
   .partners h2 {
     font-size: 21px;
@@ -415,8 +528,33 @@ a.rounded-full:active {
     width: 32px;
     height: 32px;
   }
+  #hub-transition-curtain :is(#curtain-line, #curtain-kicker) {
+    display: none;
+  }
+  #curtain-title {
+    font-size: 26px;
+  }
   .overlay input {
     font-size: 16px;
+  }
+}
+@media (max-width: 375px) {
+  #m-experience header,
+  #uth-hub header.mobile-only {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  #m-experience header .rounded-full,
+  #uth-hub header.mobile-only .rounded-full {
+    padding-inline: 8px;
+  }
+  #uth-hub header.mobile-only .font-mono {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  #m-hero h1 {
+    font-size: 32px;
+    line-height: 1.12;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -425,5 +563,59 @@ a.rounded-full:active {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Only desktop chapter steps use these snapshots. The fixed header stays put. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-turning] #uth-experience header {
+    view-transition-name: uth-bar;
+  }
+  html[data-turning]::view-transition {
+    pointer-events: none;
+  }
+  html[data-turning]::view-transition-old(root) {
+    animation: uth-out 0.53s ease-in-out both;
+  }
+  html[data-turning]::view-transition-new(root) {
+    animation:
+      uth-in 0.53s ease-in-out both,
+      uth-zoom 0.72s ease-out both;
+  }
+  html[data-turning]::view-transition-old(uth-out) {
+    animation: uth-leave 0.31s ease-in both;
+  }
+  html[data-turning]::view-transition-new(uth-in) {
+    animation: uth-enter 0.45s 0.28s ease-out both;
+  }
+  html[data-turning]::view-transition-group(uth-bar) {
+    z-index: 1;
+  }
+}
+@keyframes uth-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes uth-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes uth-zoom {
+  from {
+    transform: scale(1.025);
+  }
+}
+@keyframes uth-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+@keyframes uth-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
 }

@@ -89,7 +89,7 @@
   --font-title: "Be Vietnam Pro", sans-serif;
   --font-body: "Be Vietnam Pro", sans-serif;
   --font-label: "Be Vietnam Pro", sans-serif;
-  --font-mono: "Spline Sans Mono Variable", sans-serif;
+  --font-mono: "Spline Sans Mono Variable", monospace;
   --text-display-lg: 64px;
   --text-display-lg--line-height: 70px;
   --text-display-lg--letter-spacing: -0.75px;

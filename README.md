@@ -1,43 +1,29 @@
-# Trang chủ UTH
+# UTH · Two Experiences
 
-Website Next.js App Router và Tailwind CSS. Bản này dùng video do người dùng cung cấp, UTH-Tour.mp4, làm mẫu cho phần giới thiệu và cổng thông tin. Các trang chức năng kế thừa bản Stitch trước đó.
+Giao diện Next.js App Router và Tailwind CSS dựa trên màn hình [UTH – Two Experiences trong Stitch](https://stitch.google.com/projects/4434295099933453283). Bản máy tính có chín chủ đề. Bản điện thoại gộp các chủ đề theo mẫu di động. Cả hai đều dẫn đến UTH Hub ngay trên trang chủ.
 
 ## Chạy cục bộ
 
-Dự án đã được thử với Node.js 24. Cài thư viện và khởi động trong thư mục dự án.
+Dùng Node.js 24 và cài các phiên bản trong package-lock.json.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Mở http://localhost:3000. Để thử bản tối ưu, dừng máy chủ dev, chạy `npm run build` và `npm start`. Không cần biến môi trường.
+Mở [localhost](http://localhost:3000). Để kiểm tra bản tối ưu, dừng máy chủ phát triển rồi chạy `npm run build` và `npm start`.
 
-## Điều hướng
+## Giao diện và chuyển động
 
-- `/` có chín cảnh. Cuộn, vuốt, dùng phím mũi tên, Home, End hoặc chọn vạch tiến trình. Nút tam giác chạy lần lượt đến cảnh cuối. Bấm “Bắt đầu” hoặc “UTH Hub” để vào cổng thông tin. Liên kết `/#topic-05` mở thẳng cảnh số 5.
-- `/hub` có tìm kiếm, dịch vụ, bảng tin, liên kết và thông tin liên hệ. Menu ở góc phải cho phép đổi màu, mở phim, đi tới trang tiếng Anh và các nhóm điều hướng của UTH.
-- `/tuyen-sinh`, `/don-vi`, `/tin-tuc` và `/dich-vu` giữ các chức năng chi tiết. Cổng sinh viên và tra cứu văn bằng mở hệ thống bên ngoài. Tư vấn dùng mailto, cần ứng dụng email và thao tác gửi của người dùng. Trang không lưu hồ sơ hay mật khẩu.
+- `app/ui/Intro.jsx` chứa hai mẫu giới thiệu. `app/ui/Hub.jsx`, `HubChrome.jsx`, `Compact.jsx`, `Services.jsx`, `Feeds.jsx` và `Overview.jsx` tạo cổng thông tin. Các biến thiết kế và kiểu dùng chung nằm trong `app/tokens.css` và `app/globals.css`.
+- `app/ui/chapters.js` xác định điểm cuộn theo chiều cao thực của mỗi chủ đề. Máy tính có chuột dùng View Transitions để chuyển mờ giữa hai vị trí cuộn. Lenis hỗ trợ các trình duyệt khác. Trang giữ thao tác cuộn tự nhiên trên thiết bị cảm ứng và trong Hub.
+- `app/ui/Motion.jsx` điều phối GSAP, ScrollTrigger, liên kết theo mục và hiệu ứng mở tròn khi vào hoặc rời Hub. Thời gian chuyển cảnh tham khảo UTH-Tour.mp4. Chế độ giảm chuyển động của hệ điều hành tắt các hiệu ứng này.
+- Dùng `/#topic-05` để mở một chủ đề, `/#uth-hub` để vào Hub trên trang chủ hoặc `/hub` để mở riêng. Các trang chi tiết gồm `/tuyen-sinh`, `/don-vi`, `/tin-tuc` và `/dich-vu`.
 
-## Mã nguồn
+## Nội dung
 
-- `app/ui/Tour.jsx` chứa trình tự cảnh, thời lượng, trạng thái phát, điều khiển và GSAP. Video nền chỉ phát ở cảnh hiện tại, tạm dừng khi ẩn tab hoặc mở hộp thoại. Khi giảm chuyển động, trang dùng ảnh tĩnh.
-- `app/ui/TourHeader.jsx`, `app/ui/PortalSearch.jsx`, `app/ui/TourPortal.jsx` và `app/hub/page.jsx` tạo phần đầu trang và cổng thông tin. `app/ui/Motion.jsx` xử lý hiệu ứng chuyển trang, cuộn trong Hub và trang chức năng. `app/motion.js` xử lý danh sách và banner.
-- `app/tour.css` và `app/tour-portal.css` định dạng giao diện theo video. `app/tokens.css`, `app/globals.css`, `app/media.css` chứa các kiểu dùng chung và trang con.
-- `app/data.json` chứa 7 banner và danh sách liên kết lấy từ https://ut.edu.vn/. Giữ thứ tự liên kết vì menu và nhóm tiện ích dùng vị trí trong danh sách. `app/content.js` chứa menu, dịch vụ, đối tác và địa chỉ. `app/records.js` tập hợp dữ liệu và chỉ mục tìm kiếm. `app/archive.json` bổ sung tin, thông báo theo dạng [tiêu đề, URL]. Tin hiện là bản tĩnh.
-- `app/ui/programs.json` lấy nội dung từ mẫu. Đối chiếu lại mã ngành, tổ hợp, thời lượng, số liệu và liên kết trước khi công bố. Mục Tin nội bộ dùng liên kết Webmail của bản cũ.
+Các liên kết ảnh trong HTML Stitch yêu cầu đăng nhập Google. Ảnh thay thế được lấy từ tư liệu UTH-Hai-Trinh.html, bộ ảnh tin tức trong dự án và [ảnh phòng mô phỏng do UTH cung cấp](https://giaoduc.net.vn/nhieu-du-an-duong-sat-day-nhanh-tien-do-csgddh-chu-trong-dao-tao-nhan-luc-duong-sat-toc-do-cao-post257965.gd). Phim giới thiệu chỉ mở khi người dùng chọn xem.
 
-## Đối chiếu tư liệu
+`app/data.json`, `app/content.js`, `app/records.js` và `app/archive.json` chứa bản lưu tin, danh bạ, banner và liên kết của [trường](https://ut.edu.vn/). Tin tức chưa tự đồng bộ. Đối chiếu thông tin chương trình trong `app/ui/programs.json` với thông báo tuyển sinh trước khi dùng chính thức. Đăng nhập và tra cứu văn bằng mở cổng của trường. Biểu mẫu tư vấn tạo bản nháp email để người dùng tự gửi.
 
-| Cảnh | Tư liệu sử dụng |
-| --- | --- |
-| 1, 2, 6, 7 | Trích bốn đoạn nền từ UTH-Tour.mp4 vào public/tour cùng ảnh dự phòng. Vùng chữ, nút và con trỏ của bản ghi được xử lý để đặt giao diện tương tác. |
-| 3, 4 | Ảnh lịch sử, mô phỏng lái tàu có sẵn trong UTH-Hai-Trinh.html, trùng nội dung và bố cục video. |
-| 5 | [Ảnh UTH đăng trên Giáo dục Việt Nam](https://giaoduc.net.vn/nhieu-du-an-duong-sat-day-nhanh-tien-do-csgddh-chu-trong-dao-tao-nhan-luc-duong-sat-toc-do-cao-post257965.gd) trùng khung phòng mô phỏng. |
-| 8, 9 | Trích khung giảng đường và nhóm áo vàng trong UTH-Tour.mp4. |
-| Cổng thông tin | Ảnh giảng đường từ UTH-Hai-Trinh.html, góc chụp khác khung video. Tin và logo từ dữ liệu dự án. Phim mở theo yêu cầu là UTH-Hai-Trinh.mp4. |
-
-Đối chiếu nội dung với [lịch sử trường](https://ut.edu.vn/articles/lich-su-hinh-thanh-8.html), [cơ sở vật chất](https://ut.edu.vn/articles/co-so-vat-chat-17.html), [các chương trình hợp tác của IEC](https://iec.ut.edu.vn/vi/cac-chuong-trinh-thuc-hien/) và [trang chủ UTH](https://ut.edu.vn/). Nguồn nội dung không xác nhận danh tính từng người hay địa điểm quay trong clip. Các cảnh có dấu IEC được giữ theo video, không dùng để khẳng định đó là khuôn viên tại TP.HCM.
-
-Bản demo tắt lập chỉ mục. Kiểm tra quyền sử dụng hình ảnh, phim và logo với chủ sở hữu trước khi công bố. Thay các trích đoạn bằng bản phim nền gốc khi có để cải thiện độ nét và tránh vết mờ từ bản quay màn hình.
-
+Bản minh họa tại [uth1.vercel.app](https://uth1.vercel.app/) tắt lập chỉ mục tìm kiếm.

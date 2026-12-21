@@ -46,7 +46,7 @@ export default function Detail({ index, children }) {
           </Link>
           <div className="flex items-center gap-2 shrink-0">
             <Link href="/" className="chip experience-link">
-              <Icon>arrow_back</Icon> Giới thiệu
+              <Icon>arrow_back</Icon> UTH Two Experiences
             </Link>
             {index === 1 && (
               <span className="max-lg:hidden">
@@ -88,7 +88,7 @@ export default function Detail({ index, children }) {
             {pages[index][0]}
           </p>
           <Link className="text-accent" href="/">
-            Quay lại trang giới thiệu
+            Quay lại UTH – Two Experiences
           </Link>
         </div>
       </footer>

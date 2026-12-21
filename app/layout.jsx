@@ -6,11 +6,9 @@ import "@fontsource-variable/source-serif-4";
 import "@fontsource-variable/spline-sans-mono";
 import "material-symbols/outlined.css";
 import Motion from "./ui/Motion";
-import "@fontsource-variable/plus-jakarta-sans";
+import { Curtain } from "./ui/Curtain";
 import { Overlays } from "./ui/Navigation";
 import "./globals.css";
-import "./tour.css";
-import "./tour-portal.css";
 
 export const metadata = {
   title: "UTH | Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh",
@@ -33,7 +31,7 @@ export default function Layout({ children }) {
       <body className="font-body antialiased selection:bg-accent selection:text-light-on-tertiary-container">
         <div id="top" />
         {children}
-
+        <Curtain />
         <Overlays />
         <Motion />
       </body>

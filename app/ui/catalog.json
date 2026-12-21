@@ -1,0 +1,56 @@
+{
+  "cards": [
+    [
+      "school",
+      "Cổng sinh viên",
+      "Lịch học, điểm thi, học phí",
+      "sinhvien giangvien"
+    ],
+    [
+      "how_to_reg",
+      "Tuyển sinh 2026",
+      "Xét tuyển, ngành học, học phí",
+      "thisinh phuhuynh"
+    ],
+    ["menu_book", "Đào tạo", "Chương trình & quy chế", "sinhvien giangvien"],
+    [
+      "work",
+      "Học bổng – Việc làm",
+      "Kết nối doanh nghiệp & học bổng",
+      "sinhvien doitac"
+    ],
+    [
+      "verified",
+      "Tra cứu văn bằng",
+      "Xác minh bằng cấp chính quy",
+      "sinhvien phuhuynh doitac"
+    ],
+    [
+      "workspace_premium",
+      "Hội đồng GS cơ sở",
+      "Hồ sơ xét chức danh GS, PGS",
+      "giangvien"
+    ],
+    [
+      "local_library",
+      "Thư viện số",
+      "Giáo trình, luận văn & cơ sở dữ liệu",
+      "sinhvien giangvien"
+    ],
+    [
+      "support_agent",
+      "Hỗ trợ nghiệp vụ",
+      "Một cửa trực tuyến 24/7",
+      "sinhvien giangvien"
+    ],
+    ["campaign", "Tin nội bộ", "Văn bản điều hành cán bộ", "giangvien"]
+  ],
+  "groups": [
+    ["all", "Tất cả"],
+    ["sinhvien", "Sinh viên"],
+    ["thisinh", "Thí sinh"],
+    ["giangvien", "Giảng viên"],
+    ["phuhuynh", "Phụ huynh"],
+    ["doitac", "Đối tác"]
+  ]
+}

@@ -66,11 +66,7 @@ export function Navigation({ mobile = false }) {
               key={label}
               className="relative"
               onPointerEnter={(e) => {
-                if (
-                  e.pointerType === "mouse" &&
-                  (!mobile || matchMedia("(min-width: 900px)").matches)
-                )
-                  set(i);
+                if (!mobile && e.pointerType === "mouse") set(i);
               }}
             >
               {href ? (
@@ -82,8 +78,7 @@ export function Navigation({ mobile = false }) {
                     onClick={(e) =>
                       set(
                         open === i &&
-                          ((mobile &&
-                            !matchMedia("(min-width: 900px)").matches) ||
+                          (mobile ||
                             !e.detail ||
                             e.nativeEvent.pointerType === "touch")
                           ? -1
@@ -104,15 +99,9 @@ export function Navigation({ mobile = false }) {
                             key={n + u + j}
                             style={{ "--delay": Math.min(j, 6) * 0.026 + "s" }}
                           >
-                            {u.startsWith("/#") ? (
-                              <a href={u} onClick={() => set(-1)}>
-                                {n}
-                              </a>
-                            ) : (
-                              <Link href={u} onClick={() => set(-1)}>
-                                {n}
-                              </Link>
-                            )}
+                            <Link href={u} onClick={() => set(-1)}>
+                              {n}
+                            </Link>
                           </li>
                         ))}
                       </ul>
@@ -133,7 +122,7 @@ function Search() {
     ? searchIndex.filter(([n]) => normalize(n).includes(normalize(q)))
     : [
         ["Cổng sinh viên", portal],
-        ["Tuyển sinh", "/tuyen-sinh"],
+        ["Tuyển sinh 2026", "/tuyen-sinh"],
         ["Danh bạ 31 đơn vị", "/don-vi"],
         ["Thông báo mới", "/tin-tuc#thong-bao"],
       ];
@@ -242,13 +231,6 @@ export function Overlays() {
                 <button data-film aria-label="Xem phim giới thiệu">
                   <Icon>play_circle</Icon>
                 </button>
-              </div>
-              <div className="choices tour-choices">
-                <a href="/">Giới thiệu</a>
-                <Link href="/hub">UTH Hub</Link>
-                <Link href="/don-vi">31 đơn vị</Link>
-                <Link href="/tin-tuc">Bảng tin</Link>
-                <Link href="/dich-vu">Dịch vụ</Link>
               </div>
               <Navigation mobile />
             </>

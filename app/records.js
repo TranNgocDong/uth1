@@ -57,7 +57,7 @@ export const directoryLabels = [
 ];
 const extras = [
   [
-    ["Giới thiệu", "/#topic-02"],
+    ["Tổng quan & Triết lý", "/#topic-01"],
     ["Lịch sử hình thành", "/#topic-03"],
     ["Cơ cấu tổ chức (31 đơn vị)", "/don-vi"],
     ["Hệ thống 6 cơ sở", "/hub#hub-footer"],

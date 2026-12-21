@@ -1,4 +1,11 @@
-import Tour from "./ui/Tour";
+import { DesktopIntro, MobileIntro } from "./ui/Intro";
+import Hub from "./ui/Hub";
 export default function Home() {
-  return <Tour />;
+  return (
+    <>
+      <DesktopIntro />
+      <MobileIntro />
+      <Hub />
+    </>
+  );
 }

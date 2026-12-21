@@ -64,13 +64,15 @@ function Notices({ full }) {
           className="divide-y divide-light-outline-variant text-body-md"
         >
           {notices.slice(page * 3, page * 3 + 3).map(([label, url, date]) => (
-            <li className="py-2" key={url}>
-              <a href={url}>
-                {date && (
-                  <span className="font-mono text-mono-md">
-                    {date}
-                    {full ? "/2026" : ""} —{" "}
-                  </span>
+            <li className={full ? "py-2" : "py-3"} key={url}>
+              <a href={url} className={full ? "" : "line-clamp-3"}>
+                {!full && date && (
+                  <>
+                    <strong>{date}/2026</strong> —{" "}
+                  </>
+                )}
+                {full && date && (
+                  <span className="font-mono text-mono-md">{date}/2026 — </span>
                 )}
                 {label}
               </a>
@@ -92,7 +94,15 @@ function Notices({ full }) {
     </aside>
   );
 }
-function Card({ entry: [label, url, img, date, summary] }) {
+function Card({ entry: [label, url, img, date, summary], compact, textOnly }) {
+  if (textOnly)
+    return (
+      <a href={url} className="card flex flex-col gap-gutter-xs p-6">
+        <span className="eyebrow tabular-nums">{date}</span>
+        <h3 className="text-title-lg">{label}</h3>
+        <p className="muted text-body-md">{summary}</p>
+      </a>
+    );
   return (
     <a href={url} className="card overflow-hidden flex flex-col">
       {img && (
@@ -105,8 +115,20 @@ function Card({ entry: [label, url, img, date, summary] }) {
       )}
       <div className="p-5 flex flex-col gap-1">
         {date && <span className="eyebrow">{date}</span>}
-        <h3 className="text-title-md">{label}</h3>
-        {summary && <p className="muted text-body-md">{summary}</p>}
+        <h3
+          className={compact ? "text-title-md line-clamp-2" : "text-title-md"}
+        >
+          {label}
+        </h3>
+        {summary && (
+          <p
+            className={
+              compact ? "muted text-body-md line-clamp-2" : "muted text-body-md"
+            }
+          >
+            {summary}
+          </p>
+        )}
       </div>
     </a>
   );
@@ -114,6 +136,7 @@ function Card({ entry: [label, url, img, date, summary] }) {
 export function Feeds({ full = false }) {
   const [page, set, ref] = useSwap("feed");
   const list = full ? news.slice(1) : news;
+  const textOnly = !full && page === 1;
   return (
     <>
       {full && (
@@ -157,10 +180,20 @@ export function Feeds({ full = false }) {
           />
         </div>
         <div className="grid md:grid-cols-3 gap-6">
-          <div className="motion-box md:col-span-2" ref={ref}>
+          <div
+            className={
+              textOnly ? "motion-box md:col-span-3" : "motion-box md:col-span-2"
+            }
+            ref={ref}
+          >
             <div key={page} className="grid sm:grid-cols-2 gap-6">
               {list.slice(page * 2, page * 2 + 2).map((entry) => (
-                <Card key={entry[1]} entry={entry} />
+                <Card
+                  key={entry[1]}
+                  entry={entry}
+                  compact={!full}
+                  textOnly={textOnly}
+                />
               ))}
             </div>
             {full && (
@@ -172,25 +205,23 @@ export function Feeds({ full = false }) {
               </a>
             )}
           </div>
-          <Notices full={full} />
+          {!textOnly && <Notices full={full} />}
         </div>
       </section>
       {!full && (
         <section
-          className="mobile-only px-4 pb-6 flex flex-col gap-2"
+          className="mobile-only mx-4 mb-6 flex flex-col gap-2"
           id="m-news"
         >
           <Link href="/tin-tuc" className="eyebrow">
             TIN TỨC &amp; THÔNG BÁO
           </Link>
           {[news[0], notices[0]].map(([n, u], i) => (
-            <a
-              key={u}
-              className="card p-4 flex flex-col gap-1 text-title-md"
-              href={u}
-            >
-              <span className="eyebrow">{i ? "18" : "16"}/12/2026</span>
-              {n}
+            <a key={u} className="card p-4 flex flex-col gap-1" href={u}>
+              <span className="eyebrow tabular-nums">
+                {i ? notices[0][2] + "/2026" : news[0][3].split(" · ")[0]}
+              </span>
+              <h3 className="text-title-md line-clamp-2">{n}</h3>
             </a>
           ))}
         </section>
