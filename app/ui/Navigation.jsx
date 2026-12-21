@@ -1,0 +1,311 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { normalize, searchIndex, menuItems } from "../records";
+import { portal } from "../content";
+export function Icon({ children }) {
+  return (
+    <span aria-hidden="true" className="material-symbols-outlined">
+      {children}
+    </span>
+  );
+}
+export function Theme() {
+  const [night, set] = useState(false);
+  useEffect(() => {
+    const el = document.documentElement;
+    const sync = () => set(el.classList.contains("dark"));
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(el, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, []);
+  return (
+    <button
+      aria-label="Đổi màu giao diện"
+      aria-pressed={night}
+      className="circle"
+      onClick={() => {
+        const on = document.documentElement.classList.toggle("dark");
+        try {
+          localStorage.setItem("uth-theme", on ? "teal" : "cobalt");
+        } catch {}
+      }}
+    >
+      <Icon>{night ? "light_mode" : "dark_mode"}</Icon>
+    </button>
+  );
+}
+export function Navigation({ mobile = false }) {
+  const [open, set] = useState(-1);
+  return (
+    <nav
+      aria-label={mobile ? "Menu UTH (8 nhóm)" : "8 nhóm menu chính UTH Hub"}
+      className={mobile ? "drawer-nav" : "hub-nav max-w-7xl mx-auto px-6"}
+      onMouseLeave={() => !mobile && set(-1)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") set(-1);
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) set(-1);
+      }}
+    >
+      <ul
+        className={
+          mobile
+            ? "flex flex-col gap-2 text-title-md"
+            : "flex justify-between gap-1 py-2 text-label-lg"
+        }
+      >
+        {menuItems.map(({ label, href, items }, i) => {
+          const title = mobile
+            ? i + 1 + ". " + label + (i === 6 ? " (31)" : "")
+            : label;
+          return (
+            <li
+              key={label}
+              className="relative"
+              onPointerEnter={(e) => {
+                if (
+                  e.pointerType === "mouse" &&
+                  (!mobile || matchMedia("(min-width: 900px)").matches)
+                )
+                  set(i);
+              }}
+            >
+              {href ? (
+                <a href={href}>{title}</a>
+              ) : (
+                <>
+                  <button
+                    aria-expanded={open === i}
+                    onClick={(e) =>
+                      set(
+                        open === i &&
+                          ((mobile &&
+                            !matchMedia("(min-width: 900px)").matches) ||
+                            !e.detail ||
+                            e.nativeEvent.pointerType === "touch")
+                          ? -1
+                          : i,
+                      )
+                    }
+                  >
+                    {title}
+                    {(mobile || !i) && <Icon>expand_more</Icon>}
+                  </button>
+                  {open === i && (
+                    <div
+                      className={"submenu " + (i >= 5 ? "right-0" : "left-0")}
+                    >
+                      <ul data-lenis-prevent>
+                        {items.map(([n, u], j) => (
+                          <li
+                            key={n + u + j}
+                            style={{ "--delay": Math.min(j, 6) * 0.026 + "s" }}
+                          >
+                            {u.startsWith("/#") ? (
+                              <a href={u} onClick={() => set(-1)}>
+                                {n}
+                              </a>
+                            ) : (
+                              <Link href={u} onClick={() => set(-1)}>
+                                {n}
+                              </Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+function Search() {
+  const [q, set] = useState("");
+  const matches = normalize(q)
+    ? searchIndex.filter(([n]) => normalize(n).includes(normalize(q)))
+    : [
+        ["Cổng sinh viên", portal],
+        ["Tuyển sinh", "/tuyen-sinh"],
+        ["Danh bạ 31 đơn vị", "/don-vi"],
+        ["Thông báo mới", "/tin-tuc#thong-bao"],
+      ];
+  return (
+    <>
+      <input
+        autoFocus
+        type="search"
+        className="field"
+        placeholder="Tìm dịch vụ, đơn vị, tin tức, thông báo..."
+        aria-label="Tìm kiếm thông tin"
+        value={q}
+        onChange={(e) => set(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && matches.length)
+            e.currentTarget.nextElementSibling.querySelector("a")?.click();
+        }}
+      />
+      <div className={q ? "results" : "choices"}>
+        {matches.length
+          ? matches.map(([n, u]) => (
+              <Link key={n + u} href={u}>
+                {n}
+              </Link>
+            ))
+          : "Không tìm thấy kết quả phù hợp."}
+      </div>
+    </>
+  );
+}
+export function Overlays() {
+  const [panel, set] = useState(null),
+    box = useRef(null);
+  useEffect(() => {
+    const handle = (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.matches("[data-open-search]")) set("search");
+      if (b.matches("#open-mob-menu,[data-drawer]")) set("menu");
+      if (b.matches("#watch-film-btn,[data-film]")) set("film");
+      if (b.matches("#open-consult-btn")) set("consult");
+    };
+    document.addEventListener("click", handle);
+    return () => document.removeEventListener("click", handle);
+  }, []);
+  useEffect(() => {
+    const dialog = box.current;
+    if (!panel) return;
+    dialog.showModal();
+    dialog.querySelector("input")?.focus();
+    const pause = () => {
+      if (document.hidden) dialog.querySelector("video")?.pause();
+    };
+    document.addEventListener("visibilitychange", pause);
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("visibilitychange", pause);
+      document.body.style.overflow = before;
+      dialog.close();
+    };
+  }, [panel]);
+  const titles = {
+    menu: "Menu UTH (8 nhóm)",
+    search: "Tìm kiếm toàn website UTH",
+    film: "Phim giới thiệu UTH · Hải trình 38 năm",
+    consult: "Đăng ký tư vấn xét tuyển",
+  };
+  return (
+    <dialog
+      data-lenis-prevent
+      ref={box}
+      className={"overlay " + panel}
+      aria-label={titles[panel]}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          set(null);
+        }
+      }}
+      onCancel={() => set(null)}
+      onClick={(e) => {
+        if (e.target === box.current || e.target.closest("a")) set(null);
+      }}
+    >
+      {panel && (
+        <div className="flex flex-col gap-4">
+          <div className="flex justify-between items-center gap-3">
+            <h3 className="text-title-lg">{titles[panel]}</h3>
+            <button
+              className="circle"
+              aria-label="Đóng"
+              onClick={() => set(null)}
+            >
+              <Icon>close</Icon>
+            </button>
+          </div>
+          {panel === "menu" && (
+            <>
+              <div className="flex items-center gap-4">
+                <button data-open-search aria-label="Tìm kiếm">
+                  <Icon>search</Icon>
+                </button>
+                <a href="https://ut.edu.vn/en/">VI / EN</a>
+                <Theme />
+                <button data-film aria-label="Xem phim giới thiệu">
+                  <Icon>play_circle</Icon>
+                </button>
+              </div>
+              <div className="choices tour-choices">
+                <a href="/">Giới thiệu</a>
+                <Link href="/hub">UTH Hub</Link>
+                <Link href="/don-vi">31 đơn vị</Link>
+                <Link href="/tin-tuc">Bảng tin</Link>
+                <Link href="/dich-vu">Dịch vụ</Link>
+              </div>
+              <Navigation mobile />
+            </>
+          )}
+          {panel === "search" && <Search />}
+          {panel === "film" && (
+            <>
+              <video
+                onError={(e) => {
+                  e.currentTarget.hidden = true;
+                  e.currentTarget.nextElementSibling.hidden = false;
+                }}
+                controls
+                playsInline
+                autoPlay
+                muted
+                poster="/uth/6.webp"
+                src="/uth/hai-trinh.mp4"
+              />
+              <img hidden src="/uth/6.webp" alt="Khuôn viên UTH" />
+              <p>
+                Trường Đại học Giao thông vận tải TP.HCM — Kiến thức · Kỹ năng ·
+                Sáng tạo · Hội nhập
+              </p>
+            </>
+          )}
+          {panel === "consult" && (
+            <form
+              className="flex flex-col gap-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const form = new FormData(e.currentTarget);
+                location.href =
+                  "mailto:uth-hcmc@ut.edu.vn?subject=" +
+                  encodeURIComponent(titles.consult) +
+                  "&body=" +
+                  encodeURIComponent(form.get("name") + "\n" + form.get("tel"));
+              }}
+            >
+              <input
+                required
+                className="field"
+                name="name"
+                placeholder="Họ và tên thí sinh / phụ huynh"
+              />
+              <input
+                required
+                type="tel"
+                name="tel"
+                className="field"
+                placeholder="Số điện thoại liên hệ"
+              />
+              <button className="primary">Gửi thông tin tư vấn</button>
+            </form>
+          )}
+        </div>
+      )}
+    </dialog>
+  );
+}
