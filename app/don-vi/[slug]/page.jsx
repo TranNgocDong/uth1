@@ -36,7 +36,7 @@ export default async function Page({ params }) {
     >
       <h2>Trước khi liên hệ</h2>
       <p>{note}</p>
-      <h2>Liên hệ</h2>
+      <h2 id="lien-he">Liên hệ</h2>
       <div className="fact-list">
         {phone && (
           <a href={"tel:" + phone.replace(/\D/g, "")}>

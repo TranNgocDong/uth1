@@ -1,52 +1,48 @@
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Mail, Phone } from "lucide-react";
 import Detail from "../ui/Detail";
+import PortalHero from "../ui/PortalHero";
 import { Programs } from "../ui/Programs";
 import { Hero } from "../ui/Media";
+import "../ui/catalog-pages.css";
+
 export const metadata = { title: "Tra ngành và điểm chuẩn 2026 | UTH" };
 export default function Page() {
   return (
     <Detail index={1}>
-      <section className="admissions p-8 rounded-xl bg-light-primary-container text-light-on-primary grid grid-cols-12 gap-6 items-center">
-        <div className="col-span-12 lg:col-span-8 flex flex-col gap-2">
-          <span className="font-mono text-mono-md text-accent">
-            Tuyển sinh 2026 · Mã trường UTH
-          </span>
-          <h1 className="font-display text-display-md leading-tight">
-            Chọn ngành học tại UTH
-          </h1>
-          <p className="text-body-lg text-light-on-primary/85">
-            Tìm hiểu các ngành đại học, chương trình sau đại học và lộ trình
-            liên kết quốc tế. Một ngành có thể có nhiều mã xét tuyển tùy chương
-            trình và địa điểm học.
-          </p>
-          <div className="flex flex-wrap gap-4 mt-2 text-label-lg text-accent">
-            <a href="#chuong-trinh">Tra điểm chuẩn ↓</a>
-            <a href="/hoc-phi">Tính học phí →</a>
-            <a href="/hoc-bong">Học bổng →</a>
-            <a href="/phu-huynh">Góc phụ huynh →</a>
-          </div>
+      <PortalHero
+        model="admission"
+        eyebrow="Năm 2026 · Mã trường UTH"
+        title="Tuyển sinh"
+        lead="Tra điểm chuẩn đại học năm 2026 theo mã xét tuyển, chương trình và nơi học. Tìm hiểu thêm các ngành sau đại học và chương trình liên kết quốc tế."
+      >
+        <a className="primary" href="#chuong-trinh">
+          Tra điểm chuẩn <ArrowDown size={18} aria-hidden="true" />
+        </a>
+        <button className="index-shortcut" id="open-consult-btn">
+          Hỏi về tuyển sinh <ArrowUpRight size={16} aria-hidden="true" />
+        </button>
+      </PortalHero>
+      <Programs />
+      <section className="admissions-contacts">
+        <div>
+          <h2 className="font-headline">Trung tâm Tư vấn – Tuyển sinh</h2>
+          <p>Phòng E.002, cổng 3, số 2 Võ Oanh, phường Thạnh Mỹ Tây, TP.HCM.</p>
         </div>
-        <div className="col-span-12 lg:col-span-4 flex flex-col gap-2 bg-light-on-tertiary-container/60 p-5 rounded-xl border border-accent/30">
-          <span className="font-mono text-mono-md text-accent">
-            Trung tâm Tư vấn – Tuyển sinh
-          </span>
-          <a href="tel:02835128986" className="font-headline text-headline-md">
+        <div>
+          <a href="tel:02835128986">
+            <Phone size={17} aria-hidden="true" />
             028 3512 8986
           </a>
-          <a href="mailto:tuyensinh@ut.edu.vn" className="text-body-md">
+          <a href="mailto:tuyensinh@ut.edu.vn">
+            <Mail size={17} aria-hidden="true" />
             tuyensinh@ut.edu.vn
           </a>
-          <p className="text-label-sm text-light-on-primary/85">
-            Phòng E.002, cổng 3, số 2 Võ Oanh, phường Thạnh Mỹ Tây, TP.HCM.
-          </p>
-          <button
-            className="w-full py-3 rounded-full bg-accent text-light-on-tertiary-container text-label-lg"
-            id="open-consult-btn"
-          >
-            Hỏi về tuyển sinh
-          </button>
         </div>
+        <Link href="/don-vi/41">
+          Thông tin liên hệ <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
       </section>
-      <Programs />
       <Hero />
     </Detail>
   );

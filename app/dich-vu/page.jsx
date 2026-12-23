@@ -1,4 +1,5 @@
-import { ArrowUpRight, Plus } from "lucide-react";
+import PortalHero from "../ui/PortalHero";
+import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import Detail from "../ui/Detail";
 import { Services } from "../ui/Services";
 import { services } from "../content";
@@ -8,6 +9,18 @@ export const metadata = { title: "Dịch vụ trực tuyến | UTH" };
 export default function Page() {
   return (
     <Detail index={4}>
+      <PortalHero
+        model="services"
+        title="Dịch vụ trực tuyến"
+        lead="Chọn nhóm người dùng để tìm đúng cổng học vụ, thư viện, học bổng và các dịch vụ hỗ trợ của UTH."
+      >
+        <a className="primary" href="#tien-ich">
+          Chọn dịch vụ <ArrowDown size={17} />
+        </a>
+        <a href="#huong-dan">
+          Hướng dẫn thủ tục <ArrowDown size={16} />
+        </a>
+      </PortalHero>
       <Services />
       <section
         id="huong-dan"
@@ -28,7 +41,7 @@ export default function Page() {
             Gửi yêu cầu hỗ trợ <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
-        <div className="lg:col-span-2 card px-5">
+        <div className="lg:col-span-2 service-faq">
           {guides.map(({ id, title, body, actions }) => (
             <details key={id} id={id} className="guide">
               <summary className="text-title-md">

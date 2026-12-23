@@ -1,4 +1,5 @@
 import * as T from "three";
+import { makeUtility } from "./utilityModels";
 import { makeBridge } from "./bridge";
 import { makeModel } from "./models";
 import { gsap } from "gsap";
@@ -14,7 +15,7 @@ const tau = Math.PI * 2;
 const homeAngle = 0.71;
 
 // Only the portal downloads WebGL. Keep the poster visible until a real frame is ready.
-export function mountScene(canvas, controls, onReady) {
+export function mountScene(canvas, controls, onReady, single) {
   const context = canvas.getContext("webgl2", {
     antialias: true,
     alpha: true,
@@ -37,7 +38,7 @@ export function mountScene(canvas, controls, onReady) {
   world.add(new T.HemisphereLight("#ffffff", "#c6dadb", 1.65), sun);
   const models = new Map();
   const wipe = { progress: 1 };
-  let current = "bridge",
+  let current = single || "bridge",
     last = null,
     elapsed = 0,
     start = 0,
@@ -58,7 +59,9 @@ export function mountScene(canvas, controls, onReady) {
       const group =
         id === "bridge"
           ? makeBridge(T, palette)
-          : makeModel(T, id, palette, invalidate);
+          : ["directory", "services", "notices", "certificate"].includes(id)
+            ? makeUtility(T, id, palette)
+            : makeModel(T, id, palette, invalidate);
       models.set(id, group);
       world.add(group);
     }
@@ -95,10 +98,16 @@ export function mountScene(canvas, controls, onReady) {
       ortho.updateProjectionMatrix();
       renderer.render(world, ortho);
     } else {
-      group.rotation.y = Math.sin(elapsed * 0.47) * 0.24;
+      group.rotation.y = single
+        ? angle - homeAngle
+        : Math.sin(elapsed * 0.47) * 0.24;
+      if (single) group.rotation.x = pitch - 0.305;
+      const fitted = id === "admission" || id === "news";
+      const area = single
+        ? Math.max(fitted ? 8.4 : 8.2, ((fitted ? 14.6 : 13.6) * h) / w)
+        : Math.max(9.5, (16.45 * h) / w);
       perspective.aspect = w / h;
-      perspective.fov =
-        (2 * Math.atan(Math.max(9.5, (16.45 * h) / w) / 30.5) * 180) / Math.PI;
+      perspective.fov = (2 * Math.atan(area / 30.5) * 180) / Math.PI;
       perspective.position.set(0, 2.8, 15);
       perspective.lookAt(0, 0, 0);
       perspective.updateProjectionMatrix();
@@ -124,18 +133,33 @@ export function mountScene(canvas, controls, onReady) {
   }
   function tick(t) {
     frame = 0;
-    if (!active || document.hidden || paused) return;
+    if (!active || document.hidden || paused || offscreen) return;
     const dt = Math.min(0.066, (t - start) / 1000);
     start = t;
     if (!reduced.matches) {
       elapsed += dt;
-      if (!manual) goal = homeAngle + Math.sin(elapsed * 0.32) * 0.112;
+      if (!manual)
+        goal =
+          homeAngle +
+          (single
+            ? Math.sin(elapsed * 0.4) * 0.21
+            : Math.sin(elapsed * 0.32) * 0.112);
     }
+    if (single === "news" || single === "certificate")
+      goal = T.MathUtils.clamp(goal, homeAngle - 0.9, homeAngle + 0.9);
     const k = reduced.matches ? 1 : 1 - Math.exp(-dt * 13);
     angle += (goal - angle) * k;
     pitch += (tilt - pitch) * k;
     paint();
-    if (!reduced.matches) frame = requestAnimationFrame(tick);
+    if (
+      !reduced.matches &&
+      (!single ||
+        single === "bridge" ||
+        !manual ||
+        Math.abs(goal - angle) > 0.0001 ||
+        Math.abs(tilt - pitch) > 0.0001)
+    )
+      frame = requestAnimationFrame(tick);
   }
   function invalidate() {
     if (!frame && active && !paused && !document.hidden)
@@ -227,7 +251,13 @@ export function mountScene(canvas, controls, onReady) {
   ];
   events.forEach(([node, event, fn]) => node.addEventListener(event, fn));
   // The modal covers the model. Stop rendering until the dialog closes.
-  let paused = false;
+  let paused = false,
+    offscreen = false;
+  const visibility = new IntersectionObserver(([entry]) => {
+    offscreen = !entry.isIntersecting;
+    if (!offscreen) invalidate();
+  });
+  visibility.observe(canvas);
   const modalObserver = new MutationObserver(() => {
     paused = !!document.querySelector("dialog[open]");
     if (!paused) invalidate();
@@ -253,6 +283,7 @@ export function mountScene(canvas, controls, onReady) {
         node.removeEventListener(event, fn),
       );
       observer.disconnect();
+      visibility.disconnect();
       modalObserver.disconnect();
       cancelAnimationFrame(frame);
       tween?.kill();

@@ -1,135 +1,109 @@
-import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  GraduationCap,
-  Menu,
-  Search,
-  MapPin,
-} from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Search } from "lucide-react";
 import { Brand } from "./Brand";
-import { Navigation, Theme } from "./Navigation";
-import { addresses, portal } from "../content";
+import { addresses } from "../content";
+import { pages } from "../records";
+import { mainLinks, utilities } from "./portalLinks";
 
-export function HubHeader() {
+export function HubHeader({ index, section }) {
   return (
-    <header className="masthead sticky top-0 z-40 desktop-only">
-      <div className="mast-inner max-w-7xl mx-auto px-6">
-        <Link
-          className="mast-brand"
-          href="/hub"
-          aria-label="Cổng thông tin UTH"
-        >
-          <Brand />
-          <span>
-            Cổng thông tin
-            <small>Trường Đại học Giao thông vận tải TP.HCM</small>
-          </span>
-        </Link>
-        <div className="mast-tools">
-          <a href="/" data-back-experience="">
-            <ArrowLeft size={16} /> Giới thiệu UTH
-          </a>
-          <button aria-label="Tìm kiếm" data-open-search="">
-            <Search size={19} />
-          </button>
-          <a
-            href="https://ut.edu.vn/en/"
-            aria-label="English version"
-            lang="en"
-          >
-            EN <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-          <Theme />
-          <a
-            className="primary"
-            href={portal}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <GraduationCap size={19} /> Cổng sinh viên
-          </a>
-        </div>
-      </div>
-      <Navigation />
+    <header className="portal-head">
+      <a href="/" data-back-experience="" aria-label="Trang chủ UTH">
+        <Brand />
+      </a>
+      <nav className="crumbs" aria-label="Vị trí trang">
+        <a href="/hub" data-portal-page="">
+          <ArrowLeft size={16} /> Cổng thông tin
+        </a>
+        {section && index ? (
+          <>
+            <span aria-hidden="true">/</span>
+            <a href={pages[index][1]} data-portal-page="">
+              {pages[index][0]}
+            </a>
+          </>
+        ) : null}
+        <span className="sr-only" aria-current="page">
+          {section || pages[index][0]}
+        </span>
+      </nav>
+      <button
+        data-open-search=""
+        aria-keyshortcuts="/"
+        aria-label="Tìm kiếm"
+        className="portal-find"
+      >
+        <Search size={17} />
+        <span>Tìm kiếm</span>
+        <kbd>/</kbd>
+      </button>
     </header>
   );
 }
-export function MobileHeader() {
-  return (
-    <header className="masthead sticky top-0 z-40 mobile-only">
-      <div className="mast-inner px-4">
-        <Link href="/hub" aria-label="Cổng thông tin UTH">
-          <Brand compact />
-        </Link>
-        <div className="mast-tools">
-          <a href="/" data-back-experience="">
-            <ArrowLeft size={16} /> Giới thiệu UTH
-          </a>
-          <button aria-label="Tìm kiếm" data-open-search="">
-            <Search size={19} />
-          </button>
-          <button data-drawer="" aria-label="Mở menu UTH">
-            <Menu size={22} />
-          </button>
-        </div>
-      </div>
-    </header>
-  );
-}
+
 export function Contacts() {
   return (
-    <footer id="hub-footer">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="footer-grid">
-          <div>
-            <Link href="/hub" aria-label="Cổng thông tin UTH">
-              <Brand />
-            </Link>
+    <footer id="hub-footer" className="portal-footer">
+      <div className="portal-bottom">
+        <div className="portal-end">
+          <a href="/hub" data-portal-page="">
+            <ArrowLeft size={19} /> Cổng thông tin
+          </a>
+          <a href="/" data-back-experience="">
+            Trang chủ UTH <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <div className="portal-cols">
+          <section>
             <h2>
-              Trường Đại học Giao thông vận tải
-              <br />
-              Thành phố Hồ Chí Minh
+              Trường Đại học Giao thông vận tải <br /> Thành phố Hồ Chí Minh
             </h2>
             <a href="mailto:ut-hcmc@ut.edu.vn">ut-hcmc@ut.edu.vn</a>
             <a href="tel:02835128986">Tuyển sinh · 028 3512 8986</a>
             <a href="tel:02838992862">Đào tạo · 028 3899 2862</a>
             <a href="tel:02838991373">Văn thư · 028 3899 1373</a>
-          </div>
+          </section>
+          <nav aria-label="Chuyên mục UTH">
+            {mainLinks.map(([label, href]) => (
+              <a key={href} href={href} data-portal-page="">
+                {label}
+                <ArrowUpRight size={15} />
+              </a>
+            ))}
+          </nav>
+          <nav aria-label="Tiện ích UTH">
+            {[
+              ...utilities,
+              ["Phụ huynh", "/phu-huynh"],
+              ["Các cơ sở của UTH", "/co-so-vat-chat"],
+              ["Quản trị đại học", "/quan-tri"],
+            ].map(([label, href]) => (
+              <a key={href} href={href} data-portal-page="">
+                {label}
+                <ArrowUpRight size={15} />
+              </a>
+            ))}
+          </nav>
+        </div>
+        <details className="portal-address">
+          <summary>Địa chỉ các cơ sở</summary>
           <div>
-            <h3>
-              <Link href="/co-so-vat-chat">Các cơ sở của UTH →</Link>
-            </h3>
             {addresses.map((address) => (
-              <p key={address}>
-                <MapPin size={15} aria-hidden="true" />
-                {address}
-              </p>
+              <p key={address}>{address}</p>
             ))}
           </div>
-          <div>
-            <h3>Kết nối với UTH</h3>
-            <Link href="/don-vi">Danh bạ đơn vị</Link>
-            <Link href="/phu-huynh">Dành cho phụ huynh</Link>
-            <a href="https://www.facebook.com/TruongDHGiaothongvantaiTPHCM">
-              Facebook <ArrowUpRight size={15} />
-            </a>
-            <a href="https://www.youtube.com/TruongDHGiaothongvantaiTPHCM">
-              YouTube <ArrowUpRight size={15} />
-            </a>
-            <a href="https://ut.edu.vn/rss.php">
-              RSS <ArrowUpRight size={15} />
-            </a>
-          </div>
-        </div>
-        <div className="footer-base">
+        </details>
+        <div className="portal-base">
           <span>
             Bản thiết kế tham khảo. Website chính thức tại{" "}
             <a href="https://ut.edu.vn/">ut.edu.vn ↗</a>
           </span>
-          <a href="/" data-back-experience="">
-            ← Giới thiệu UTH
+          <a href="https://www.facebook.com/TruongDHGiaothongvantaiTPHCM">
+            Facebook ↗
           </a>
+          <a href="https://www.youtube.com/TruongDHGiaothongvantaiTPHCM">
+            YouTube ↗
+          </a>
+          <a href="https://ut.edu.vn/rss.php">RSS ↗</a>
         </div>
       </div>
     </footer>

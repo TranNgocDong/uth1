@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import PortalHero from "../ui/PortalHero";
 import Detail from "../ui/Detail";
 import { portal, services } from "../content";
 
@@ -42,44 +43,26 @@ const groups = [
 export default function Page() {
   return (
     <Detail index={7}>
-      <section className="lead-story grid items-center gap-6 md:grid-cols-2">
-        <div className="flex flex-col items-start gap-4">
-          <h1 className="font-display text-display-md">Sinh viên UTH</h1>
-          <p className="muted text-body-lg max-w-md">
-            Vào Cổng sinh viên để xem lịch học, đăng ký học phần và tra cứu kết
-            quả học tập.
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <a className="primary" href={portal}>
-              Cổng sinh viên <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <Link
-              className="ink text-label-lg underline underline-offset-4"
-              href="/dich-vu#mat-khau"
-            >
-              Quên mật khẩu?
-            </Link>
-          </div>
-        </div>
-        <Link href="/doi-song-sinh-vien" className="news-window">
-          <img
-            src="/uth/uth-students.webp"
-            alt="Đời sống sinh viên UTH tại ngày khai mạc giải bóng đá của trường"
-          />
+      <PortalHero
+        model="student"
+        title="Sinh viên"
+        lead="Xem lịch học, đăng ký học phần và tra kết quả học tập tại Cổng sinh viên UTH."
+      >
+        <a className="primary" href={portal}>
+          Cổng sinh viên <ArrowUpRight size={18} />
+        </a>
+        <Link href="/dich-vu#mat-khau">
+          Quên mật khẩu? <ArrowRight size={16} />
         </Link>
-      </section>
-      <div className="grid gap-8 lg:grid-cols-3">
+      </PortalHero>
+      <div className="student-index">
         {groups.map(({ heading, links }) => (
-          <section key={heading} className="course-results">
-            <h2 className="text-title-lg ink py-5">{heading}</h2>
+          <section key={heading} className="student-group">
+            <h2 className="font-headline">{heading}</h2>
             {links.map(([title, href]) => {
               const Icon = href.startsWith("/") ? ArrowRight : ArrowUpRight;
               return (
-                <Link
-                  href={href}
-                  key={href}
-                  className="flex gap-3 items-center justify-between border-b border-[var(--line)] py-3 hover:underline underline-offset-4"
-                >
+                <Link href={href} key={href} className="student-link">
                   {title}
                   <Icon size={17} className="ink" aria-hidden="true" />
                 </Link>
@@ -88,6 +71,17 @@ export default function Page() {
           </section>
         ))}
       </div>
+      <Link href="/doi-song-sinh-vien" className="student-life">
+        <img
+          src="/uth/uth-students.webp"
+          alt="Sinh viên UTH trong ngày khai mạc giải bóng đá"
+          loading="lazy"
+        />
+        <span>
+          Đời sống sinh viên
+          <ArrowUpRight />
+        </span>
+      </Link>
     </Detail>
   );
 }

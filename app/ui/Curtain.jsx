@@ -41,12 +41,15 @@ export function Curtain() {
         e.shiftKey
       )
         return;
+      if (a.pathname === location.pathname || a.origin !== location.origin)
+        return;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       e.preventDefault();
       if (pending.current) return;
       const to = a.pathname;
       el.hidden = false;
       const page = a.hasAttribute("data-portal-page");
+      el.toggleAttribute("data-section", page);
       el.querySelector("#curtain-title").textContent = page
         ? a.textContent
         : to === "/"
@@ -66,7 +69,9 @@ export function Curtain() {
               },
             )
             .set(crest, { opacity: 1, scale: 1 }, 0)
-            .addPause(0.35, () => router.push(to, { scroll: false }))
+            .addPause(0.35, () =>
+              router.push(to + a.search + a.hash, { scroll: false }),
+            )
             .to(
               el,
               {
@@ -94,7 +99,9 @@ export function Curtain() {
               { scale: 1, opacity: 1, ease: "power3.out", duration: 0.35 },
               0.18,
             )
-            .addPause(0.45, () => router.push(to, { scroll: false }))
+            .addPause(0.45, () =>
+              router.push(to + a.search + a.hash, { scroll: false }),
+            )
             .to(
               crest,
               { scale: 3.1, opacity: 0, duration: 0.41, ease: "power2.in" },

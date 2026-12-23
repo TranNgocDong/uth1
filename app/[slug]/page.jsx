@@ -64,6 +64,7 @@ export default async function Page({ params }) {
   const [image, alt] = photos[slug] || [];
   return (
     <Reading
+      slug={slug}
       action={actions[slug]}
       section={topic.title}
       title={topic.title}
@@ -92,7 +93,7 @@ export default async function Page({ params }) {
         </div>
       ))}
       {slug === "co-so-vat-chat" && (
-        <div className="campuses">
+        <div className="campuses" id="chi-duong">
           <h2>Chỉ đường đến các cơ sở</h2>
           {addresses.map((address, i) => (
             <a

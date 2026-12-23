@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
 if (typeof window !== "undefined") gsap.registerPlugin(SplitText);
@@ -21,11 +22,39 @@ export function animateHub(main, small, curtain) {
       },
     });
   }
+  const hero = main.querySelector(".portal-hero");
+  if (hero) {
+    const visual = hero.querySelector(".portal-visual");
+    const opening = entrance(hero, curtain.hidden ? 0 : 0.18);
+    opening.from(
+      hero.querySelectorAll(".portal-intro > *"),
+      {
+        y: small ? 12 : 20,
+        opacity: 0,
+        stagger: 0.065,
+        duration: 0.6,
+        clearProps: "transform,opacity",
+      },
+      0,
+    );
+    if (visual)
+      opening.fromTo(
+        visual,
+        { clipPath: "inset(0% 0% 100% 0%)" },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.72,
+          ease: "power3.inOut",
+          clearProps: "clipPath",
+        },
+        0,
+      );
+  }
   for (const section of sections) {
     const title = section.querySelector(
       "h1:not(.sr-only), h2.font-headline, .partners h2",
     );
-    if (title) {
+    if (title && !section.classList.contains("portal-hero")) {
       const text = title.querySelector("a") || title;
       const split = SplitText.create(text, {
         type: "words",
@@ -62,7 +91,9 @@ export function animateHub(main, small, curtain) {
         0.05,
       );
     }
-    const services = section.querySelectorAll(".service-slot:not([data-out]) .service-card, #tien-ich .service-card, #hub-units a");
+    const services = section.querySelectorAll(
+      ".service-slot:not([data-out]) .service-card",
+    );
     if (services.length) {
       entrance(services[0], curtain.hidden ? 0.04 : 0.44).from(services, {
         opacity: 0,
@@ -72,36 +103,23 @@ export function animateHub(main, small, curtain) {
         clearProps: "opacity,transform",
       });
     }
-    const app = section.querySelector(".app-card");
-    if (app) {
-      const qr = app.querySelector("img");
-      entrance(app, curtain.hidden || small ? 0 : 0.42)
-        .fromTo(
-          app,
-          { clipPath: "inset(0 0 100% 0 round 8px)" },
-          {
-            clipPath: "inset(0 0 0% 0 round 8px)",
-            duration: 0.82,
-            clearProps: "clipPath",
-          },
-          0,
-        )
-        .from(
-          qr,
-          {
-            scale: 0.72,
-            rotation: -6,
-            opacity: 0,
-            clearProps: "transform,opacity",
-          },
-          0.14,
-        )
-        .from(
-          [app.querySelector("h3"), app.querySelector("p")],
-          { opacity: 0, y: 18, stagger: 0.08, clearProps: "transform,opacity" },
-          0.23,
-        );
-    }
+    const app = section.querySelector(".portal-app");
+    if (app)
+      entrance(app).from(app.querySelector("img"), {
+        y: 14,
+        opacity: 0,
+        clearProps: "opacity,transform",
+      });
+  }
+  for (const group of main.querySelectorAll(
+    ".student-group, .portal-instructions, .portal-next, .portal-figure",
+  )) {
+    entrance(group).from(group.children, {
+      opacity: 0,
+      y: 16,
+      stagger: 0.05,
+      clearProps: "transform,opacity",
+    });
   }
   main.querySelectorAll(".news-card, .lead-story").forEach((card, i) => {
     const photo = card.querySelector(".news-window");
@@ -131,28 +149,18 @@ export function animateHub(main, small, curtain) {
         0.2,
       );
   });
-  const notices = main.querySelector("#thong-bao");
-  if (notices) {
-    entrance(notices).from(
-      notices.querySelectorAll("li"),
-      {
-        opacity: 0,
-        x: small ? 12 : 32,
-        stagger: 0.12,
-        clearProps: "transform,opacity",
-      },
-      0.1,
-    );
-  }
-  const footer = document.querySelector("footer");
-  if (footer)
-    entrance(footer).from(footer.firstElementChild.children, {
-      opacity: 0,
-      y: 24,
-      stagger: 0.09,
-      clearProps: "transform,opacity",
-    });
-  return () => splits.forEach((split) => split.revert());
+  // A filter can bring the bottom of a long page into view without scrolling.
+  let refresh;
+  const size = new ResizeObserver(() => {
+    clearTimeout(refresh);
+    refresh = setTimeout(() => ScrollTrigger.refresh(true), 100);
+  });
+  size.observe(main);
+  return () => {
+    size.disconnect();
+    clearTimeout(refresh);
+    splits.forEach((split) => split.revert());
+  };
 }
 
 // A circle expands from the entry point, then retracts toward the exit edge.

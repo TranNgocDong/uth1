@@ -4,44 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Rotate3D,
   Search,
-  X,
-  Grip,
   RotateCcw,
 } from "lucide-react";
 import { gsap } from "gsap";
 import { Brand } from "./Brand";
-import { Theme } from "./Navigation";
-import { portal } from "../content";
 
-const mainLinks = [
-  ["Tuyển sinh", "/tuyen-sinh", "admission"],
-  ["Đào tạo", "/dao-tao", "study"],
-  ["Sinh viên", "/sinh-vien", "student"],
-  ["Khoa học & Công nghệ", "/nghien-cuu", "research"],
-  ["Hợp tác quốc tế", "/hop-tac-quoc-te", "global"],
-  ["Tin tức & Sự kiện", "/tin-tuc", "news"],
-];
-const utilities = [
-  ["Thông báo", "/thong-bao"],
-  ["Dịch vụ trực tuyến", "/dich-vu"],
-  ["Danh bạ đơn vị", "/don-vi"],
-];
-const additional = [
-  ["Tra cứu văn bằng", "/tra-cuu-van-bang"],
-  ["Giới thiệu trường", "/gioi-thieu"],
-  ["Quản trị đại học", "/quan-tri"],
-  ["Cơ sở và địa chỉ", "/co-so-vat-chat"],
-  ["Phụ huynh", "/phu-huynh"],
-];
-
+import { mainLinks, utilities } from "./portalLinks";
+import PortalMenu from "./PortalMenu";
 export default function Hub() {
   const root = useRef(null),
-    menu = useRef(null),
     search = useRef(null),
     scene = useRef(null);
   const canvas = useRef(null),
@@ -107,11 +82,6 @@ export default function Hub() {
     setPreview("bridge");
     scene.current?.steer((step * Math.PI) / 8);
   };
-  const openMenu = () => {
-    setPreview("bridge");
-    menu.current.showModal();
-  };
-  const closeMenu = () => menu.current.close();
   return (
     <main
       id="uth-hub"
@@ -130,19 +100,7 @@ export default function Hub() {
           Trang chủ
         </a>
       </header>
-      <div className="gate-flags">
-        <button
-          type="button"
-          onClick={openMenu}
-          aria-haspopup="dialog"
-          aria-controls="gate-index"
-        >
-          Menu <Grip size={18} />
-        </button>
-        <a href={portal} rel="noopener noreferrer" target="_blank">
-          Cổng sinh viên <ArrowUpRight size={18} />
-        </a>
-      </div>
+      <PortalMenu onOpen={() => setPreview("bridge")} />
       <div className="gate-intro">
         <h1 className="gate-heading">
           <span>Cổng</span>{" "}
@@ -254,59 +212,6 @@ export default function Hub() {
           </a>
         ))}
       </nav>
-      <dialog
-        id="gate-index"
-        className="gate-menu"
-        ref={menu}
-        aria-label="Menu cổng thông tin"
-        data-lenis-prevent=""
-        onClick={(e) => {
-          if (e.target === e.currentTarget || e.target.closest("a"))
-            closeMenu();
-        }}
-      >
-        <div>
-          <header>
-            <a href="/" data-back-experience="" aria-label="Trang chủ UTH">
-              <Brand />
-            </a>
-            <button
-              className="gate-close"
-              onClick={closeMenu}
-              aria-label="Đóng menu"
-              autoFocus
-            >
-              Đóng
-              <X size={19} />
-            </button>
-          </header>
-          <nav aria-label="Chuyên mục chính">
-            {mainLinks.map(([label, href]) => (
-              <a key={href} href={href} data-portal-page="">
-                {label}
-                <ArrowRight />
-              </a>
-            ))}
-          </nav>
-          <nav aria-label="Tiện ích và thông tin">
-            {[...utilities, ...additional].map(([label, href]) => (
-              <a key={href} href={href} data-portal-page="">
-                {label}
-                <ArrowUpRight size={15} />
-              </a>
-            ))}
-          </nav>
-          <footer>
-            <a href={portal} rel="noopener noreferrer" target="_blank">
-              Cổng sinh viên <ArrowUpRight size={16} />
-            </a>
-            <a href="https://ut.edu.vn/en/" lang="en">
-              English ↗
-            </a>
-            <Theme />
-          </footer>
-        </div>
-      </dialog>
     </main>
   );
 }

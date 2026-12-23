@@ -69,10 +69,10 @@ export function Hero() {
     setIndex((i + slides.length) % slides.length);
   }
   return (
-    <section aria-label="Banner UTH" className="bg-light-primary text-white">
-      <h1 className="sr-only">Banner UTH</h1>
+    <section aria-label="Banner UTH" className="portal-banners">
+      <h2 className="font-headline">Thông tin từ UTH</h2>
       <div
-        className="max-w-7xl mx-auto md:px-6 md:py-5"
+        className="portal-slides"
         {...pauseEvents}
         onTouchStart={(e) => {
           touch.current = e.touches[0].clientX;
@@ -86,7 +86,7 @@ export function Hero() {
       >
         <div
           ref={banner}
-          className="hero-window relative aspect-[25/8] overflow-hidden md:rounded-md"
+          className="hero-window relative aspect-[25/8] overflow-hidden"
         >
           {slides.map((slide, i) => (
             <div
@@ -99,7 +99,8 @@ export function Hero() {
                 decoding="async"
                 src={slide.img}
                 alt={slide.title}
-                fetchPriority={i === 0 ? "high" : "low"}
+                loading="lazy"
+                fetchPriority="low"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -194,7 +195,7 @@ export function Directory() {
       >
         <div className="wrap">
           <div className="between mb-5">
-            <h2>Liên kết đơn vị và tổ chức</h2>
+            <h2 className="font-headline">Liên kết đơn vị và tổ chức</h2>
             <div className="row text-light-primary dark:text-dark-primary">
               <Arrows label="Tổ chức" change={shift} />
             </div>
@@ -227,7 +228,7 @@ export function Directory() {
         </div>
       </section>
       <section className="other-links wrap pad">
-        <h2>Liên kết khác</h2>
+        <h2 className="font-headline">Liên kết khác</h2>
         <div
           ref={tabs}
           className="relative flex gap-x-6 flex-wrap my-5 border-b border-line"

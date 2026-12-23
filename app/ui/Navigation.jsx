@@ -255,8 +255,26 @@ export function Overlays() {
       if (b.matches("#watch-film-btn,[data-film]")) set("film");
       if (b.matches("#open-consult-btn")) set("consult");
     };
+    function find(e) {
+      if (
+        e.key === "/" &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !e.metaKey &&
+        !e.target.matches("input,textarea,select,[contenteditable]") &&
+        !document.querySelector("dialog[open]") &&
+        document.querySelector(".portal-head")
+      ) {
+        e.preventDefault();
+        set("search");
+      }
+    }
     document.addEventListener("click", handle);
-    return () => document.removeEventListener("click", handle);
+    document.addEventListener("keydown", find);
+    return () => {
+      document.removeEventListener("click", handle);
+      document.removeEventListener("keydown", find);
+    };
   }, []);
   useEffect(() => {
     const dialog = box.current;
