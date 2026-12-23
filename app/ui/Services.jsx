@@ -17,16 +17,21 @@ export function Services() {
     types.split(" ").includes(groups[group][0]),
   );
   const count = shown.filter(Boolean).length;
+  // Balance the final rows in the three-column layout (e.g. 7 → 3 + 2 + 2).
+  const wide = count % 3 === 1 ? 4 : count % 3;
   let slot = 0;
   return (
     <section id="hub-services" className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-headline text-headline-lg">
-            <Link href="/dich-vu">Dịch vụ trực tuyến</Link>
-          </h1>
-        </div>
-        <div className="service-filters flex flex-wrap gap-1">
+      <div
+        id="tien-ich"
+        className="flex flex-wrap items-end justify-between gap-4 scroll-mt-40"
+      >
+        <h1 className="font-headline text-headline-lg">Dịch vụ trực tuyến</h1>
+        <div
+          role="group"
+          aria-label="Lọc dịch vụ theo nhóm người dùng"
+          className="service-filters flex flex-wrap gap-1"
+        >
           {groups.map(([code, label], i) => (
             <button
               key={code}
@@ -60,7 +65,7 @@ export function Services() {
                 key={icon}
                 className="service-slot"
                 data-out={visible ? undefined : ""}
-                data-wide={count % 3 === 2 && remaining <= 2 ? "" : undefined}
+                data-wide={visible && remaining <= wide ? "" : undefined}
                 data-last={count % 2 && remaining === 1 ? "" : undefined}
                 inert={!visible}
               >
@@ -99,13 +104,13 @@ export function Services() {
       </div>
       <nav className="help-links text-label-lg" aria-label="Hỗ trợ sinh viên">
         {guides.slice(0, 4).map(({ label, id }) => (
-          <Link key={id} href={"/dich-vu#" + id}>
+          <a key={id} href={"#" + id}>
             {label}
-          </Link>
+          </a>
         ))}
-        <Link href="/dich-vu#huong-dan">
+        <a href="#huong-dan">
           Tất cả hướng dẫn <span aria-hidden="true">→</span>
-        </Link>
+        </a>
       </nav>
     </section>
   );

@@ -1,3 +1,5 @@
+import "@fontsource/chakra-petch/700.css";
+import "./detail.css";
 import Link from "next/link";
 import { pages } from "../records";
 import { HubHeader, MobileHeader, Contacts } from "./HubChrome";

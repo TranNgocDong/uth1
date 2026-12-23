@@ -146,7 +146,7 @@ function Search() {
         ["Tuyển sinh 2026", "/tuyen-sinh"],
         ["Hướng dẫn sinh viên", "/dich-vu#huong-dan"],
         ["Danh bạ 31 đơn vị", "/don-vi"],
-        ["Thông báo mới", "/tin-tuc#thong-bao"],
+        ["Thông báo mới", "/thong-bao"],
       ];
   return (
     <>

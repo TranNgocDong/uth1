@@ -28,7 +28,9 @@ export function Curtain() {
       el.hidden = true;
     }
     function navigate(e) {
-      const a = e.target.closest("a[data-launch-hub],a[data-back-experience]");
+      const a = e.target.closest(
+        "a[data-launch-hub],a[data-back-experience],a[data-portal-page]",
+      );
       if (
         !a ||
         e.defaultPrevented ||
@@ -44,34 +46,61 @@ export function Curtain() {
       if (pending.current) return;
       const to = a.pathname;
       el.hidden = false;
-      el.querySelector("#curtain-title").textContent =
-        to === "/" ? "Quay lại trang giới thiệu" : "Đang mở cổng thông tin";
+      const page = a.hasAttribute("data-portal-page");
+      el.querySelector("#curtain-title").textContent = page
+        ? a.textContent
+        : to === "/"
+          ? "Quay lại trang giới thiệu"
+          : "Đang mở cổng thông tin";
       const crest = el.querySelector("#curtain-crest");
-      const timeline = gsap
-        .timeline({ onComplete: clear })
-        .fromTo(
-          el,
-          { opacity: 1, clipPath: "circle(0% at 50% 50%)" },
-          {
-            clipPath: "circle(73% at 50% 50%)",
-            duration: 0.41,
-            ease: "power3.inOut",
-          },
-          0,
-        )
-        .fromTo(
-          crest,
-          { scale: 0.68, opacity: 0 },
-          { scale: 1, opacity: 1, ease: "power3.out", duration: 0.35 },
-          0.18,
-        )
-        .addPause(0.45, () => router.push(to, { scroll: false }))
-        .to(
-          crest,
-          { scale: 3.1, opacity: 0, duration: 0.41, ease: "power2.in" },
-          0.62,
-        )
-        .to(el, { opacity: 0, ease: "power2.inOut", duration: 0.41 }, 0.62);
+      const timeline = page
+        ? gsap
+            .timeline({ onComplete: clear })
+            .fromTo(
+              el,
+              { opacity: 1, clipPath: "inset(0 0 0 100%)" },
+              {
+                clipPath: "inset(0 0 0 0%)",
+                ease: "power3.inOut",
+                duration: 0.34,
+              },
+            )
+            .set(crest, { opacity: 1, scale: 1 }, 0)
+            .addPause(0.35, () => router.push(to, { scroll: false }))
+            .to(
+              el,
+              {
+                clipPath: "inset(0 100% 0 0)",
+                duration: 0.43,
+                ease: "power3.inOut",
+              },
+              0.4,
+            )
+        : gsap
+            .timeline({ onComplete: clear })
+            .fromTo(
+              el,
+              { opacity: 1, clipPath: "circle(0% at 50% 50%)" },
+              {
+                clipPath: "circle(73% at 50% 50%)",
+                duration: 0.41,
+                ease: "power3.inOut",
+              },
+              0,
+            )
+            .fromTo(
+              crest,
+              { scale: 0.68, opacity: 0 },
+              { scale: 1, opacity: 1, ease: "power3.out", duration: 0.35 },
+              0.18,
+            )
+            .addPause(0.45, () => router.push(to, { scroll: false }))
+            .to(
+              crest,
+              { scale: 3.1, opacity: 0, duration: 0.41, ease: "power2.in" },
+              0.62,
+            )
+            .to(el, { opacity: 0, ease: "power2.inOut", duration: 0.41 }, 0.62);
       pending.current = { timeline, to, timeout: setTimeout(clear, 6000) };
     }
     document.addEventListener("click", navigate);

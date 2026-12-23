@@ -1,0 +1,72 @@
+/* Portal pages share the landing's type and clipped controls. */
+.paper.detail {
+  --paper: #f3f3ef;
+  --ink: #141b1e;
+  --brand: #122a30;
+  --on: #fff;
+  --low: #e6ece9;
+  --line: #c8cecb;
+  --gold: #a71c2c;
+  --portal-cut: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+}
+.dark .paper.detail {
+  --paper: #0e2025;
+  --ink: #f1f1eb;
+  --low: #162b30;
+  --line: #32484e;
+  --brand: #a9dfda;
+  --on: #0e2025;
+  --gold: #ff919b;
+}
+.paper.detail main :is(h1, h2.font-headline, h2.font-display),
+.paper.detail .mast-brand > span {
+  font-family: "Chakra Petch", var(--font-body);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+}
+.paper.detail .mast-brand > span {
+  font-size: 21px;
+}
+.paper.detail .mast-brand small {
+  font: 400 14px/1.4 var(--font-body);
+  letter-spacing: 0;
+}
+.paper.detail .primary,
+.paper.detail #open-consult-btn {
+  border-radius: 0;
+  clip-path: var(--portal-cut);
+}
+.paper.detail .primary:focus-visible,
+.paper.detail #open-consult-btn:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.paper.detail .mast-tools .primary {
+  background: #c42439;
+  color: white;
+}
+.paper.detail .mast-tools .primary:hover {
+  background: #006563;
+}
+.paper.detail :is(.card, .field, main .rounded-xl) {
+  border-radius: 4px;
+}
+.paper.detail :is(.crumbs, .reading-sources) a:hover {
+  color: var(--gold);
+}
+.paper.detail main .archive-row h2 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+@media (max-width: 767px) {
+  .paper.detail .archive-row h2 {
+    grid-column: 1;
+  }
+}

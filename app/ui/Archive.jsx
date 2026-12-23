@@ -1,87 +1,121 @@
 "use client";
+
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { matches } from "../records";
-const dateKey = (entry) => entry.date.split("/").reverse().join("");
-export function Archive({ entries }) {
+import { useSwap } from "../motion";
+import { Pager } from "./NewsPager";
+
+const pageSize = 6;
+
+export function Archive({ entries, notices = false }) {
   const [query, search] = useState("");
-  const [category, select] = useState(0);
-  const [limit, show] = useState(6);
-  const list = entries
-    .filter(
-      (item) =>
-        (!category || item.isNotice === (category === 2)) &&
-        matches(query, item.title, item.category, item.date),
-    )
-    .sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
+  const [category, select] = useState("");
+  const [page, setPage, results] = useSwap("feed");
+  const categories = [...new Set(entries.map((entry) => entry.category))];
+  const list = entries.filter(
+    (item) =>
+      (!category || item.category === category) &&
+      matches(query, item.title, item.category, item.date),
+  );
+  const title = notices ? "Thông báo" : "Kho tin UTH";
+  const Heading = notices ? "h1" : "h2";
+  const RowTitle = notices ? "h2" : "h3";
+
+  function clear() {
+    select("");
+    search("");
+    setPage(0);
+  }
+
   return (
-    <section id="kho-tin" className="catalog">
+    <section id={notices ? "kho-thong-bao" : "kho-tin"} className="catalog">
       <div className="catalog-title">
-        <h2 className="font-headline text-headline-lg">Kho tin UTH</h2>
+        <Heading className="font-headline text-headline-lg">{title}</Heading>
+        <Link
+          href={notices ? "/tin-tuc" : "/thong-bao"}
+          className="ink text-label-lg"
+        >
+          {notices ? "Tin tức và sự kiện" : "Thông báo"} →
+        </Link>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-[1fr_15rem]">
         <input
-          className="field sm:max-w-sm"
+          className="field"
           type="search"
           placeholder="Tìm theo tiêu đề, chủ đề hoặc ngày…"
-          aria-label="Tìm trong kho tin UTH"
+          aria-label={notices ? "Tìm thông báo" : "Tìm trong kho tin UTH"}
           value={query}
           onChange={(e) => {
             search(e.target.value);
-            show(6);
+            setPage(0);
           }}
         />
+        <select
+          className="field"
+          value={category}
+          aria-label="Lọc theo chủ đề"
+          onChange={(e) => {
+            select(e.target.value);
+            setPage(0);
+          }}
+        >
+          <option value="">Tất cả chủ đề</option>
+          {categories.map((label) => (
+            <option key={label} value={label}>
+              {label}
+            </option>
+          ))}
+        </select>
       </div>
       <div className="catalog-title">
-        <div className="flex flex-wrap gap-2">
-          {["Tất cả", "Tin tức", "Thông báo"].map((label, i) => (
-            <button
-              key={label}
-              className="chip"
-              aria-pressed={category === i}
-              onClick={() => {
-                select(i);
-                show(6);
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <span aria-live="polite">{list.length} kết quả</span>
-      </div>
-      <div className="course-results">
-        {list.slice(0, limit).map((item) => (
-          <Link
-            key={item.slug}
-            className="archive-row"
-            prefetch={false}
-            href={"/tin-tuc/" + item.slug}
-          >
-            <span>{item.date || item.category}</span>
-            <h3>{item.title}</h3>
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        ))}
-        {!list.length && (
-          <p>
-            Không tìm thấy bài phù hợp.{" "}
-            <button
-              className="underline"
-              onClick={() => {
-                select(0);
-                search("");
-              }}
-            >
+        <div className="flex items-center gap-4 text-label-lg">
+          <span aria-live="polite">{list.length} kết quả</span>
+          {(category || query) && (
+            <button className="underline" onClick={clear}>
               Xóa bộ lọc
             </button>
-          </p>
+          )}
+        </div>
+        {list.length > pageSize && (
+          <Pager
+            label={title}
+            page={page}
+            set={setPage}
+            count={Math.ceil(list.length / pageSize)}
+          />
         )}
       </div>
-      {list.length > limit && (
-        <button className="primary self-center" onClick={() => show(limit + 6)}>
-          Xem thêm ↓
-        </button>
-      )}
+      <div className="motion-box" ref={results}>
+        <div className="course-results" key={page}>
+          {list.slice(page * pageSize, (page + 1) * pageSize).map((item) => (
+            <Link
+              key={item.slug}
+              className="archive-row group"
+              prefetch={false}
+              href={"/tin-tuc/" + item.slug}
+            >
+              <span>
+                {item.date && (
+                  <time
+                    className="block"
+                    dateTime={item.date.split("/").reverse().join("-")}
+                  >
+                    {item.date}
+                  </time>
+                )}
+                {item.category}
+              </span>
+              <RowTitle className="col-start-1 md:col-start-2 group-hover:underline underline-offset-4">
+                {item.title}
+              </RowTitle>
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          ))}
+          {!list.length && <p role="status">Không tìm thấy bài phù hợp.</p>}
+        </div>
+      </div>
     </section>
   );
 }

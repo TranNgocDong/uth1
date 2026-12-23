@@ -36,8 +36,8 @@ export default async function Page({ params }) {
     .slice(0, 3);
   return (
     <Reading
-      index={3}
-      section={isNotice ? "Thông báo" : "Tin tức"}
+      index={isNotice ? 6 : 3}
+      section={category}
       title={title}
       eyebrow={[category, date].filter(Boolean).join(" · ")}
       lead={lead}
@@ -54,7 +54,9 @@ export default async function Page({ params }) {
       ]}
       related={[
         ...group.map((p) => [p.title, articlePath(p.url)]),
-        ["Tất cả thông báo", "/tin-tuc#thong-bao"],
+        isNotice
+          ? ["Tất cả thông báo", "/thong-bao"]
+          : ["Tin tức và sự kiện", "/tin-tuc"],
       ]}
     >
       {paragraphs.map((paragraph, i) => (

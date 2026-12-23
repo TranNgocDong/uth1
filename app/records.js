@@ -21,11 +21,13 @@ export function matches(query, ...items) {
 }
 export const pages = [
   ["Cổng thông tin", "/hub"],
-  ["Tuyển sinh & Đào tạo", "/tuyen-sinh"],
+  ["Tuyển sinh", "/tuyen-sinh"],
   ["Danh bạ 31 đơn vị", "/don-vi"],
   ["Tin tức – Sự kiện", "/tin-tuc"],
-  ["Tra cứu & Dịch vụ", "/dich-vu"],
+  ["Dịch vụ trực tuyến", "/dich-vu"],
   ["Cổng sinh viên", portal],
+  ["Thông báo", "/thong-bao"],
+  ["Sinh viên", "/sinh-vien"],
 ];
 const tags = ["Thể thao", "Học thuật", "Hàng hải", "Nghiên cứu"];
 const summaries = [
@@ -90,6 +92,7 @@ export const sections = [
     ["Chức năng và nhiệm vụ", "/chuc-nang-nhiem-vu"],
     ["Ban Giám hiệu", "/ban-giam-hieu"],
     ["Cơ sở vật chất và địa chỉ", "/co-so-vat-chat"],
+    pages[7],
     ["Đời sống sinh viên", "/doi-song-sinh-vien"],
     pages[3],
   ],
@@ -123,8 +126,10 @@ export const sections = [
   [
     pages[0],
     pages[3],
-    ["Thông báo mới", "/tin-tuc#thong-bao"],
+    pages[6],
+    pages[7],
     pages[4],
+    ["Tra cứu văn bằng", "/tra-cuu-van-bang"],
     ["Hướng dẫn sinh viên", "/dich-vu#huong-dan"],
     ["Thư viện", "/don-vi/42"],
     ["Các dịch vụ trực tuyến", "/dich-vu#tien-ich"],
@@ -140,7 +145,7 @@ export const servicePaths = [
   "/tuyen-sinh",
   "/dao-tao",
   "/hoc-bong",
-  "/dich-vu",
+  "/tra-cuu-van-bang",
   "/hoi-dong-giao-su",
   services[6][1],
   "/don-vi/42",
@@ -149,7 +154,7 @@ export const servicePaths = [
   "/don-vi/49",
   "/hop-tac-quoc-te",
   services[12][1],
-  "/tin-tuc#thong-bao",
+  "/thong-bao",
 ];
 export const searchIndex = [
   ...pages,
@@ -181,7 +186,7 @@ export const searchIndex = [
   ]),
   ...news.map(([label, url]) => [label, articlePath(url)]),
   ...notices.map(([label, url]) => [label, articlePath(url)]),
-  ["Tra cứu trong kho tin UTH", "/tin-tuc#kho-tin", "tìm thông báo sự kiện"],
+  ["Tra cứu trong kho tin UTH", "/tin-tuc#kho-tin", "tìm tin tức sự kiện"],
   ...sections.flat(),
   ...orgs.map(([n, t, url]) => [n + " · " + t, url]),
 ].filter(

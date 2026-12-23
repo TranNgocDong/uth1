@@ -15,13 +15,13 @@ const aliases = {
   "tin-tuc": "hub-news",
   "m-news": "hub-news",
 };
-const hubIds = new Set([
-  "uth-hub",
-  "hub-services",
-  "hub-news",
-  "hub-units",
-  "hub-footer",
-  "thong-bao",
+const portalAnchors = new Map([
+  ["uth-hub", "/hub"],
+  ["hub-services", "/dich-vu"],
+  ["hub-news", "/tin-tuc"],
+  ["hub-units", "/don-vi"],
+  ["hub-footer", "/co-so-vat-chat#hub-footer"],
+  ["thong-bao", "/thong-bao"],
 ]);
 function anchorId(hash) {
   const key = hash.replace(/^#/, "");
@@ -136,8 +136,11 @@ export default function Motion() {
       const restore = () => {
         if (!location.hash || location.pathname !== path) return;
         const id = anchorId(location.hash);
-        if (path === "/" && hubIds.has(id)) {
-          router.replace(id === "uth-hub" ? "/hub" : "/hub#" + id);
+        if (
+          ((path === "/" || path === "/hub") && portalAnchors.has(id)) ||
+          (path === "/tin-tuc" && id === "thong-bao")
+        ) {
+          router.replace(portalAnchors.get(id));
           return;
         }
         scrollToEl(targetFor(location.hash), true);

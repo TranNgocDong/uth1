@@ -58,10 +58,31 @@
     ],
     ["mail", "Webmail", "Hộp thư điện tử của trường", "all giangvien", 12],
     [
+      "campaign",
+      "Thông báo mới",
+      "Thông báo do trường công bố",
+      "all sinhvien thisinh giangvien phuhuynh",
+      13
+    ],
+    [
+      "history_edu",
+      "Sau đại học",
+      "Chương trình thạc sĩ và tiến sĩ",
+      "all thisinh giangvien",
+      9
+    ],
+    [
+      "cast_for_education",
+      "Đào tạo thường xuyên",
+      "Chương trình và lịch tuyển sinh",
+      "all thisinh",
+      10
+    ],
+    [
       "calculate",
       "Ước tính học phí",
       "Tính theo số tín chỉ đăng ký",
-      "thisinh phuhuynh",
+      "thisinh phuhuynh sinhvien",
       "/hoc-phi"
     ],
     [
@@ -94,10 +115,10 @@
     ],
     [
       "public",
-      "Hợp tác quốc tế",
+      "Đào tạo quốc tế",
       "Chương trình và đối tác",
-      "doitac",
-      "/hop-tac-quoc-te"
+      "all thisinh doitac",
+      11
     ],
     ["science", "Nghiên cứu", "Khoa học và công nghệ", "doitac", "/nghien-cuu"],
     ["contacts", "Danh bạ UTH", "Liên hệ các đơn vị", "doitac", "/don-vi"],

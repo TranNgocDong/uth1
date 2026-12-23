@@ -138,7 +138,7 @@
     "related": [
       [
         "Thông báo của trường",
-        "/tin-tuc#thong-bao"
+        "/thong-bao"
       ],
       [
         "Quản trị đại học",
@@ -172,7 +172,7 @@
       ],
       [
         "Thông báo mới",
-        "/tin-tuc#thong-bao"
+        "/thong-bao"
       ],
       [
         "Tạp chí KHCN và GTVT",
@@ -198,7 +198,7 @@
     "related": [
       [
         "Thông báo của trường",
-        "/tin-tuc#thong-bao"
+        "/thong-bao"
       ],
       [
         "Phòng Đào tạo",
@@ -280,7 +280,7 @@
     "related": [
       [
         "Tra cứu văn bằng và chứng chỉ",
-        "/dich-vu"
+        "/tra-cuu-van-bang"
       ],
       [
         "Viện Năng lượng và Giao thông",
@@ -293,7 +293,7 @@
     "related": [
       [
         "Thông báo mới",
-        "/tin-tuc#thong-bao"
+        "/thong-bao"
       ],
       [
         "Xin giấy tờ sinh viên",
@@ -310,11 +310,11 @@
     "related": [
       [
         "Tra cứu văn bằng và chứng chỉ",
-        "/dich-vu"
+        "/tra-cuu-van-bang"
       ],
       [
         "Thông báo mới",
-        "/tin-tuc#thong-bao"
+        "/thong-bao"
       ]
     ]
   },
