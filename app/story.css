@@ -112,17 +112,6 @@
 [data-story] article .story-copy > .font-mono,
 [data-story] #topic-01 .story-copy > div:first-child > span {
   letter-spacing: 0.085em;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-[data-story] article .story-copy > .font-mono::before,
-[data-story] #topic-01 .story-copy > div:first-child > span::before {
-  content: "";
-  width: 34px;
-  height: 1px;
-  background: currentColor;
-  flex-shrink: 0;
 }
 [data-story] #topic-01 .story-copy {
   width: min(41vw, 595px);
@@ -231,9 +220,6 @@
   margin-inline: auto;
   width: min(92%, 910px);
 }
-[data-story] :is(#topic-09, #m-topic-09) .story-copy > span::before {
-  display: none;
-}
 [data-story] #topic-09 .story-copy p {
   max-width: 62ch;
 }
@@ -324,11 +310,7 @@
   }
   [data-story] article .story-copy > .font-mono {
     font-size: 12px;
-    gap: 8px;
     letter-spacing: 0.03em;
-  }
-  [data-story] article .story-copy > .font-mono::before {
-    width: 18px;
   }
   [data-story] article .story-photo > img {
     height: 78%;
