@@ -10,7 +10,7 @@ const actions = {
 };
 const photos = {
   "gioi-thieu": ["7.webp", "Khuôn viên UTH"],
-  "lich-su": ["1.webp", "Tư liệu về trường trong những năm đầu"],
+  "lich-su": ["1.webp", "Tư liệu lễ khai giảng của trường"],
   "su-menh": ["3.webp", "Sinh viên thực hành trên hệ thống mô phỏng hàng hải"],
   "co-so-vat-chat": ["6.webp", "Một góc cơ sở đào tạo của UTH"],
   "dao-tao": ["4.webp", "Giờ thực hành của sinh viên UTH"],
@@ -72,6 +72,12 @@ export default async function Page({ params }) {
       alt={alt}
       sources={topic.sources}
       related={[
+        ...(slug === "lich-su"
+          ? [
+              ["Xem dòng thời gian", "/#topic-03"],
+              ["UTH tại AMFUF 2026", "/tin-tuc/29682"],
+            ]
+          : []),
         ["Tra ngành và điểm chuẩn", "/tuyen-sinh"],
         ...(related[slug] || []).map((s) => [topics[s].title, "/" + s]),
         ["Danh bạ đơn vị", "/don-vi"],

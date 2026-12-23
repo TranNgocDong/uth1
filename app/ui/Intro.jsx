@@ -1,3 +1,4 @@
+import { History } from "./History";
 import { Brand } from "./Brand";
 import {
   ArrowDown,
@@ -178,33 +179,7 @@ export function DesktopIntro() {
             </div>
           </article>
 
-          <article
-            className="exp-chapter grid grid-cols-12 gap-gutter-xl items-center"
-            id="topic-03"
-          >
-            <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-mono-md text-accent">
-                03 / 09 · LỊCH SỬ HÌNH THÀNH
-              </span>
-              <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Hành trình từ năm 1988
-              </h2>
-              <p className="font-body text-body-lg text-light-on-primary/80">
-                Khóa đầu tiên năm học 1988–1989 có 253 sinh viên. Năm 1991, Phân
-                hiệu Đại học Hàng hải ra đời, tiền thân của Trường Đại học Giao
-                thông vận tải TP.HCM thành lập ngày 26/4/2001.
-              </p>
-            </div>
-            <div className="story-photo col-span-12 lg:col-span-7">
-              <img
-                alt="Tư liệu về lễ khai giảng tại UTH"
-                className="w-full h-80 object-cover rounded-xl border border-light-on-primary/20"
-                decoding="async"
-                loading="lazy"
-                src="/uth/1.webp"
-              />
-            </div>
-          </article>
+          <History />
 
           <article
             className="exp-chapter grid grid-cols-12 gap-gutter-xl items-center"
@@ -473,30 +448,7 @@ export function MobileIntro() {
               </p>
             </div>
           </article>
-          <article className="flex flex-col gap-gutter-sm" id="m-topic-03">
-            <div className="story-photo contents">
-              <img
-                alt="Tư liệu về lễ khai giảng tại UTH"
-                className="w-full h-44 object-cover rounded-xl border border-light-on-primary/20"
-                decoding="async"
-                loading="lazy"
-                src="/uth/1.webp"
-              />
-            </div>
-            <div className="story-copy contents">
-              <span className="font-mono text-mono-md text-accent">
-                03 / 09 · LỊCH SỬ 1988 – 2026
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile">
-                Hành trình 38 năm phát triển
-              </h2>
-              <p className="font-body text-body-md text-light-on-primary/80">
-                Năm học 1988–1989, trường đón 253 sinh viên đầu tiên. Ngày
-                26/4/2001, Trường Đại học Giao thông vận tải TP.HCM chính thức
-                ra đời.
-              </p>
-            </div>
-          </article>
+          <History mobile />
           <article className="flex flex-col gap-gutter-sm" id="m-topic-04">
             <div className="story-photo contents">
               <img

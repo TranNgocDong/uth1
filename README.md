@@ -21,6 +21,9 @@ Mở [localhost](http://localhost:3000). Để kiểm tra bản tối ưu, dừn
 - Trang giới thiệu nằm ở `/`, còn trang dịch vụ nằm ở `/hub`. Dùng `/#topic-05` để mở một chủ đề. Liên kết cũ `/#uth-hub` sẽ chuyển đến `/hub`. Các trang chi tiết gồm `/tuyen-sinh`, `/don-vi`, `/tin-tuc` và `/dich-vu`.
 - Trên UTH Hub, `app/ui/hubMotion.js` dùng ScrollTrigger và SplitText để mở tiêu đề và ảnh khi cuộn. `app/ui/useServices.js` dùng Flip để chuyển các ô dịch vụ giữa các bộ lọc. Người dùng có thể vuốt ngang trên bản tin bằng điện thoại hoặc bấm mũi tên chuyển trang. Chế độ giảm chuyển động giữ nguyên các thao tác này và tắt hiệu ứng.
 
+- Phần [lịch sử hình thành](https://uth1.vercel.app/#topic-03) dùng `app/ui/History.jsx` và `app/ui/historyWheel.js`. Mỗi mốc có một vị trí cuộn riêng, hỗ trợ kéo ảnh, vuốt và chọn năm bằng bàn phím. Bản tĩnh hiển thị theo thứ tự thời gian. Khi sửa các mốc, đối chiếu thêm bài chi tiết trong `app/topics.json` và [ghi chú ảnh](PHOTOS.md).
+- Bố cục ảnh xoay tham khảo [Creative Reference Library](https://crl-2026.webflow.io/library) và [CarterOgunsola trên Osmo](https://www.osmo.supply/showcase/carterogunsola). Mã điều khiển vòng ảnh viết riêng cho trang UTH.
+
 ## Nội dung
 
 - [Logo và biểu trưng](LOGOS.md) lấy từ Cổng sinh viên UTH. [Ảnh và phim giới thiệu](PHOTOS.md) có ghi chú về nguồn và các giới hạn xác minh. Phim trên YouTube chỉ tải sau khi bấm xem.

@@ -1,12 +1,22 @@
+import { createHistoryWheel } from "./historyWheel";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // One sticky stage follows real scroll position, including touch, keyboard
 // and scrollbar input. There is no wheel handler or scroll snapping.
-export function createStory(root) {
+export function createStory(root, jump) {
   const stage = root.querySelector(".story-stage");
   const sections = [...stage.querySelectorAll("section,article")];
-  const travel = sections.length - 1 + 0.25;
+  const historySection = sections.findIndex((s) =>
+    s.classList.contains("history"),
+  );
+  const wheel = createHistoryWheel(sections[historySection], (i) =>
+    jump(position(historySection + i)),
+  );
+  const stops = sections.flatMap((_, index) =>
+    index === historySection ? Array(wheel.count).fill(index) : [index],
+  );
+  const travel = stops.length - 1 + 0.25;
   root.style.setProperty("--travel", travel * 82 + "svh");
   root.dataset.story = "";
 
@@ -19,7 +29,8 @@ export function createStory(root) {
     gsap.set([copy, photo], { autoAlpha: 0 });
     return { section, photo, copy, title, image, tween: null };
   });
-  let current = -1;
+  let current = -1,
+    stop = -1;
 
   // Finish the dissolve even if scrolling stops at a boundary. Never leave
   // two sets of faces or text superimposed while the visitor is reading.
@@ -78,22 +89,30 @@ export function createStory(root) {
   function render(progress, instant = false) {
     const time = progress * travel;
     // A small dead zone keeps trackpad inertia from toggling the same title.
-    const index = Math.min(Math.round(time), frames.length - 1);
-    if (current < 0 || instant || Math.abs(time - current) > 0.53)
-      show(index, instant);
+    const index = Math.min(Math.round(time), stops.length - 1);
+    if (stop < 0 || instant || Math.abs(time - stop) > 0.53) {
+      stop = index;
+      const scene = stops[index];
+      if (scene === historySection)
+        wheel.display(index - historySection, instant || scene !== current);
+      show(scene, instant);
+    }
     for (
       let i = Math.max(0, current - 1);
       i <= Math.min(current + 1, frames.length - 1);
       i++
     ) {
       const frame = frames[i];
-      const t = gsap.utils.clamp(0, 1, (time - i + 1) / 2);
+      if (i === historySection) continue;
+      const t = gsap.utils.clamp(0, 1, (time - stops.indexOf(i) + 1) / 2);
       const zoom = i % 2 ? t : 1 - t;
       const amount = frame.section.id === "topic-04" ? 0.03 : 0.115;
       frame.image.style.transform = "scale(" + (1 + amount * zoom) + ")";
     }
   }
   const distance = () => root.offsetHeight - stage.offsetHeight;
+  const position = (index) =>
+    root.getBoundingClientRect().top + scrollY + (distance() * index) / travel;
   const trigger = ScrollTrigger.create({
     trigger: root,
     start: "top top",
@@ -104,16 +123,12 @@ export function createStory(root) {
   render(trigger.progress, true);
   return {
     position(el) {
-      const index = sections.indexOf(el);
-      if (index < 0) return;
-      return (
-        root.getBoundingClientRect().top +
-        scrollY +
-        (distance() * index) / travel
-      );
+      const index = stops.indexOf(sections.indexOf(el));
+      if (index >= 0) return position(index);
     },
     destroy() {
       trigger.kill();
+      wheel.destroy();
       delete root.dataset.story;
       delete root.dataset.current;
       root.style.removeProperty("--travel");

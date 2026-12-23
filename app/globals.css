@@ -1,6 +1,7 @@
 @import "./tokens.css";
 @import "./media.css";
 @import "./story.css";
+@import "./history.css";
 @import "./hub.css";
 :root {
   --paper: #f8f5ed;

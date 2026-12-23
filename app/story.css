@@ -172,42 +172,12 @@
     linear-gradient(90deg, #07161b 10%, #07161bd6 28%, #07161b20 52%),
     linear-gradient(0deg, #07161b85, transparent 65%);
 }
-[data-story] :is(#topic-03, #topic-04, #topic-05) {
+[data-story] :is(#topic-04, #topic-05) {
   --angle: 270deg;
 }
-[data-story] :is(#topic-03, #topic-04, #topic-05) .story-copy {
+[data-story] :is(#topic-04, #topic-05) .story-copy {
   right: var(--pad);
   left: auto;
-}
-[data-story] :is(#topic-03, #m-topic-03) .story-photo {
-  background: radial-gradient(ellipse at 28% 60%, #21454a, #07161b 74%);
-}
-[data-story] #topic-03 .story-photo::after {
-  content: "1988";
-  font-family: var(--font-headline);
-  color: transparent;
-  -webkit-text-stroke: 1px #efcf9833;
-  font-size: 42vw;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  left: -0.06em;
-  top: auto;
-  bottom: -0.08em;
-  background: transparent;
-}
-[data-story] #topic-03 .story-photo > img {
-  position: absolute;
-  z-index: 1;
-  left: var(--pad);
-  top: var(--top);
-  bottom: 0;
-  margin: auto 0;
-  width: min(38vw, 530px);
-  height: auto;
-  padding: 9px;
-  background: #f8f5ed;
-  box-shadow: 0 22px 58px #0006;
-  rotate: -3deg;
 }
 [data-story] #topic-04 {
   --focal: 35% 0%;
@@ -364,19 +334,6 @@
     height: 78%;
     mask-image: linear-gradient(black 60%, transparent);
     object-position: center top;
-  }
-  [data-story] #m-topic-03 .story-photo > img {
-    position: absolute;
-    top: 17%;
-    left: 12%;
-    width: 76%;
-    height: auto;
-    max-height: 43%;
-    margin: 0;
-    background: #f8f5ed;
-    mask-image: none;
-    padding: 7px;
-    rotate: -3deg;
   }
   [data-story] #m-topic-04 .story-photo > img {
     object-position: 29% top;

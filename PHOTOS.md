@@ -34,3 +34,14 @@ Nút xem phim mở [UTH – Nơi sư tử vươn mình, chắp cánh cho thế h
 - `6.webp` là ảnh nhìn từ trên cao trong bản dựng cũ. Chưa có căn cứ xác nhận địa điểm là cơ sở của UTH.
 - `0.webp` là ảnh tàu hàng. Chưa có căn cứ xác nhận con tàu thuộc trường hay phục vụ đào tạo tại UTH.
 - `hai-trinh.mp4` ghi lại giao diện thử nghiệm trước đây. Nút xem phim hiện dẫn tới phim do UTH công bố.
+
+## Ảnh trên dòng thời gian
+
+Năm đang chọn biểu thị sự kiện được kể. Chú thích trên từng ảnh cho biết bối cảnh của tư liệu.
+
+- 1988 dùng ảnh tư liệu khai giảng `1.webp`. Chưa xác định năm chụp.
+- 1991 dùng ảnh UTH tại khu vực đóng tàu năm 2026 để minh họa ngành hàng hải. Xem mục 29530 trong [bảng nguồn ảnh](NEWS.md).
+- 2001 và 2013 dùng ảnh hiện nay của giảng đường và khuôn viên UTH, lần lượt là `2.webp` và `7.webp`.
+- 2026 dùng ảnh đại diện UTH tại lễ bế mạc AMFUF ở Hải Phòng. Xem mục 29682 trong [bảng nguồn ảnh](NEWS.md).
+
+Đối chiếu các mốc với [lịch sử hình thành](https://ut.edu.vn/articles/lich-su-hinh-thanh-8.html), [thành tích của trường](https://tuyensinh.ut.edu.vn/tong-quan/) và [thông tin đăng cai AMFUF](https://tuyensinh.ut.edu.vn/uth-ghi-dau-an-tai-amfuf-2026-va-chinh-thuc-dang-cai-dien-dan-nam-2027/).

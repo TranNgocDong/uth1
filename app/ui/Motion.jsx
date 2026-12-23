@@ -88,7 +88,12 @@ export default function Motion() {
           const intro = document.querySelector(
             c.mobile ? "#m-experience" : "#uth-experience",
           );
-          if (intro && c.roomy) story = createStory(intro);
+          if (intro && c.roomy)
+            story = createStory(intro, (position) => {
+              if (lenis) lenis.scrollTo(position, { immediate: true });
+              else window.scrollTo({ top: position, behavior: "instant" });
+              ScrollTrigger.update();
+            });
           const main = document.querySelector(".paper main");
           const dispose = main && animateHub(main, small, curtain);
           return () => {
