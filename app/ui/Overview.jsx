@@ -8,7 +8,7 @@ export function Overview() {
       <div className="flex flex-wrap items-end justify-between gap-gutter-sm">
         <div>
           <span className="font-mono text-mono-md text-light-secondary dark:text-dark-secondary">
-            DANH BẠ 31 ĐƠN VỊ TRỰC THUỘC &amp; MẠNG LƯỚI LIÊN KẾT
+            DANH BẠ 31 ĐƠN VỊ UTH
           </span>
           <h2 className="font-headline text-headline-md">
             Các Viện, Khoa, Phòng ban &amp; Trung tâm UTH
@@ -24,7 +24,7 @@ export function Overview() {
           <a
             key={heading}
             className="p-4 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant"
-            href="/don-vi"
+            href={"/don-vi?nhom=" + (category + 1)}
           >
             <h3 className="font-title text-title-md text-light-primary dark:text-dark-primary mb-2">
               {heading}
@@ -33,7 +33,7 @@ export function Overview() {
               {units
                 .filter((u) => u.category === category)
                 .slice(0, 5)
-                .map((u) => u.title.replace(/\s*\(xem cơ cấu tổ chức\)$/i, ""))
+                .map((u) => u.title)
                 .join(" · ")}
             </p>
           </a>

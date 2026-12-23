@@ -107,6 +107,10 @@ export default function Motion() {
       );
       const scrollToEl = (el, instant = false) => {
         if (!el) return;
+        if (el.matches("details.guide")) el.open = true;
+        const previous = document.querySelector(".unit-card[data-highlight]");
+        previous?.removeAttribute("data-highlight");
+        if (el.matches(".unit-card")) el.dataset.highlight = "";
         const destination = story?.position(el);
         if (destination !== undefined) {
           if (lenis) lenis.scrollTo(destination, { immediate: true });

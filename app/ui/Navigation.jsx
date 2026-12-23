@@ -7,7 +7,12 @@ import {
   CirclePlay,
   Search as SearchIcon,
 } from "lucide-react";
-import { normalize, searchIndex, menuItems } from "../records";
+import {
+  normalize,
+  matches as isMatch,
+  searchIndex,
+  menuItems,
+} from "../records";
 import { portal } from "../content";
 export function Icon({ children }) {
   return (
@@ -125,10 +130,17 @@ export function Navigation({ mobile = false }) {
 function Search() {
   const [q, set] = useState("");
   const matches = normalize(q)
-    ? searchIndex.filter(([n]) => normalize(n).includes(normalize(q)))
+    ? searchIndex
+        .filter(([n, , keywords]) => isMatch(q, n, keywords))
+        .sort(
+          ([a], [b]) =>
+            Number(normalize(b).includes(normalize(q))) -
+            Number(normalize(a).includes(normalize(q))),
+        )
     : [
         ["Cổng sinh viên", portal],
         ["Tuyển sinh 2026", "/tuyen-sinh"],
+        ["Hướng dẫn sinh viên", "/dich-vu#huong-dan"],
         ["Danh bạ 31 đơn vị", "/don-vi"],
         ["Thông báo mới", "/tin-tuc#thong-bao"],
       ];
@@ -138,7 +150,7 @@ function Search() {
         autoFocus
         type="search"
         className="field"
-        placeholder="Tìm dịch vụ, đơn vị, tin tức, thông báo..."
+        placeholder="Tìm ngành học, dịch vụ, đơn vị, tin tức…"
         aria-label="Tìm kiếm thông tin"
         value={q}
         onChange={(e) => set(e.target.value)}
@@ -260,7 +272,7 @@ export function Overlays() {
     story: "Khám phá UTH",
     search: "Tìm kiếm toàn website UTH",
     film: "Phim giới thiệu UTH",
-    consult: "Đăng ký tư vấn xét tuyển",
+    consult: "Hỏi về tuyển sinh",
   };
   return (
     <dialog
@@ -337,26 +349,53 @@ export function Overlays() {
                 e.preventDefault();
                 const form = new FormData(e.currentTarget);
                 location.href =
-                  "mailto:uth-hcmc@ut.edu.vn?subject=" +
+                  "mailto:tuyensinh@ut.edu.vn?subject=" +
                   encodeURIComponent(titles.consult) +
                   "&body=" +
-                  encodeURIComponent(form.get("name") + "\n" + form.get("tel"));
+                  encodeURIComponent(
+                    [
+                      "Kính gửi Trung tâm Tư vấn – Tuyển sinh UTH,",
+                      "",
+                      form.get("question"),
+                      "",
+                      "Trân trọng,",
+                      form.get("name"),
+                      form.get("tel"),
+                    ].join("\n"),
+                  );
               }}
             >
               <input
                 required
                 className="field"
                 name="name"
+                aria-label="Họ và tên"
                 placeholder="Họ và tên thí sinh / phụ huynh"
               />
               <input
-                required
+                aria-label="Số điện thoại liên hệ"
                 type="tel"
                 name="tel"
                 className="field"
-                placeholder="Số điện thoại liên hệ"
+                placeholder="Số điện thoại (nếu muốn được gọi lại)"
               />
-              <button className="primary">Gửi thông tin tư vấn</button>
+              <textarea
+                required
+                name="question"
+                className="field"
+                rows={4}
+                aria-label="Câu hỏi tuyển sinh"
+                placeholder="Bạn muốn hỏi về ngành học hay điều kiện xét tuyển nào?"
+              />
+              <p className="muted text-body-md">
+                Nút bên dưới mở ứng dụng email. Bạn có thể xem lại thư rồi gửi
+                đến{" "}
+                <a href="mailto:tuyensinh@ut.edu.vn" className="underline">
+                  tuyensinh@ut.edu.vn
+                </a>
+                .
+              </p>
+              <button className="primary">Soạn email tư vấn</button>
             </form>
           )}
         </div>

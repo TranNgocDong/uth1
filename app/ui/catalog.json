@@ -9,14 +9,14 @@
     [
       "how_to_reg",
       "Tuyển sinh 2026",
-      "Xét tuyển, ngành học, học phí",
+      "Mã xét tuyển và tư vấn ngành",
       "thisinh phuhuynh"
     ],
     ["menu_book", "Đào tạo", "Chương trình & quy chế", "sinhvien giangvien"],
     [
       "work",
-      "Học bổng – Việc làm",
-      "Kết nối doanh nghiệp & học bổng",
+      "Học bổng UTH",
+      "Điều kiện và hồ sơ đăng ký",
       "sinhvien doitac"
     ],
     [
@@ -33,17 +33,17 @@
     ],
     [
       "local_library",
-      "Thư viện số",
+      "Thư viện UTH",
       "Giáo trình, luận văn & cơ sở dữ liệu",
       "sinhvien giangvien"
     ],
     [
       "support_agent",
       "Hỗ trợ nghiệp vụ",
-      "Một cửa trực tuyến 24/7",
+      "Gửi câu hỏi và yêu cầu hỗ trợ",
       "sinhvien giangvien"
     ],
-    ["campaign", "Tin nội bộ", "Văn bản điều hành cán bộ", "giangvien"]
+    ["mail", "Webmail", "Hộp thư điện tử của trường", "giangvien"]
   ],
   "groups": [
     ["all", "Tất cả"],

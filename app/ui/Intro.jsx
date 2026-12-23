@@ -90,7 +90,7 @@ export function DesktopIntro() {
           <div className="story-copy relative z-10 max-w-7xl mx-auto px-6 py-20 w-full">
             <div className="flex flex-col gap-gutter-md max-w-4xl">
               <span className="font-mono text-mono-md text-accent tracking-widest">
-                TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP.HCM · EST. 1988
+                TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP.HCM · TỪ 1988
               </span>
               <h1 className="font-display text-display-lg text-light-on-primary leading-none">
                 Kiến thức – Kỹ năng
@@ -98,10 +98,9 @@ export function DesktopIntro() {
                 Sáng tạo – Hội nhập
               </h1>
               <p className="font-body text-body-lg text-light-on-primary/85 max-w-2xl">
-                Hai không gian trải nghiệm dành cho UTH: khám phá câu chuyện bản
-                sắc 38 năm tiên phong giao thông vận tải, hàng hải và đường sắt
-                tốc độ cao, hoặc bước ngay vào UTH Hub để tra cứu và sử dụng mọi
-                dịch vụ đại học.
+                Khám phá cách sinh viên UTH tập điều khiển tàu biển, điều độ tàu
+                hỏa và nghiên cứu giao thông. Vào UTH Hub để tìm ngành học, đọc
+                tin hoặc tra cứu dịch vụ.
               </p>
               <HeroActions />
               <ExploreLink />
@@ -126,9 +125,9 @@ export function DesktopIntro() {
                   Dấu ấn UTH
                 </h2>
                 <p className="font-body text-body-lg text-light-on-primary/80">
-                  Từ giảng đường đến những chuyến thực tập trên biển, sinh viên
-                  Trường Đại học Giao thông vận tải TP.HCM học cách kết nối kiến
-                  thức với công việc thực tế.
+                  UTH là tên viết tắt của Trường Đại học Giao thông vận tải
+                  TP.HCM. Khi đăng ký xét tuyển đại học năm 2026, thí sinh dùng
+                  mã trường UTH.
                 </p>
               </div>
               <div className="col-span-12 lg:col-span-7 grid grid-cols-2 gap-gutter-md">
@@ -158,7 +157,7 @@ export function DesktopIntro() {
           >
             <div className="story-photo col-span-12 lg:col-span-7">
               <img
-                alt="Sinh viên UTH trong khuôn viên trường"
+                alt="Hai sinh viên UTH thực hành với thiết bị trong phòng thí nghiệm"
                 className="w-full h-80 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
@@ -170,12 +169,12 @@ export function DesktopIntro() {
                 02 / 09 · CON NGƯỜI UTH
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Những người mở đường hạ tầng
+                Sinh viên làm nghiên cứu
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/80">
-                Hơn 31 đơn vị trực thuộc cùng đội ngũ giáo sư, tiến sĩ, kỹ sư
-                tâm huyết đồng hành cùng hàng chục nghìn sinh viên kiến tạo các
-                công trình trọng điểm quốc gia.
+                Một nhóm năm sinh viên UTH xây dựng hệ thống chọn giờ khởi hành
+                cho tàu thuyền ở Đồng bằng sông Cửu Long. Đề tài giành giải Ba
+                Euréka 2026.
               </p>
             </div>
           </article>
@@ -189,12 +188,12 @@ export function DesktopIntro() {
                 03 / 09 · LỊCH SỬ HÌNH THÀNH
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                1988 – 2026: Hành trình 38 năm
+                Hành trình từ năm 1988
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/80">
-                Khóa đầu tiên nhập học năm 1988. Ba năm sau, Phân hiệu Đại học
-                Hàng hải ra đời. Ngày 26/4/2001, Trường Đại học Giao thông vận
-                tải TP.HCM chính thức được thành lập.
+                Khóa đầu tiên năm học 1988–1989 có 253 sinh viên. Năm 1991, Phân
+                hiệu Đại học Hàng hải ra đời, tiền thân của Trường Đại học Giao
+                thông vận tải TP.HCM thành lập ngày 26/4/2001.
               </p>
             </div>
             <div className="story-photo col-span-12 lg:col-span-7">
@@ -214,7 +213,7 @@ export function DesktopIntro() {
           >
             <div className="story-photo col-span-12 lg:col-span-7">
               <img
-                alt="Phòng mô phỏng đào tạo chuyên ngành tại UTH"
+                alt="Thực hành điều khiển tàu biển trên buồng lái mô phỏng tại UTH"
                 className="w-full h-80 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
@@ -226,12 +225,12 @@ export function DesktopIntro() {
                 04 / 09 · ĐÀO TẠO CHUYÊN MÔN
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Đào tạo đa trình độ gắn liền thực tiễn
+                Thực hành trên buồng lái mô phỏng
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/80">
-                Từ đại học chính quy, sau đại học đến liên kết quốc tế trong các
-                lĩnh vực: Hàng hải, Đường sắt tốc độ cao &amp; Metro, Logistics,
-                Xây dựng cầu đường, Cơ khí và CNTT.
+                Sinh viên chuyên ngành Điều khiển tàu biển tập đọc hải đồ điện
+                tử, điều động tàu và phối hợp với đồng đội trên buồng lái mô
+                phỏng.
               </p>
             </div>
           </article>
@@ -245,12 +244,11 @@ export function DesktopIntro() {
                 05 / 09 · KHOA HỌC &amp; CÔNG NGHỆ
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Đường sắt tốc độ cao &amp; Vật liệu xanh
+                Mô phỏng đường sắt tốc độ cao
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/80">
-                Tiên phong vận hành phòng mô phỏng điều khiển khai thác đường
-                sắt tốc độ cao đầu tiên tại Việt Nam và chuyển giao công nghệ
-                cho doanh nghiệp hạ tầng.
+                Trong phòng mô phỏng, sinh viên thực hành điều độ tàu và xử lý
+                sự cố như tại một trung tâm điều hành đường sắt tốc độ cao.
               </p>
             </div>
             <div className="story-photo col-span-12 lg:col-span-7">
@@ -282,12 +280,12 @@ export function DesktopIntro() {
                 06 / 09 · HỢP TÁC QUỐC TẾ
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Thành viên IAMU &amp; Mạng lưới toàn cầu
+                Hợp tác với Hàn Quốc
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/80">
-                Kết nối sâu rộng với Hiệp hội các trường Đại học Hàng hải Quốc
-                tế (IAMU), mạng lưới STINET và các trường đại học đối tác tại
-                Nhật Bản, Hàn Quốc, châu Âu.
+                Tháng 4/2026, UTH và Tổng Lãnh sự quán Hàn Quốc tại TP.HCM trao
+                đổi về cơ hội hợp tác nghiên cứu kỹ thuật tàu thủy và công nghệ
+                đường sắt.
               </p>
             </div>
           </article>
@@ -301,12 +299,11 @@ export function DesktopIntro() {
                 07 / 09 · ĐỜI SỐNG SINH VIÊN
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                Năng động với 30+ câu lạc bộ
+                Ngày hội bóng đá sinh viên
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/80">
-                Môi trường rèn luyện học thuật, nghiên cứu khoa học, văn hóa –
-                thể thao, tình nguyện cộng đồng cùng hệ thống học bổng và cơ hội
-                việc làm rộng mở.
+                Trên sân bóng số 70 Tô Ký, sinh viên UTH biểu diễn chào mừng 24
+                đội bóng với 360 cầu thủ tham dự mùa giải 2026.
               </p>
             </div>
             <div className="story-photo col-span-12 lg:col-span-7">
@@ -326,7 +323,7 @@ export function DesktopIntro() {
           >
             <div className="story-photo col-span-12 lg:col-span-7">
               <img
-                alt="Một cơ sở đào tạo của UTH"
+                alt="Mặt tiền giảng đường Trường Đại học Giao thông vận tải TP.HCM"
                 className="w-full h-80 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
@@ -341,9 +338,9 @@ export function DesktopIntro() {
                 Hệ thống 6 cơ sở TP.HCM &amp; Đồng Nai
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/80">
-                Giảng đường thông minh, thư viện số, phòng thí nghiệm chuyên sâu
-                và khu thực hành cảng biển – đường sắt phục vụ học tập và nghiên
-                cứu.
+                Ngoài năm giảng đường tại TP.HCM, UTH có khu thực hành rộng 20
+                ha ở xã Bình An, Đồng Nai, dành cho các ngành như cơ khí ô tô,
+                logistics và đường sắt tốc độ cao.
               </p>
             </div>
           </article>
@@ -357,15 +354,14 @@ export function DesktopIntro() {
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
-                09 / 09 · BƯỚC VÀO KHÔNG GIAN CHỨC NĂNG
+                09 / 09 · TIN TỨC &amp; DỊCH VỤ
               </span>
               <h2 className="font-display text-display-md text-light-on-primary leading-tight">
                 Sẵn sàng khám phá UTH Hub
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/85 max-w-2xl">
-                Truy cập toàn bộ 8 nhóm danh mục, 57 mục con, 31 đơn vị trực
-                thuộc, dịch vụ trực tuyến, tin tức – thông báo và Cổng sinh viên
-                chỉ với một chạm.
+                Tìm ngành học, đọc thông báo hoặc tra cứu đơn vị trong UTH Hub.
+                Mở Cổng sinh viên để đăng ký học phần và xem lịch học.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-2">
                 <a
@@ -430,8 +426,8 @@ export function MobileIntro() {
               Sáng tạo – Hội nhập
             </h1>
             <p className="font-body text-body-md text-light-on-primary/85">
-              Trường Đại học Giao thông vận tải TP.HCM — Khám phá câu chuyện 9
-              chặng hoặc bước ngay vào UTH Hub.
+              Khám phá Trường Đại học Giao thông vận tải TP.HCM hoặc vào UTH Hub
+              để tra cứu dịch vụ.
             </p>
             <HeroActions mobile />
             <ExploreLink />
@@ -451,15 +447,15 @@ export function MobileIntro() {
                 Dấu ấn UTH
               </h2>
               <p className="font-body text-body-md text-light-on-primary/80">
-                Trường Đại học Giao thông vận tải TP.HCM đào tạo nhân lực cho
-                các ngành giao thông vận tải, hàng hải và logistics.
+                UTH là tên viết tắt của trường, đồng thời là mã trường khi đăng
+                ký xét tuyển đại học năm 2026.
               </p>
             </div>
           </article>
           <article className="flex flex-col gap-gutter-sm" id="m-topic-02">
             <div className="story-photo contents">
               <img
-                alt="Con người UTH"
+                alt="Hai sinh viên UTH thực hành với thiết bị trong phòng thí nghiệm"
                 className="w-full h-44 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
@@ -471,11 +467,11 @@ export function MobileIntro() {
                 02 / 09 · CON NGƯỜI UTH
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
-                Những người mở đường hạ tầng
+                Sinh viên làm nghiên cứu
               </h2>
               <p className="font-body text-body-md text-light-on-primary/80">
-                31 đơn vị trực thuộc cùng đội ngũ giảng viên và sinh viên bản
-                lĩnh.
+                Nhóm năm sinh viên UTH đoạt giải Ba Euréka 2026 với đề tài chọn
+                giờ khởi hành cho tàu thuyền.
               </p>
             </div>
           </article>
@@ -497,16 +493,16 @@ export function MobileIntro() {
                 Hành trình 38 năm phát triển
               </h2>
               <p className="font-body text-body-md text-light-on-primary/80">
-                Khóa đầu tiên nhập học năm 1988. Phân hiệu Đại học Hàng hải ra
-                đời năm 1991, tiền thân của Trường Đại học Giao thông vận tải
-                TP.HCM ngày nay.
+                Năm học 1988–1989, trường đón 253 sinh viên đầu tiên. Ngày
+                26/4/2001, Trường Đại học Giao thông vận tải TP.HCM chính thức
+                ra đời.
               </p>
             </div>
           </article>
           <article className="flex flex-col gap-gutter-sm" id="m-topic-04">
             <div className="story-photo contents">
               <img
-                alt="Đào tạo và Khoa học công nghệ UTH"
+                alt="Phòng mô phỏng điều khiển và khai thác đường sắt tốc độ cao tại UTH"
                 className="w-full h-44 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
@@ -518,18 +514,18 @@ export function MobileIntro() {
                 04 – 05 / 09 · ĐÀO TẠO &amp; CÔNG NGHỆ
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
-                Đường sắt tốc độ cao, Hàng hải &amp; Logistics
+                Từ hàng hải đến đường sắt
               </h2>
               <p className="font-body text-body-md text-light-on-primary/80">
-                Phòng mô phỏng điều khiển khai thác đường sắt hiện đại đầu tiên
-                tại Việt Nam.
+                Sinh viên tập điều động tàu biển trên buồng lái mô phỏng và học
+                điều độ tàu tại phòng mô phỏng đường sắt tốc độ cao.
               </p>
             </div>
           </article>
           <article className="flex flex-col gap-gutter-sm" id="m-topic-06">
             <div className="story-photo contents">
               <img
-                alt="Hoạt động sinh viên UTH"
+                alt="Sinh viên biểu diễn tại lễ khai mạc Giải bóng đá sinh viên UTH 2026"
                 className="w-full h-44 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
@@ -541,10 +537,11 @@ export function MobileIntro() {
                 06 – 08 / 09 · QUỐC TẾ, SINH VIÊN &amp; 6 CƠ SỞ
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
-                Thành viên IAMU &amp; 30+ Câu lạc bộ
+                Ngày hội bóng đá sinh viên
               </h2>
               <p className="font-body text-body-md text-light-on-primary/80">
-                Môi trường học thuật năng động tại 6 cơ sở TP.HCM và Đồng Nai.
+                Trên sân bóng số 70 Tô Ký, 24 đội với 360 cầu thủ đã góp mặt tại
+                Giải bóng đá sinh viên UTH 2026.
               </p>
             </div>
           </article>
@@ -557,7 +554,7 @@ export function MobileIntro() {
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
-                09 / 09 · CHUYỂN KHÔNG GIAN
+                09 / 09 · TIN TỨC &amp; DỊCH VỤ
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
                 Bước vào UTH Hub

@@ -125,7 +125,7 @@ export function Contacts() {
             <a href="tel:02838991373">028 3899 1373</a>
           </p>
           <p className="font-body text-body-md text-light-on-primary/80">
-            Email: <a href="mailto:uth-hcmc@ut.edu.vn">uth-hcmc@ut.edu.vn</a> ·
+            Email: <a href="mailto:ut-hcmc@ut.edu.vn">ut-hcmc@ut.edu.vn</a> ·
             Website: <a href="https://ut.edu.vn/">https://ut.edu.vn/</a>
           </p>
           <div className="flex items-center gap-gutter-sm pt-2 font-label text-label-sm text-accent">
@@ -149,7 +149,7 @@ export function Contacts() {
           <p>CS3: Số 70, đường Tô Ký, P. Trung Mỹ Tây, TP.HCM</p>
           <p>CS4: Số 17, đường 3 tháng 2, P. Phước Thắng, TP.HCM</p>
           <p>CS5: Số 33, đường Đào Trí, P. Phú Thuận, TP.HCM</p>
-          <p>CS6: Cơ sở thực hành Đồng Nai, xã Bình An, TP. Đồng Nai</p>
+          <p>CS6: Cơ sở thực hành, xã Bình An, Đồng Nai</p>
         </div>
         <div className="col-span-12 lg:col-span-3 flex flex-col items-start lg:items-end justify-between gap-gutter-md">
           <a

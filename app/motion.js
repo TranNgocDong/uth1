@@ -53,8 +53,8 @@ export function useBanner(index, count) {
 }
 
 // Keep the outgoing frame outside layout while React commits the next result.
-export function useSwap(kind) {
-  const [value, commit] = useState(0);
+export function useSwap(kind, initial = 0) {
+  const [value, commit] = useState(initial);
   const ref = useRef(null),
     pending = useRef(null),
     running = useRef(null);

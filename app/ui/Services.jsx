@@ -4,6 +4,7 @@ import { useServices } from "./useServices";
 import { ArrowUpRight } from "lucide-react";
 import { services, app } from "../content";
 import { Icon } from "./Navigation";
+import { guides } from "../guides";
 import catalog from "./catalog.json";
 const { cards, groups } = catalog;
 const destinations = [
@@ -106,6 +107,16 @@ export function Services() {
           </p>
         </a>
       </div>
+      <nav className="help-links text-label-lg" aria-label="Hỗ trợ sinh viên">
+        {guides.slice(0, 4).map(({ label, id }) => (
+          <Link key={id} href={"/dich-vu#" + id}>
+            {label}
+          </Link>
+        ))}
+        <Link href="/dich-vu#huong-dan">
+          Tất cả hướng dẫn <span aria-hidden="true">→</span>
+        </Link>
+      </nav>
     </section>
   );
 }

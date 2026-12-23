@@ -25,6 +25,8 @@ Mở [localhost](http://localhost:3000). Để kiểm tra bản tối ưu, dừn
 
 - [Logo và biểu trưng](LOGOS.md) lấy từ Cổng sinh viên UTH. [Ảnh và phim giới thiệu](PHOTOS.md) có ghi chú về nguồn và các giới hạn xác minh. Phim trên YouTube chỉ tải sau khi bấm xem.
 - [Nguồn ảnh bản tin](NEWS.md) và `app/news-images.json` lưu ngày, ảnh và mô tả theo từng liên kết. Bài kỷ niệm Ngày Nhà giáo Việt Nam dùng dòng chữ 20.11 vì chưa có ảnh đã xác minh.
-- `app/data.json`, `app/content.js`, `app/records.js` và `app/archive.json` chứa bản lưu tin, danh bạ, banner và liên kết của [trường](https://ut.edu.vn/). Tin tức chưa tự đồng bộ. Đối chiếu thông tin chương trình trong `app/ui/programs.json` với thông báo tuyển sinh trước khi dùng chính thức. Đăng nhập và tra cứu văn bằng mở cổng của trường. Biểu mẫu tư vấn tạo bản nháp email để người dùng tự gửi.
+- `app/data.json`, `app/content.js`, `app/records.js` và `app/archive.json` chứa bản lưu tin, danh bạ, banner và liên kết của [trường](https://ut.edu.vn/). Tin tức chưa tự đồng bộ. Đăng nhập và tra cứu văn bằng mở cổng của trường. Biểu mẫu tư vấn tạo bản nháp email để người dùng tự gửi.
+
+- [Nội dung giới thiệu](HUONGDAN-INTRO.md), [15 chương trình tiêu biểu](TUYENSINH.md) và [hướng dẫn sinh viên](DICHVU.md) có nguồn đối chiếu riêng. Mã tuyển sinh và thông tin liên hệ cần được rà soát theo từng đợt công bố của trường.
 
 Bản minh họa tại [uth1.vercel.app](https://uth1.vercel.app/) tắt lập chỉ mục tìm kiếm.

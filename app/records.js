@@ -1,5 +1,8 @@
 import { links, services, orgs, menus, portal } from "./content";
 import photos from "./news-images.json";
+import { guides } from "./guides";
+import programs from "./ui/programs.json";
+import unitInfo from "./unit-info.json";
 import archive from "./archive.json";
 export const normalize = (s) =>
   s
@@ -7,14 +10,21 @@ export const normalize = (s) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replaceAll("đ", "d")
+    .replace(/[^a-z0-9]+/g, " ")
     .trim();
+export function matches(query, ...items) {
+  const haystack = normalize(items.join(" "));
+  return normalize(query)
+    .split(" ")
+    .every((word) => haystack.includes(word));
+}
 export const pages = [
   ["Tổng quan Hub", "/hub"],
   ["Tuyển sinh & Đào tạo", "/tuyen-sinh"],
-  ["Danh bạ 31 Đơn vị", "/don-vi"],
+  ["Danh bạ 31 đơn vị", "/don-vi"],
   ["Tin tức – Sự kiện", "/tin-tuc"],
   ["Tra cứu & Dịch vụ", "/dich-vu"],
-  ["Dashboard Sinh viên", portal],
+  ["Cổng sinh viên", portal],
 ];
 const tags = ["Thể thao", "Học thuật", "Hàng hải", "Nghiên cứu"];
 const summaries = [
@@ -52,8 +62,10 @@ export const notices = [
     ]),
   ...archive.notices,
 ];
-export const units = links.slice(26, 57).map(([title, url]) => ({
-  title,
+export const units = links.slice(26, 57).map(([title, url], i) => ({
+  ...unitInfo[i + 26],
+  id: "don-vi-" + (i + 26),
+  title: title.replace(/\s*\(xem cơ cấu tổ chức\)$/i, ""),
   url,
   category: /^(Viện|Khoa)/.test(title)
     ? 0
@@ -70,7 +82,7 @@ const extras = [
   [
     ["Tổng quan & Triết lý", "/#topic-01"],
     ["Lịch sử hình thành", "/#topic-03"],
-    ["Cơ cấu tổ chức (31 đơn vị)", "/don-vi"],
+    ["Danh bạ 31 đơn vị", "/don-vi"],
     ["Hệ thống 6 cơ sở", "/hub#hub-footer"],
   ],
   [pages[1], links[10]],
@@ -83,6 +95,7 @@ const extras = [
     pages[0],
     pages[3],
     pages[4],
+    ["Hướng dẫn sinh viên", "/dich-vu#huong-dan"],
     ["Tất cả tiện ích", "/hub#hub-services"],
     ...services.map(([label, href]) => [label, href]),
   ],
@@ -94,11 +107,39 @@ export const menuItems = menus.map(([label, start, end], i) => ({
 }));
 export const searchIndex = [
   ...pages,
-  ...services,
-  ...news,
-  ...notices,
+  [
+    "Mã trường UTH và thông tin xét tuyển 2026",
+    "/tuyen-sinh",
+    "mã tuyển sinh điểm chuẩn mã ngành",
+  ],
+  ["Giới thiệu và triết lý giáo dục UTH", "/#topic-01", "tên trường"],
+  ["Lịch sử hình thành UTH", "/#topic-03", "năm thành lập"],
+  [
+    "Địa chỉ các cơ sở UTH",
+    "/hub#hub-footer",
+    "đường Võ Oanh Tô Ký Đào Trí Đồng Nai liên hệ",
+  ],
+  ...guides.map(({ title, id, keywords, label }) => [
+    title,
+    "/dich-vu#" + id,
+    label + " " + keywords,
+  ]),
+  ...services.map(([label, url]) => [label, url]),
+  ...programs.map(([, code, name, , note, , url]) => [
+    name + " · " + code,
+    url,
+    note,
+  ]),
+  ...units.map(({ title, id, description, phone, email }) => [
+    title,
+    "/don-vi#" + id,
+    [description, phone, email].join(" "),
+  ]),
+  ...news.map(([label, url]) => [label, url]),
+  ...notices.map(([label, url]) => [label, url]),
   ...orgs.map(([n, t, url]) => [n + " · " + t, url]),
-  ...links,
+  ...links.slice(0, 26),
+  ...links.slice(57),
 ].filter(
   ([label, url], i, a) =>
     !label.startsWith("Xem thêm") &&
