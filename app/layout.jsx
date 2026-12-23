@@ -29,7 +29,7 @@ export default function Layout({ children }) {
         />
       </head>
       <body className="font-body antialiased selection:bg-accent selection:text-light-on-tertiary-container">
-        <div id="top" />
+        <div id="top" tabIndex={-1} />
         {children}
         <Curtain />
         <Overlays />

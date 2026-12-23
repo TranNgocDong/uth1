@@ -1,3 +1,80 @@
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  CirclePlay,
+  Menu,
+} from "lucide-react";
+import { portal } from "../content";
+
+function BannerControls() {
+  return (
+    <>
+      <a
+        className="experience-brand"
+        href="#exp-hero"
+        aria-label="UTH · Về đầu trang giới thiệu"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" />
+          <path d="M11 13H25M18 13V25M13 21C15.5 23.5 20.5 23.5 23 21" />
+        </svg>
+        UTH
+      </a>
+      <button
+        type="button"
+        className="experience-menu"
+        data-story-menu=""
+        aria-haspopup="dialog"
+        aria-controls="uth-overlay"
+      >
+        Menu <Menu size={19} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+    </>
+  );
+}
+function HeroActions({ mobile = false }) {
+  return (
+    <div className="experience-actions">
+      <a
+        className="experience-start"
+        href="/hub"
+        data-launch-hub=""
+        id={mobile ? undefined : "start-hub-btn"}
+      >
+        Vào UTH Hub <ArrowRight size={18} aria-hidden="true" />
+      </a>
+      <button
+        type="button"
+        data-film=""
+        id={mobile ? undefined : "watch-film-btn"}
+      >
+        <CirclePlay size={22} strokeWidth={1.65} aria-hidden="true" /> Xem phim
+        giới thiệu
+      </button>
+      {!mobile && (
+        <a href={portal} target="_blank" rel="noopener noreferrer">
+          Cổng sinh viên <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      )}
+    </div>
+  );
+}
+function ExploreLink() {
+  return (
+    <a className="experience-explore" href="#topic-01">
+      <ArrowDown size={17} aria-hidden="true" /> Cuộn khám phá
+    </a>
+  );
+}
 export function DesktopIntro() {
   return (
     <div
@@ -5,128 +82,10 @@ export function DesktopIntro() {
       id="uth-experience"
     >
       <div className="story-stage">
-        <header className="sticky top-0 z-50 bg-light-on-tertiary-container/85 backdrop-blur-md border-b border-light-on-primary/15">
-          <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-gutter-md">
-            <a className="flex items-center gap-gutter-sm" href="#exp-hero">
-              <div className="w-10 h-10 rounded-md bg-accent text-light-on-tertiary-container flex items-center justify-center shrink-0">
-                <svg
-                  aria-hidden="true"
-                  className="w-6 h-6"
-                  fill="none"
-                  viewBox="0 0 36 36"
-                >
-                  <path
-                    d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                  ></path>
-                  <path
-                    d="M11 13H25M18 13V25M13 21C15.5 23.5 20.5 23.5 23 21"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeWidth="2.2"
-                  ></path>
-                </svg>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-title text-title-md text-light-on-primary tracking-tight">
-                  UTH
-                </span>
-                <span className="font-mono text-mono-md text-accent/90">
-                  TWO EXPERIENCES
-                </span>
-              </div>
-            </a>
-            <nav
-              aria-label="Điều hướng UTH Experience"
-              className="hidden lg:flex items-center gap-gutter-md font-label text-label-lg text-light-on-primary/85"
-            >
-              <a
-                className="hover:text-accent transition-colors"
-                href="#topic-01"
-              >
-                01 Thương hiệu
-              </a>
-              <a
-                className="hover:text-accent transition-colors"
-                href="#topic-03"
-              >
-                03 Lịch sử
-              </a>
-              <a
-                className="hover:text-accent transition-colors"
-                href="#topic-04"
-              >
-                04 Đào tạo
-              </a>
-              <a
-                className="hover:text-accent transition-colors"
-                href="#topic-05"
-              >
-                05 Khoa học
-              </a>
-              <a
-                className="hover:text-accent transition-colors"
-                href="#topic-07"
-              >
-                07 Sinh viên
-              </a>
-            </nav>
-            <div className="flex items-center gap-gutter-sm">
-              <button
-                aria-label="Tìm kiếm toàn website"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-on-primary/20 text-light-on-primary hover:border-accent transition-colors"
-                data-open-search=""
-                type="button"
-              >
-                <span
-                  aria-hidden="true"
-                  className="material-symbols-outlined text-[20px]"
-                >
-                  search
-                </span>
-              </button>
-              <a
-                className="px-3 h-10 rounded-full border border-light-on-primary/20 font-mono text-mono-md text-light-on-primary hover:border-accent transition-colors inline-flex items-center"
-                data-lang-toggle=""
-                href="https://ut.edu.vn/en/"
-                type="button"
-              >
-                VI / EN
-              </a>
-              <a
-                className="inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg hover:opacity-90 transition-opacity"
-                data-launch-hub=""
-                href="#uth-hub"
-              >
-                <span>Bắt đầu</span>
-                <span
-                  aria-hidden="true"
-                  className="material-symbols-outlined text-[18px]"
-                >
-                  arrow_forward
-                </span>
-              </a>
-              <a
-                className="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full border border-accent/60 text-accent font-label text-label-lg hover:bg-accent hover:text-light-on-tertiary-container transition-colors"
-                href="https://portal.ut.edu.vn/"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span
-                  aria-hidden="true"
-                  className="material-symbols-outlined text-[18px]"
-                >
-                  school
-                </span>
-                <span>Cổng sinh viên</span>
-              </a>
-            </div>
-          </div>
-        </header>
+        <BannerControls />
 
         <section
-          className="relative min-h-[1024px] flex items-center overflow-hidden border-b border-light-on-primary/15"
+          className="relative min-h-[1024px] flex items-center overflow-hidden"
           id="exp-hero"
         >
           <div className="story-photo absolute inset-0">
@@ -139,8 +98,8 @@ export function DesktopIntro() {
             />
             <div className="absolute inset-0 bg-linear-to-r from-light-on-tertiary-container/95 via-light-on-tertiary-container/75 to-light-on-tertiary-container/40"></div>
           </div>
-          <div className="story-copy relative z-10 max-w-7xl mx-auto px-6 py-20 w-full grid grid-cols-12 gap-gutter-xl items-center">
-            <div className="col-span-12 lg:col-span-8 flex flex-col gap-gutter-md">
+          <div className="story-copy relative z-10 max-w-7xl mx-auto px-6 py-20 w-full">
+            <div className="flex flex-col gap-gutter-md max-w-4xl">
               <span className="font-mono text-mono-md text-accent tracking-widest">
                 TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP.HCM · EST. 1988
               </span>
@@ -155,75 +114,8 @@ export function DesktopIntro() {
                 tốc độ cao, hoặc bước ngay vào UTH Hub để tra cứu và sử dụng mọi
                 dịch vụ đại học.
               </p>
-              <div className="flex flex-wrap items-center gap-gutter-md pt-2">
-                <a
-                  className="inline-flex items-center gap-gutter-sm px-7 py-3.5 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg shadow-xl hover:opacity-95 transition-transform active:scale-95"
-                  data-launch-hub=""
-                  href="#uth-hub"
-                  id="start-hub-btn"
-                >
-                  <span>Bắt đầu · Vào UTH Hub</span>
-                  <span
-                    aria-hidden="true"
-                    className="material-symbols-outlined text-[20px]"
-                  >
-                    rocket_launch
-                  </span>
-                </a>
-                <button
-                  className="inline-flex items-center gap-gutter-sm px-6 py-3.5 rounded-full border border-light-on-primary/35 text-light-on-primary font-label text-label-lg hover:border-accent transition-colors"
-                  id="watch-film-btn"
-                  type="button"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="material-symbols-outlined text-[20px]"
-                  >
-                    play_circle
-                  </span>
-                  <span>Xem phim giới thiệu</span>
-                </button>
-                <a
-                  className="inline-flex items-center gap-gutter-xs px-5 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity"
-                  href="https://portal.ut.edu.vn/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span>Cổng sinh viên</span>
-                  <span
-                    aria-hidden="true"
-                    className="material-symbols-outlined text-[18px]"
-                  >
-                    open_in_new
-                  </span>
-                </a>
-              </div>
-            </div>
-            <div className="col-span-12 lg:col-span-4 flex flex-col gap-gutter-md">
-              <div className="p-6 rounded-xl bg-light-primary-container/90 border border-accent/30 flex flex-col gap-gutter-sm">
-                <span className="font-mono text-mono-md text-accent">
-                  CHỈ DẪN HÀNH TRÌNH
-                </span>
-                <p className="font-title text-title-lg text-light-on-primary">
-                  Cuộn xuống để khám phá 9 chủ đề UTH
-                </p>
-                <p className="font-body text-body-md text-light-on-primary/80">
-                  Hoặc nhấn nút <strong>Bắt đầu</strong> bất cứ lúc nào để
-                  chuyển sang không gian thông tin UTH Hub.
-                </p>
-                <a
-                  className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-accent pt-1"
-                  href="#topic-01"
-                >
-                  <span>Bắt đầu cuộn khám phá</span>
-                  <span
-                    aria-hidden="true"
-                    className="material-symbols-outlined text-[18px]"
-                  >
-                    south
-                  </span>
-                </a>
-              </div>
+              <HeroActions />
+              <ExploreLink />
             </div>
           </div>
         </section>
@@ -508,7 +400,7 @@ export function DesktopIntro() {
                 <a
                   className="inline-flex items-center gap-gutter-sm px-8 py-4 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg hover:opacity-95 transition-transform active:scale-95"
                   data-launch-hub=""
-                  href="#uth-hub"
+                  href="/hub"
                 >
                   <span>Bắt đầu · Mở UTH Hub</span>
                   <span
@@ -530,7 +422,6 @@ export function DesktopIntro() {
             </div>
           </article>
         </div>
-        <div className="story-progress" aria-hidden="true" />
       </div>
     </div>
   );
@@ -542,64 +433,10 @@ export function MobileIntro() {
       id="m-experience"
     >
       <div className="story-stage">
-        <header className="sticky top-0 z-50 bg-light-on-tertiary-container/90 backdrop-blur-md border-b border-light-on-primary/15 px-4 py-2.5 flex items-center justify-between gap-gutter-sm">
-          <a className="flex items-center gap-gutter-xs" href="#exp-hero">
-            <div className="w-9 h-9 rounded-md bg-accent text-light-on-tertiary-container flex items-center justify-center shrink-0">
-              <svg
-                aria-hidden="true"
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 36 36"
-              >
-                <path
-                  d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                ></path>
-                <path
-                  d="M11 13H25M18 13V25M13 21C15.5 23.5 20.5 23.5 23 21"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="2.2"
-                ></path>
-              </svg>
-            </div>
-            <span className="font-title text-title-md">UTH</span>
-          </a>
-          <div className="flex items-center gap-gutter-xs">
-            <a
-              className="px-4 h-11 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-sm"
-              data-launch-hub=""
-              href="#uth-hub"
-            >
-              Bắt đầu
-            </a>
-            <a
-              className="inline-flex items-center gap-gutter-xs px-3.5 h-11 rounded-full border border-accent/60 text-accent font-label text-label-sm"
-              href="https://portal.ut.edu.vn/"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <span>Cổng SV</span>
-            </a>
-            <button
-              aria-label="Mở menu"
-              className="w-11 h-11 rounded-full border border-light-on-primary/25 flex items-center justify-center"
-              id="open-mob-menu"
-              type="button"
-            >
-              <span
-                aria-hidden="true"
-                className="material-symbols-outlined text-[20px]"
-              >
-                menu
-              </span>
-            </button>
-          </div>
-        </header>
+        <BannerControls />
 
         <section
-          className="relative min-h-[689px] flex items-end overflow-hidden border-b border-light-on-primary/15"
+          className="relative min-h-[689px] flex items-end overflow-hidden"
           id="m-hero"
         >
           <div className="story-photo absolute inset-0">
@@ -617,27 +454,16 @@ export function MobileIntro() {
               UTH · TWO EXPERIENCES
             </span>
             <h1 className="font-display text-display-lg-mobile text-light-on-primary leading-tight">
-              Kiến thức – Kỹ năng – Sáng tạo – Hội nhập
+              Kiến thức – Kỹ năng
+              <br />
+              Sáng tạo – Hội nhập
             </h1>
             <p className="font-body text-body-md text-light-on-primary/85">
               Trường Đại học Giao thông vận tải TP.HCM — Khám phá câu chuyện 9
               chặng hoặc bước ngay vào UTH Hub.
             </p>
-            <div className="flex flex-wrap gap-gutter-sm pt-2">
-              <a
-                className="px-6 py-3 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg"
-                data-launch-hub=""
-                href="#uth-hub"
-              >
-                Bắt đầu · Vào UTH Hub
-              </a>
-              <a
-                className="px-5 py-3 rounded-full border border-light-on-primary/35 font-label text-label-lg"
-                href="#topic-01"
-              >
-                Cuộn khám phá ↓
-              </a>
-            </div>
+            <HeroActions mobile />
+            <ExploreLink />
           </div>
         </section>
 
@@ -767,14 +593,13 @@ export function MobileIntro() {
               <a
                 className="w-full py-3 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg"
                 data-launch-hub=""
-                href="#uth-hub"
+                href="/hub"
               >
                 Bắt đầu · Mở UTH Hub
               </a>
             </div>
           </article>
         </div>
-        <div className="story-progress" aria-hidden="true" />
       </div>
     </div>
   );

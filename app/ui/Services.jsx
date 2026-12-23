@@ -29,7 +29,7 @@ export function Services() {
             <Link href="/dich-vu">Truy cập nhanh dịch vụ UTH</Link>
           </h2>
         </div>
-        <div className="flex flex-wrap gap-1">
+        <div className="service-filters flex flex-wrap gap-1">
           {groups.map(([code, label], i) => (
             <button
               key={code}

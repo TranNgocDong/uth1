@@ -34,10 +34,10 @@ export function HubHeader() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-gutter-sm">
-          <button
-            className="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors"
+          <a
+            href="/"
+            className="gap-gutter-xs px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors inline-flex items-center"
             data-back-experience=""
-            type="button"
           >
             <span
               aria-hidden="true"
@@ -46,7 +46,7 @@ export function HubHeader() {
               arrow_back
             </span>
             <span>Quay lại UTH Experience</span>
-          </button>
+          </a>
           <button
             aria-label="Tìm kiếm"
             className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"
@@ -106,13 +106,13 @@ export function MobileHeader() {
         </span>
       </button>
       <div className="flex items-center gap-gutter-xs">
-        <button
-          className="px-3 h-11 rounded-full border border-light-outline-variant font-label text-label-sm"
+        <a
+          href="/"
+          className="px-3 h-11 rounded-full border border-light-outline-variant font-label text-label-sm inline-flex items-center"
           data-back-experience=""
-          type="button"
         >
           Experience
-        </button>
+        </a>
         <a
           className="px-4 h-11 rounded-full bg-light-secondary text-light-on-secondary inline-flex items-center font-label text-label-sm"
           href="https://portal.ut.edu.vn/"
@@ -169,13 +169,13 @@ export function Contacts() {
           <p>CS6: Cơ sở thực hành Đồng Nai, xã Bình An, TP. Đồng Nai</p>
         </div>
         <div className="col-span-12 lg:col-span-3 flex flex-col items-start lg:items-end justify-between gap-gutter-md">
-          <button
-            className="px-5 py-2.5 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg"
+          <a
+            href="/"
+            className="px-5 py-2.5 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg inline-flex items-center"
             data-back-experience=""
-            type="button"
           >
             Quay lại UTH Experience
-          </button>
+          </a>
           <a
             className="px-4 py-2 rounded-full border border-light-on-primary/30 font-label text-label-sm text-light-on-primary"
             href="#uth-hub"

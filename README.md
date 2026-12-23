@@ -1,6 +1,6 @@
 # UTH · Two Experiences
 
-Giao diện Next.js App Router và Tailwind CSS dựa trên màn hình [UTH – Two Experiences trong Stitch](https://stitch.google.com/projects/4434295099933453283). Bản máy tính có chín chủ đề. Bản điện thoại gộp các chủ đề theo mẫu di động. Cả hai đều dẫn đến UTH Hub ngay trên trang chủ.
+Giao diện Next.js App Router và Tailwind CSS dựa trên màn hình [UTH – Two Experiences trong Stitch](https://stitch.google.com/projects/4434295099933453283). Bản máy tính có chín chủ đề. Bản điện thoại gộp các chủ đề theo mẫu di động. Cả hai dùng menu đặt trên ảnh và dẫn đến trang UTH Hub riêng.
 
 ## Chạy cục bộ
 
@@ -15,10 +15,10 @@ Mở [localhost](http://localhost:3000). Để kiểm tra bản tối ưu, dừn
 
 ## Giao diện và chuyển động
 
-- `app/ui/Intro.jsx` chứa hai mẫu giới thiệu. `app/ui/Hub.jsx`, `HubChrome.jsx`, `Compact.jsx`, `Services.jsx`, `Feeds.jsx` và `Overview.jsx` tạo cổng thông tin. Các biến thiết kế và kiểu dùng chung nằm trong `app/tokens.css` và `app/globals.css`.
-- `app/ui/chapters.js` và `app/story.css` đặt các chủ đề vào một khung ảnh toàn màn hình. Vị trí cuộn điều khiển chuyển động ảnh và thanh tiến trình. Mỗi lần đổi chủ đề, GSAP hoàn tất chuyển cảnh để chữ không bị chồng khi dừng cuộn. Các mục trong menu và liên kết chia sẻ cùng dùng vị trí cuộn tương ứng. Khi bật giảm chuyển động, màn hình quá thấp hoặc thiết bị tắt JavaScript, các mục được trình bày theo thứ tự đọc.
-- `app/ui/Motion.jsx` điều phối GSAP, ScrollTrigger, liên kết theo mục và hiệu ứng mở tròn khi vào hoặc rời Hub. Thời gian chuyển cảnh tham khảo UTH-Tour.mp4. Chế độ giảm chuyển động của hệ điều hành tắt các hiệu ứng này.
-- Dùng `/#topic-05` để mở một chủ đề, `/#uth-hub` để vào Hub trên trang chủ hoặc `/hub` để mở riêng. Các trang chi tiết gồm `/tuyen-sinh`, `/don-vi`, `/tin-tuc` và `/dich-vu`.
+- `app/ui/Intro.jsx` chứa hai mẫu giới thiệu. `app/ui/Hub.jsx`, `HubChrome.jsx`, `Services.jsx`, `Feeds.jsx` và `Overview.jsx` tạo cổng thông tin. Các biến thiết kế và kiểu dùng chung nằm trong `app/tokens.css` và `app/globals.css`.
+- `app/ui/chapters.js` và `app/story.css` đặt các chủ đề vào một khung ảnh toàn màn hình. Vị trí cuộn điều khiển chuyển động ảnh. Mỗi lần đổi chủ đề, GSAP hoàn tất chuyển cảnh để chữ không bị chồng khi dừng cuộn. Các mục trong menu và liên kết chia sẻ cùng dùng vị trí cuộn tương ứng. Khi bật giảm chuyển động, màn hình quá thấp hoặc thiết bị tắt JavaScript, các mục được trình bày theo thứ tự đọc.
+- `app/ui/Motion.jsx` điều phối GSAP, ScrollTrigger, liên kết theo mục và các liên kết cũ. `app/ui/Curtain.jsx` giữ hiệu ứng mở tròn khi chuyển giữa hai trang. Thời gian chuyển cảnh tham khảo UTH-Tour.mp4. Chế độ giảm chuyển động của hệ điều hành tắt các hiệu ứng này.
+- Trang giới thiệu nằm ở `/`, còn trang dịch vụ nằm ở `/hub`. Dùng `/#topic-05` để mở một chủ đề. Liên kết cũ `/#uth-hub` sẽ chuyển đến `/hub`. Các trang chi tiết gồm `/tuyen-sinh`, `/don-vi`, `/tin-tuc` và `/dich-vu`.
 
 ## Nội dung
 

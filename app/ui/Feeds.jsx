@@ -156,10 +156,7 @@ export function Feeds({ full = false }) {
           </div>
         </section>
       )}
-      <section
-        id="hub-news"
-        className={"flex flex-col gap-6 " + (full ? "" : "desktop-only")}
-      >
+      <section id="hub-news" className="flex flex-col gap-6">
         <div className="flex flex-wrap gap-4 items-end justify-between">
           <Link href="/tin-tuc">
             {!full && (
@@ -208,24 +205,6 @@ export function Feeds({ full = false }) {
           {!textOnly && <Notices full={full} />}
         </div>
       </section>
-      {!full && (
-        <section
-          className="mobile-only mx-4 mb-6 flex flex-col gap-2"
-          id="m-news"
-        >
-          <Link href="/tin-tuc" className="eyebrow">
-            TIN TỨC &amp; THÔNG BÁO
-          </Link>
-          {[news[0], notices[0]].map(([n, u], i) => (
-            <a key={u} className="card p-4 flex flex-col gap-1" href={u}>
-              <span className="eyebrow tabular-nums">
-                {i ? notices[0][2] + "/2026" : news[0][3].split(" · ")[0]}
-              </span>
-              <h3 className="text-title-md line-clamp-2">{n}</h3>
-            </a>
-          ))}
-        </section>
-      )}
     </>
   );
 }

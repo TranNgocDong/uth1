@@ -7,7 +7,6 @@ export function createStory(root) {
   const stage = root.querySelector(".story-stage");
   const sections = [...stage.querySelectorAll("section,article")];
   const travel = sections.length - 1 + 0.25;
-  const progressBar = stage.querySelector(".story-progress");
   root.style.setProperty("--travel", travel * 82 + "svh");
   root.dataset.story = "";
 
@@ -15,13 +14,10 @@ export function createStory(root) {
     const photo = section.querySelector(".story-photo");
     const copy = section.querySelector(".story-copy");
     const image = photo.querySelector("img");
-    const link = stage.querySelector(
-      'header nav a[href="#' + section.id + '"]',
-    );
     const title = copy.querySelector("h1,h2");
     section.inert = true;
     gsap.set([copy, photo], { autoAlpha: 0 });
-    return { section, photo, copy, title, image, link, tween: null };
+    return { section, photo, copy, title, image, tween: null };
   });
   let current = -1;
 
@@ -34,7 +30,6 @@ export function createStory(root) {
     const next = frames[index];
     if (prev) {
       prev.section.inert = true;
-      prev.link?.removeAttribute("aria-current");
       prev.tween?.kill();
       prev.tween = gsap
         .timeline()
@@ -56,7 +51,7 @@ export function createStory(root) {
     }
     current = index;
     next.section.inert = false;
-    next.link?.setAttribute("aria-current", "step");
+    root.dataset.current = next.section.id;
     next.tween?.kill();
     if (instant) {
       gsap.set([next.copy, next.photo], { autoAlpha: 1 });
@@ -110,7 +105,6 @@ export function createStory(root) {
       const amount = frame.section.id === "topic-04" ? 0.03 : 0.115;
       frame.image.style.transform = "scale(" + (1 + amount * zoom) + ")";
     }
-    progressBar.style.transform = "scaleX(" + progress + ")";
   }
   const distance = () => root.offsetHeight - stage.offsetHeight;
   const trigger = ScrollTrigger.create({
@@ -134,19 +128,10 @@ export function createStory(root) {
     destroy() {
       trigger.kill();
       delete root.dataset.story;
+      delete root.dataset.current;
       root.style.removeProperty("--travel");
-      progressBar.style.removeProperty("transform");
-      for (const {
-        section,
-        copy,
-        photo,
-        image,
-        link,
-        title,
-        tween,
-      } of frames) {
+      for (const { section, copy, photo, image, title, tween } of frames) {
         section.inert = false;
-        link?.removeAttribute("aria-current");
         tween?.kill();
         gsap.set([copy, title, photo, image], {
           clearProps: "opacity,visibility,transform",

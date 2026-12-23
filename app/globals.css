@@ -203,9 +203,6 @@ a.rounded-full:active {
 #hub-footer {
   scroll-margin-top: 144px;
 }
-#m-news {
-  scroll-margin-top: 90px;
-}
 #uth-hub {
   min-height: 100svh;
 }
@@ -460,28 +457,10 @@ a.rounded-full:active {
   .desktop-only {
     display: none !important;
   }
-  #m-experience header [data-launch-hub] {
-    display: inline-flex;
-    align-items: center;
-  }
-  #m-experience header,
-  .mobile-only header {
-    padding-top: max(10px, env(safe-area-inset-top));
-  }
-  #uth-hub:not(.direct) .hub-body {
-    padding: 0;
-    gap: 0;
-  }
   .hub-body,
   .detail main {
     padding: 24px 16px;
     gap: 28px;
-  }
-  .direct #hub-news.desktop-only {
-    display: flex !important;
-  }
-  .direct #m-news {
-    display: none;
   }
   .detail header > div,
   .detail nav {
@@ -518,6 +497,22 @@ a.rounded-full:active {
   .service-card {
     padding: 12px;
   }
+  #hub-services h2 {
+    text-wrap: balance;
+  }
+  .service-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+  .service-filters .chip {
+    padding-inline: 4px;
+  }
+  .service-card:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+
   .partners h2 {
     font-size: 21px;
     line-height: 1.25;
@@ -526,7 +521,7 @@ a.rounded-full:active {
     width: 32px;
     height: 32px;
   }
-  #hub-transition-curtain :is(#curtain-line, #curtain-kicker) {
+  #hub-transition-curtain #curtain-kicker {
     display: none;
   }
   #curtain-title {
@@ -537,12 +532,10 @@ a.rounded-full:active {
   }
 }
 @media (max-width: 375px) {
-  #m-experience header,
   #uth-hub header.mobile-only {
     padding-inline: 8px;
     gap: 4px;
   }
-  #m-experience header .rounded-full,
   #uth-hub header.mobile-only .rounded-full {
     padding-inline: 8px;
   }

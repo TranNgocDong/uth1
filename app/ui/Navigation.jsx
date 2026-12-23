@@ -1,6 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CirclePlay,
+  Search as SearchIcon,
+} from "lucide-react";
 import { normalize, searchIndex, menuItems } from "../records";
 import { portal } from "../content";
 export function Icon({ children }) {
@@ -153,7 +159,68 @@ function Search() {
     </>
   );
 }
+const topics = [
+  ["01", "Thương hiệu"],
+  ["02", "Con người UTH"],
+  ["03", "Lịch sử hình thành"],
+  ["04", "Đào tạo"],
+  ["05", "Khoa học và công nghệ"],
+  ["06", "Hợp tác quốc tế"],
+  ["07", "Đời sống sinh viên"],
+  ["08", "Cơ sở vật chất"],
+  ["09", "Khám phá UTH Hub"],
+];
+const mobileTopics = [
+  ...topics.slice(0, 3),
+  ["04", "Đào tạo và công nghệ", "04–05"],
+  ["06", "Quốc tế và sinh viên", "06–08"],
+  topics[8],
+];
+function StoryMenu({ mobile, active }) {
+  return (
+    <>
+      <div className="story-tools">
+        <button type="button" data-open-search="">
+          <SearchIcon size={17} />
+          Tìm kiếm
+        </button>
+        <button type="button" data-film="">
+          <CirclePlay size={17} />
+          Xem phim
+        </button>
+        <a href="https://ut.edu.vn/en/" aria-label="English version">
+          VI / EN
+        </a>
+      </div>
+      <nav aria-label="Chủ đề giới thiệu" className="story-links">
+        {(mobile ? mobileTopics : topics).map(([id, label, number]) => {
+          const target = "topic-" + id;
+          return (
+            <a
+              key={id}
+              href={"#" + target}
+              aria-current={active === target ? "step" : undefined}
+            >
+              <span className="font-mono">{number || id}</span>
+              {label}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          );
+        })}
+      </nav>
+      <div className="story-shortcuts">
+        <a href="/hub" data-launch-hub="" className="experience-start">
+          Vào UTH Hub <ArrowRight size={17} />
+        </a>
+        <a href={portal} target="_blank" rel="noopener noreferrer">
+          Cổng sinh viên <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </>
+  );
+}
 export function Overlays() {
+  const [story, setStory] = useState({});
   const [panel, set] = useState(null),
     box = useRef(null);
   useEffect(() => {
@@ -161,7 +228,15 @@ export function Overlays() {
       const b = e.target.closest("button");
       if (!b) return;
       if (b.matches("[data-open-search]")) set("search");
-      if (b.matches("#open-mob-menu,[data-drawer]")) set("menu");
+      if (b.matches("[data-drawer]")) set("menu");
+      if (b.matches("[data-story-menu]")) {
+        const root = b.closest("#m-experience,#uth-experience");
+        setStory({
+          mobile: root.id === "m-experience",
+          active: root.dataset.current?.replace(/^m-/, ""),
+        });
+        set("story");
+      }
       if (b.matches("#watch-film-btn,[data-film]")) set("film");
       if (b.matches("#open-consult-btn")) set("consult");
     };
@@ -187,12 +262,14 @@ export function Overlays() {
   }, [panel]);
   const titles = {
     menu: "Menu UTH (8 nhóm)",
+    story: "Khám phá UTH",
     search: "Tìm kiếm toàn website UTH",
     film: "Phim giới thiệu UTH · Hải trình 38 năm",
     consult: "Đăng ký tư vấn xét tuyển",
   };
   return (
     <dialog
+      id="uth-overlay"
       data-lenis-prevent
       ref={box}
       className={"overlay " + panel}
@@ -220,6 +297,7 @@ export function Overlays() {
               <Icon>close</Icon>
             </button>
           </div>
+          {panel === "story" && <StoryMenu {...story} />}
           {panel === "menu" && (
             <>
               <div className="flex items-center gap-4">
