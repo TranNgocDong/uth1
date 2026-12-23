@@ -2,6 +2,7 @@ import * as T from "three";
 import { makeUtility } from "./utilityModels";
 import { makeBridge } from "./bridge";
 import { makeModel } from "./models";
+import { gallery } from "../ui/portalLinks";
 import { gsap } from "gsap";
 
 const palette = {
@@ -37,8 +38,8 @@ export function mountScene(canvas, controls, onReady, single) {
   sun.position.set(-5, 10, 4);
   world.add(new T.HemisphereLight("#ffffff", "#c6dadb", 1.65), sun);
   const models = new Map();
-  const wipe = { progress: 1 };
-  let current = single || "bridge",
+  const wipe = { progress: 1, fromRight: false };
+  let current = single || gallery[0][2],
     last = null,
     elapsed = 0,
     start = 0,
@@ -98,14 +99,13 @@ export function mountScene(canvas, controls, onReady, single) {
       ortho.updateProjectionMatrix();
       renderer.render(world, ortho);
     } else {
-      group.rotation.y = single
-        ? angle - homeAngle
-        : Math.sin(elapsed * 0.47) * 0.24;
-      if (single) group.rotation.x = pitch - 0.305;
+      group.rotation.y = angle - homeAngle;
+      group.rotation.x = pitch - 0.305;
       const fitted = id === "admission" || id === "news";
-      const area = single
-        ? Math.max(fitted ? 8.4 : 8.2, ((fitted ? 14.6 : 13.6) * h) / w)
-        : Math.max(9.5, (16.45 * h) / w);
+      const area =
+        single || w < 520
+          ? Math.max(fitted ? 8.4 : 8.2, ((fitted ? 14.6 : 13.6) * h) / w)
+          : Math.max(9.5, (16.45 * h) / w);
       perspective.aspect = w / h;
       perspective.fov = (2 * Math.atan(area / 30.5) * 180) / Math.PI;
       perspective.position.set(0, 2.8, 15);
@@ -120,9 +120,9 @@ export function mountScene(canvas, controls, onReady, single) {
     if (last && wipe.progress < 1) {
       const edge = Math.round(w * wipe.progress);
       renderer.setScissorTest(true);
-      renderer.setScissor(edge, 0, w - edge, h);
+      renderer.setScissor(wipe.fromRight ? 0 : edge, 0, w - edge, h);
       render(last);
-      renderer.setScissor(0, 0, edge, h);
+      renderer.setScissor(wipe.fromRight ? w - edge : 0, 0, edge, h);
       render(current);
       renderer.setScissorTest(false);
     } else render(current);
@@ -143,9 +143,9 @@ export function mountScene(canvas, controls, onReady, single) {
           homeAngle +
           (single
             ? Math.sin(elapsed * 0.4) * 0.21
-            : Math.sin(elapsed * 0.32) * 0.112);
+            : Math.sin(elapsed * 0.47) * 0.24);
     }
-    if (single === "news" || single === "certificate")
+    if (current === "news" || current === "certificate")
       goal = T.MathUtils.clamp(goal, homeAngle - 0.9, homeAngle + 0.9);
     const k = reduced.matches ? 1 : 1 - Math.exp(-dt * 13);
     angle += (goal - angle) * k;
@@ -153,8 +153,8 @@ export function mountScene(canvas, controls, onReady, single) {
     paint();
     if (
       !reduced.matches &&
-      (!single ||
-        single === "bridge" ||
+      (wipe.progress < 1 ||
+        current === "bridge" ||
         !manual ||
         Math.abs(goal - angle) > 0.0001 ||
         Math.abs(tilt - pitch) > 0.0001)
@@ -178,11 +178,15 @@ export function mountScene(canvas, controls, onReady, single) {
     renderer.setSize(w, h, false);
     paint();
   }
-  function preview(next) {
+  function preview(next, fromRight = false) {
     if (current === next) return;
     tween?.kill();
     last = wipe.progress > 0.5 ? current : last;
     current = next;
+    wipe.fromRight = fromRight;
+    angle = goal = homeAngle;
+    tilt = pitch = 0.305;
+    manual = false;
     get(next);
     wipe.progress = reduced.matches || last === current ? 1 : 0;
     if (wipe.progress === 0) {
@@ -209,7 +213,13 @@ export function mountScene(canvas, controls, onReady, single) {
     invalidate();
   }
   function grab(e) {
-    if (!e.isPrimary || e.button !== 0) return;
+    // The hub uses touch swipes to browse. A detail page always rotates its own model.
+    if (
+      !e.isPrimary ||
+      e.button !== 0 ||
+      (!single && e.pointerType === "touch")
+    )
+      return;
     canvas.setPointerCapture(e.pointerId);
     drag = { x: e.clientX, y: e.clientY, angle, pitch };
     manual = true;

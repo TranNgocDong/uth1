@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -13,7 +13,8 @@ import {
 import { gsap } from "gsap";
 import { Brand } from "./Brand";
 
-import { mainLinks, utilities } from "./portalLinks";
+import { descriptions } from "../hub/modelLabels";
+import { mainLinks, utilities, gallery } from "./portalLinks";
 import PortalMenu from "./PortalMenu";
 export default function Hub() {
   const root = useRef(null),
@@ -22,7 +23,84 @@ export default function Hub() {
   const canvas = useRef(null),
     dial = useRef(null);
   const [ready, setReady] = useState(false);
-  const [preview, setPreview] = useState("bridge");
+  const surface = useRef(null);
+  const [{ index, direction }, setSelection] = useState({
+    index: 0,
+    direction: 0,
+  });
+  const [hover, setHover] = useState(null);
+  const [label, href, preview] = hover || gallery[index];
+
+  const step = useCallback((delta) => {
+    setHover(null);
+    setSelection(({ index }) => ({
+      index: (index + delta + gallery.length) % gallery.length,
+      direction: delta,
+    }));
+  }, []);
+
+  useEffect(() => {
+    const node = surface.current;
+    let start;
+    function begin(e) {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }
+    function cancel() {
+      start = null;
+    }
+    function move(e) {
+      if (!start || e.touches.length !== 1) return cancel();
+      const dx = Math.abs(e.touches[0].clientX - start.clientX);
+      const dy = Math.abs(e.touches[0].clientY - start.clientY);
+      if (dy > dx && dy > 8) return cancel();
+      // Prevent horizontal fling inertia from swallowing the next tap in Chrome.
+      if (dx > 8 && dx > dy * 1.4 && e.cancelable) e.preventDefault();
+    }
+    function end(e) {
+      if (!start) return;
+      const finger = e.changedTouches[0];
+      const dx = finger.clientX - start.clientX;
+      const dy = finger.clientY - start.clientY;
+      cancel();
+      if (Math.abs(dx) >= 32 && Math.abs(dx) > 1.4 * Math.abs(dy))
+        step(dx < 0 ? 1 : -1);
+    }
+    node.addEventListener("touchstart", begin, { passive: true });
+    node.addEventListener("touchmove", move, { passive: false });
+    node.addEventListener("touchend", end);
+    node.addEventListener("touchcancel", cancel);
+    return () => {
+      node.removeEventListener("touchstart", begin);
+      node.removeEventListener("touchmove", move);
+      node.removeEventListener("touchend", end);
+      node.removeEventListener("touchcancel", cancel);
+    };
+  }, [step]);
+
+  function previewLink(link) {
+    const [title, url, id] = link;
+    return (
+      <a
+        key={id}
+        href={url}
+        data-portal-page=""
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setHover(link);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") setHover(null);
+        }}
+        onFocus={(e) => {
+          if (e.currentTarget.matches(":focus-visible")) setHover(link);
+        }}
+        onBlur={() => setHover(null)}
+      >
+        {title}
+        <ArrowUpRight size={19} />
+      </a>
+    );
+  }
+
   useEffect(() => {
     let live = true;
     import("../hub/scene")
@@ -76,10 +154,9 @@ export default function Hub() {
     };
   }, []);
   useEffect(() => {
-    if (ready) scene.current?.preview(preview);
-  }, [ready, preview]);
+    if (ready) scene.current?.preview(preview, !hover && direction > 0);
+  }, [ready, preview, direction, hover]);
   const turn = (step) => {
-    setPreview("bridge");
     scene.current?.steer((step * Math.PI) / 8);
   };
   return (
@@ -100,7 +177,7 @@ export default function Hub() {
           Trang chủ
         </a>
       </header>
-      <PortalMenu onOpen={() => setPreview("bridge")} />
+      <PortalMenu />
       <div className="gate-intro">
         <h1 className="gate-heading">
           <span>Cổng</span>{" "}
@@ -120,19 +197,15 @@ export default function Hub() {
           Tìm kiếm<kbd>/</kbd>
         </button>
         <nav className="gate-quick" aria-label="Truy cập nhanh">
-          {utilities.map(([label, href]) => (
-            <a key={href} href={href} data-portal-page="">
-              {label}
-              <ArrowUpRight size={16} />
-            </a>
-          ))}
+          {utilities.map(previewLink)}
         </nav>
       </div>
       <div className="gate-stage">
-        <div className="gate-model">
+        <div className="gate-model" ref={surface}>
           <img
             className="gate-poster"
-            src="/bridge.webp"
+            src={"/models/" + preview + ".webp"}
+            draggable={false}
             aria-hidden="true"
             alt=""
             fetchPriority="high"
@@ -140,23 +213,19 @@ export default function Hub() {
           <canvas
             ref={canvas}
             role="img"
-            aria-label={
-              ready && preview !== "bridge"
-                ? mainLinks.find((link) => link[2] === preview)[0]
-                : "Mô hình 3D cầu dây văng"
-            }
+            aria-label={(ready ? "Mô hình 3D · " : "") + descriptions[preview]}
           />
         </div>
         <div
           className="gate-compass"
           role="group"
-          aria-label="Xoay mô hình cầu dây văng"
+          aria-label="Xoay mô hình"
           ref={dial}
           hidden={!ready}
         >
           <button
             type="button"
-            aria-label="Xoay cầu sang trái"
+            aria-label="Xoay mô hình sang trái"
             onClick={() => turn(-1)}
           >
             <ChevronLeft size={16} />
@@ -173,44 +242,52 @@ export default function Hub() {
           </button>
           <button
             type="button"
-            aria-label="Xoay cầu sang phải"
+            aria-label="Xoay mô hình sang phải"
             onClick={() => turn(1)}
           >
             <ChevronRight size={16} />
           </button>
         </div>
-        {ready && preview === "bridge" && (
+        {ready && (
           <span className="gate-hint">
             <Rotate3D size={19} />
             Kéo để xoay
           </span>
         )}
-      </div>
-
-      <nav
-        aria-label="Chuyên mục"
-        className="gate-sections"
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) setPreview("bridge");
-        }}
-      >
-        {mainLinks.map(([label, href, id]) => (
+        <div
+          className="gate-gallery"
+          role="group"
+          aria-label="Xem mô hình theo chuyên mục"
+        >
+          <span className="gate-gesture">Vuốt ngang để đổi mô hình</span>
+          <button
+            type="button"
+            aria-label="Mô hình trước"
+            onClick={() => step(-1)}
+          >
+            <ChevronLeft size={20} />
+          </button>
           <a
-            key={id}
             href={href}
+            aria-live="polite"
+            aria-atomic="true"
             data-portal-page=""
-            onPointerLeave={() => setPreview("bridge")}
-            onPointerEnter={(e) => {
-              if (e.pointerType === "mouse") setPreview(id);
-            }}
-            onFocus={(e) => {
-              if (e.target.matches(":focus-visible")) setPreview(id);
-            }}
           >
             {label}
-            <ArrowUpRight size={19} />
+            <ArrowUpRight size={16} />
           </a>
-        ))}
+          <button
+            type="button"
+            aria-label="Mô hình tiếp theo"
+            onClick={() => step(1)}
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Chuyên mục" className="gate-sections">
+        {mainLinks.map(previewLink)}
       </nav>
     </main>
   );
