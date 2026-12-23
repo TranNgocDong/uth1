@@ -39,7 +39,7 @@ function HeroActions({ mobile = false }) {
         data-launch-hub=""
         id={mobile ? undefined : "start-hub-btn"}
       >
-        Vào UTH Hub <ArrowRight size={18} aria-hidden="true" />
+        Cổng thông tin <ArrowRight size={18} aria-hidden="true" />
       </a>
       <button
         type="button"
@@ -99,8 +99,7 @@ export function DesktopIntro() {
               </h1>
               <p className="font-body text-body-lg text-light-on-primary/85 max-w-2xl">
                 Khám phá cách sinh viên UTH tập điều khiển tàu biển, điều độ tàu
-                hỏa và nghiên cứu giao thông. Vào UTH Hub để tìm ngành học, đọc
-                tin hoặc tra cứu dịch vụ.
+                hỏa và nghiên cứu giao thông.
               </p>
               <HeroActions />
               <ExploreLink />
@@ -357,11 +356,11 @@ export function DesktopIntro() {
                 09 / 09 · TIN TỨC &amp; DỊCH VỤ
               </span>
               <h2 className="font-display text-display-md text-light-on-primary leading-tight">
-                Sẵn sàng khám phá UTH Hub
+                Cổng thông tin UTH
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/85 max-w-2xl">
-                Tìm ngành học, đọc thông báo hoặc tra cứu đơn vị trong UTH Hub.
-                Mở Cổng sinh viên để đăng ký học phần và xem lịch học.
+                Tìm ngành học, đọc thông báo hoặc tra cứu danh bạ các đơn vị. Mở
+                Cổng sinh viên để đăng ký học phần và xem lịch học.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-2">
                 <a
@@ -369,7 +368,7 @@ export function DesktopIntro() {
                   data-launch-hub=""
                   href="/hub"
                 >
-                  <span>Bắt đầu · Mở UTH Hub</span>
+                  <span>Mở cổng thông tin</span>
                   <span
                     aria-hidden="true"
                     className="material-symbols-outlined text-[20px]"
@@ -418,7 +417,7 @@ export function MobileIntro() {
           </div>
           <div className="story-copy relative z-10 px-4 py-10 flex flex-col gap-gutter-sm">
             <span className="font-mono text-mono-md text-accent">
-              UTH · TWO EXPERIENCES
+              UTH · TỪ 1988
             </span>
             <h1 className="font-display text-display-lg-mobile text-light-on-primary leading-tight">
               Kiến thức – Kỹ năng
@@ -426,8 +425,7 @@ export function MobileIntro() {
               Sáng tạo – Hội nhập
             </h1>
             <p className="font-body text-body-md text-light-on-primary/85">
-              Khám phá Trường Đại học Giao thông vận tải TP.HCM hoặc vào UTH Hub
-              để tra cứu dịch vụ.
+              Khám phá Trường Đại học Giao thông vận tải TP.HCM.
             </p>
             <HeroActions mobile />
             <ExploreLink />
@@ -557,14 +555,14 @@ export function MobileIntro() {
                 09 / 09 · TIN TỨC &amp; DỊCH VỤ
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
-                Bước vào UTH Hub
+                Cổng thông tin UTH
               </h2>
               <a
                 className="w-full py-3 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg"
                 data-launch-hub=""
                 href="/hub"
               >
-                Bắt đầu · Mở UTH Hub
+                Mở cổng thông tin
               </a>
             </div>
           </article>

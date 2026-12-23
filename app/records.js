@@ -20,7 +20,7 @@ export function matches(query, ...items) {
     .every((word) => haystack.includes(word));
 }
 export const pages = [
-  ["Tổng quan Hub", "/hub"],
+  ["Cổng thông tin", "/hub"],
   ["Tuyển sinh & Đào tạo", "/tuyen-sinh"],
   ["Danh bạ 31 đơn vị", "/don-vi"],
   ["Tin tức – Sự kiện", "/tin-tuc"],

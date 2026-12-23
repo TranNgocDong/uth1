@@ -8,7 +8,7 @@ export default function Detail({ index, children, section }) {
       <MobileHeader />
       <main className="flex-1 max-w-7xl w-full mx-auto px-6 py-10 flex flex-col gap-12">
         <nav className="crumbs" aria-label="Vị trí trang">
-          <Link href="/hub">UTH Hub</Link>
+          <Link href="/hub">Cổng thông tin</Link>
           <span aria-hidden="true">/</span>
           {section && index ? (
             <>

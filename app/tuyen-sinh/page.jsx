@@ -1,7 +1,7 @@
 import Detail from "../ui/Detail";
 import { Programs } from "../ui/Programs";
 import { Hero } from "../ui/Media";
-export const metadata = { title: "Tra ngành và điểm chuẩn 2026 | UTH Hub" };
+export const metadata = { title: "Tra ngành và điểm chuẩn 2026 | UTH" };
 export default function Page() {
   return (
     <Detail index={1}>

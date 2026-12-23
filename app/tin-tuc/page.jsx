@@ -2,7 +2,7 @@ import { Archive } from "../ui/Archive";
 import { datedNotices, posts } from "../posts";
 import Detail from "../ui/Detail";
 import { Feeds } from "../ui/Feeds";
-export const metadata = { title: "Tin tức và thông báo | UTH Hub" };
+export const metadata = { title: "Tin tức và thông báo | UTH" };
 export default function Page() {
   return (
     <Detail index={3}>

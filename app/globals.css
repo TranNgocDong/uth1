@@ -512,9 +512,6 @@ a.rounded-full:active {
     width: 32px;
     height: 32px;
   }
-  #hub-transition-curtain #curtain-kicker {
-    display: none;
-  }
   #curtain-title {
     font-size: 26px;
   }

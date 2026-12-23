@@ -9,7 +9,7 @@ export function generateStaticParams() {
 const getPost = (slug) => posts.find((p) => p.slug === slug);
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  return { title: getPost(slug)?.title + " | UTH Hub" };
+  return { title: getPost(slug)?.title + " | UTH" };
 }
 export default async function Page({ params }) {
   const { slug } = await params;

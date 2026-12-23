@@ -55,7 +55,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  return { title: topics[slug]?.title + " | UTH Hub" };
+  return { title: topics[slug]?.title + " | UTH" };
 }
 export default async function Page({ params }) {
   const { slug } = await params;

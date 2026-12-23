@@ -51,7 +51,7 @@ export function Navigation({ mobile = false }) {
   const [open, set] = useState(-1);
   return (
     <nav
-      aria-label={mobile ? "Menu UTH (8 nhóm)" : "8 nhóm menu chính UTH Hub"}
+      aria-label={mobile ? "Menu UTH (8 nhóm)" : "8 nhóm menu chính UTH"}
       className={mobile ? "drawer-nav" : "hub-nav max-w-7xl mx-auto px-6"}
       onMouseLeave={() => !mobile && set(-1)}
       onKeyDown={(e) => {
@@ -184,7 +184,7 @@ const topics = [
   ["06", "Hợp tác quốc tế"],
   ["07", "Đời sống sinh viên"],
   ["08", "Cơ sở vật chất"],
-  ["09", "Khám phá UTH Hub"],
+  ["09", "Cổng thông tin"],
 ];
 const mobileTopics = [
   ...topics.slice(0, 3),
@@ -226,7 +226,7 @@ function StoryMenu({ mobile, active }) {
       </nav>
       <div className="story-shortcuts">
         <a href="/hub" data-launch-hub="" className="experience-start">
-          Vào UTH Hub <ArrowRight size={17} />
+          Cổng thông tin <ArrowRight size={17} />
         </a>
         <a href={portal} target="_blank" rel="noopener noreferrer">
           Cổng sinh viên <ArrowUpRight size={16} />

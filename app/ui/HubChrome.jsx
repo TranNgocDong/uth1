@@ -15,7 +15,11 @@ export function HubHeader() {
   return (
     <header className="masthead sticky top-0 z-40 desktop-only">
       <div className="mast-inner max-w-7xl mx-auto px-6">
-        <Link className="mast-brand" href="/hub" aria-label="Trang chủ UTH Hub">
+        <Link
+          className="mast-brand"
+          href="/hub"
+          aria-label="Cổng thông tin UTH"
+        >
           <Brand />
           <span>
             Cổng thông tin
@@ -24,7 +28,7 @@ export function HubHeader() {
         </Link>
         <div className="mast-tools">
           <a href="/" data-back-experience="">
-            <ArrowLeft size={16} /> UTH Experience
+            <ArrowLeft size={16} /> Giới thiệu UTH
           </a>
           <button aria-label="Tìm kiếm" data-open-search="">
             <Search size={19} />
@@ -55,17 +59,17 @@ export function MobileHeader() {
   return (
     <header className="masthead sticky top-0 z-40 mobile-only">
       <div className="mast-inner px-4">
-        <Link href="/hub" aria-label="Trang chủ UTH Hub">
+        <Link href="/hub" aria-label="Cổng thông tin UTH">
           <Brand compact />
         </Link>
         <div className="mast-tools">
           <a href="/" data-back-experience="">
-            <ArrowLeft size={16} /> Experience
+            <ArrowLeft size={16} /> Giới thiệu UTH
           </a>
           <button aria-label="Tìm kiếm" data-open-search="">
             <Search size={19} />
           </button>
-          <button data-drawer="" aria-label="Mở menu UTH Hub">
+          <button data-drawer="" aria-label="Mở menu UTH">
             <Menu size={22} />
           </button>
         </div>
@@ -79,7 +83,7 @@ export function Contacts() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="footer-grid">
           <div>
-            <Link href="/hub" aria-label="Trang chủ UTH Hub">
+            <Link href="/hub" aria-label="Cổng thông tin UTH">
               <Brand />
             </Link>
             <h2>
@@ -120,11 +124,11 @@ export function Contacts() {
         </div>
         <div className="footer-base">
           <span>
-            UTH Hub · Bản thiết kế tham khảo. Website chính thức tại{" "}
+            Bản thiết kế tham khảo. Website chính thức tại{" "}
             <a href="https://ut.edu.vn/">ut.edu.vn ↗</a>
           </span>
           <a href="/" data-back-experience="">
-            ← UTH Experience
+            ← Giới thiệu UTH
           </a>
         </div>
       </div>

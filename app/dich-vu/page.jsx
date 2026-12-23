@@ -21,7 +21,7 @@ const descriptions = [
   "Theo dõi thông báo chung do UTH công bố.",
 ];
 
-export const metadata = { title: "Tra cứu và dịch vụ sinh viên | UTH Hub" };
+export const metadata = { title: "Tra cứu và dịch vụ sinh viên | UTH" };
 export default function Page() {
   return (
     <Detail index={4}>

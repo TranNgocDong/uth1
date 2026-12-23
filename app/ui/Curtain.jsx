@@ -45,7 +45,7 @@ export function Curtain() {
       const to = a.pathname;
       el.hidden = false;
       el.querySelector("#curtain-title").textContent =
-        to === "/" ? "Quay lại UTH Experience" : "Đang mở UTH Hub";
+        to === "/" ? "Quay lại trang giới thiệu" : "Đang mở cổng thông tin";
       const crest = el.querySelector("#curtain-crest");
       const timeline = gsap
         .timeline({ onComplete: clear })
@@ -94,17 +94,11 @@ export function Curtain() {
         <Brand />
       </div>
       <div className="flex flex-col items-center gap-gutter-xs text-center px-6">
-        <span
-          className="font-mono text-mono-md text-accent tracking-widest uppercase"
-          id="curtain-kicker"
-        >
-          UTH · TWO EXPERIENCES
-        </span>
         <p
           className="font-headline text-headline-lg text-light-on-primary"
           id="curtain-title"
         >
-          Đang mở không gian UTH Hub
+          Đang mở cổng thông tin
         </p>
       </div>
     </div>

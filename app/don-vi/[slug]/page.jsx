@@ -10,7 +10,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  return { title: getUnit(slug)?.title + " | UTH Hub" };
+  return { title: getUnit(slug)?.title + " | UTH" };
 }
 export default async function Page({ params }) {
   const { slug } = await params;
