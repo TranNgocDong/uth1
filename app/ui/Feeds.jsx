@@ -4,101 +4,74 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import { news, notices } from "../records";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { news, articlePath } from "../records";
 import { useSwap } from "../motion";
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger, useGSAP);
-function Pager({ page, set, count, label, compact }) {
-  const from = Math.min(
-    Math.max(0, page - (compact ? 0 : 1)),
-    Math.max(0, count - (compact ? 2 : 4)),
-  );
+function Pager({ page, set, count, label }) {
   return (
     <div
-      className="news-pager flex gap-1 items-center"
+      className="news-pager flex gap-2 items-center"
       role="group"
       aria-label={label}
     >
-      {from > 0 && (
-        <button
-          className="page-number"
-          aria-label={label + " trang trước"}
-          onClick={() => set(page - 1)}
-        >
-          ‹
-        </button>
-      )}
-      {Array.from(
-        { length: Math.min(count, compact ? 2 : 4) },
-        (_, i) => from + i,
-      ).map((i) => (
-        <button
-          className="page-number"
-          key={i}
-          aria-pressed={page === i}
-          onClick={() => set(i)}
-        >
-          {i + 1}
-        </button>
-      ))}
-      {from + (compact ? 2 : 4) < count && (
-        <button
-          className="page-number"
-          aria-label={label + " trang sau"}
-          onClick={() => set(page + 1)}
-        >
-          ›
-        </button>
-      )}
+      <button
+        className="circle"
+        disabled={!page}
+        aria-label={label + " trang trước"}
+        onClick={() => set(page - 1)}
+      >
+        <ChevronLeft size={17} />
+      </button>
+      <span aria-live="polite">
+        {page + 1} / {count}
+      </span>
+      <button
+        className="circle"
+        disabled={page === count - 1}
+        aria-label={label + " trang sau"}
+        onClick={() => set(page + 1)}
+      >
+        <ChevronRight size={17} />
+      </button>
     </div>
   );
 }
-function Notices({ full }) {
+function Notices({ full, notices }) {
   const [page, set, ref] = useSwap("feed");
   return (
-    <aside
-      id="thong-bao"
-      className="surface-low border border-light-outline-variant p-5 rounded-xl flex flex-col gap-2"
-    >
-      <Link href="/tin-tuc#thong-bao" className="eyebrow">
-        {full ? "THÔNG BÁO CHÍNH THỨC" : "THÔNG BÁO MỚI"}
-      </Link>
-      {full && (
-        <h2 className="font-headline text-headline-md">
-          Văn bản &amp; Kế hoạch
-        </h2>
-      )}
+    <aside id="thong-bao">
+      <h3>
+        <Link href="/tin-tuc#thong-bao">Thông báo mới</Link>
+      </h3>
       <div className="motion-box" ref={ref} aria-live="polite">
-        <ul
-          key={page}
-          className="divide-y divide-light-outline-variant text-body-md"
-        >
+        <ul key={page}>
           {notices.slice(page * 3, page * 3 + 3).map(([label, url, date]) => (
-            <li className={full ? "py-2" : "py-3"} key={url}>
-              <a href={url} className={full ? "" : "line-clamp-3"}>
-                {!full && date && (
-                  <>
-                    <strong>{date}/2026</strong> —{" "}
-                  </>
+            <li key={url}>
+              <Link href={articlePath(url)}>
+                {date && (
+                  <time dateTime={date.split("/").reverse().join("-")}>
+                    {date.slice(0, 2)}
+                    <small>{date.slice(3)}</small>
+                  </time>
                 )}
-                {full && date && (
-                  <span className="font-mono text-mono-md">{date}/2026 — </span>
-                )}
-                {label}
-              </a>
+                <span>{label}</span>
+              </Link>
             </li>
           ))}
         </ul>
       </div>
-      {full && (
-        <>
-          <Pager
-            label="Thông báo mới"
-            count={Math.ceil(notices.length / 3)}
-            page={page}
-            set={set}
-          />
-          <a href="https://ut.edu.vn/thong-bao-moi-2/">Xem thêm</a>
-        </>
+      {full ? (
+        <Pager
+          label="Thông báo mới"
+          count={Math.ceil(notices.length / 3)}
+          page={page}
+          set={set}
+        />
+      ) : (
+        <Link href="/tin-tuc#thong-bao" className="news-all">
+          Tất cả thông báo <span>→</span>
+        </Link>
       )}
     </aside>
   );
@@ -150,15 +123,14 @@ function Photo({ entry: [, , src, , , alt, cover], lead = false }) {
 function Card({ entry, compact }) {
   const [label, url, , date, summary] = entry;
   return (
-    <a href={url} className="news-card card overflow-hidden flex flex-col">
+    <Link
+      href={articlePath(url)}
+      className="news-card card overflow-hidden flex flex-col"
+    >
       <Photo entry={entry} />
       <div className="news-copy p-5 flex flex-col gap-2 flex-1">
         <span className="eyebrow">{date}</span>
-        <h3
-          className={
-            compact && summary ? "text-title-md line-clamp-2" : "text-title-md"
-          }
-        >
+        <h3 className="text-title-md">
           <span>{label}</span>
         </h3>
         {summary && (
@@ -171,13 +143,13 @@ function Card({ entry, compact }) {
           </p>
         )}
         <span className="news-more text-label-sm">
-          Đọc bài <span aria-hidden="true">↗</span>
+          Đọc bài <span aria-hidden="true">→</span>
         </span>
       </div>
-    </a>
+    </Link>
   );
 }
-export function Feeds({ full = false }) {
+export function Feeds({ full = false, notices }) {
   const [page, set, ref] = useSwap("news");
   const list = full ? news.slice(1) : news;
   const count = Math.ceil(list.length / 2);
@@ -203,8 +175,11 @@ export function Feeds({ full = false }) {
             <span className="eyebrow">{news[0][3]}</span>
             <h1 className="font-display text-headline-lg">{news[0][0]}</h1>
             <p>{news[0][4]}</p>
-            <a href={news[0][1]} className="primary">
-              Đọc toàn văn →
+            <Link href={articlePath(news[0][1])} className="primary">
+              Đọc bài →
+            </Link>
+            <a className="ink text-label-lg" href="#kho-tin">
+              Tìm trong kho tin ↓
             </a>
           </div>
         </section>
@@ -212,25 +187,19 @@ export function Feeds({ full = false }) {
       <section id="hub-news" className="flex flex-col gap-6">
         <div className="flex flex-wrap gap-4 items-end justify-between">
           <Link href="/tin-tuc">
-            {!full && (
-              <span className="eyebrow">
-                TIN TỨC – SỰ KIỆN &amp; THÔNG BÁO MỚI
-              </span>
-            )}
             <h2 className="font-headline text-headline-lg">
-              {full ? "Tin tức – Sự kiện mới nhất" : "Cập nhật hoạt động UTH"}
+              Tin tức và sự kiện
             </h2>
           </Link>
           <Pager
-            compact={!full}
             label="Tin tức – Sự kiện"
             page={page}
             set={set}
             count={count}
           />
         </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="md:col-span-2">
+        <div className="news-layout">
+          <div className="feed-list">
             <div
               className="motion-box"
               ref={ref}
@@ -249,17 +218,13 @@ export function Feeds({ full = false }) {
                 ))}
               </div>
             </div>
-            <Link
-              className="news-all ink text-label-lg"
-              href={full ? "https://ut.edu.vn/tin-tuc-su-kien-1/" : "/tin-tuc"}
-            >
-              {full
-                ? "Tin tức trên website trường"
-                : "Tất cả tin tức và thông báo"}{" "}
-              <span aria-hidden="true">→</span>
-            </Link>
+            {!full && (
+              <Link href="/tin-tuc" className="news-all">
+                Tất cả tin tức <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
-          <Notices full={full} />
+          <Notices full={full} notices={notices} />
         </div>
       </section>
     </>

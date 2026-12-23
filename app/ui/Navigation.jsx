@@ -81,7 +81,7 @@ export function Navigation({ mobile = false }) {
               }}
             >
               {href ? (
-                <a href={href}>{title}</a>
+                <Link href={href}>{title}</Link>
               ) : (
                 <>
                   <button
@@ -98,7 +98,7 @@ export function Navigation({ mobile = false }) {
                     }
                   >
                     {title}
-                    {(mobile || !i) && <Icon>expand_more</Icon>}
+                    <Icon>expand_more</Icon>
                   </button>
                   {open === i && (
                     <div
@@ -110,7 +110,11 @@ export function Navigation({ mobile = false }) {
                             key={n + u + j}
                             style={{ "--delay": Math.min(j, 6) * 0.026 + "s" }}
                           >
-                            <Link href={u} onClick={() => set(-1)}>
+                            <Link
+                              href={u}
+                              prefetch={false}
+                              onClick={() => set(-1)}
+                            >
                               {n}
                             </Link>
                           </li>
@@ -162,7 +166,7 @@ function Search() {
       <div className={q ? "results" : "choices"}>
         {matches.length
           ? matches.map(([n, u]) => (
-              <Link key={n + u} href={u}>
+              <Link key={n + u} prefetch={false} href={u}>
                 {n}
               </Link>
             ))
@@ -317,6 +321,9 @@ export function Overlays() {
                   <Icon>play_circle</Icon>
                 </button>
               </div>
+              <a className="text-accent" href={portal}>
+                Cổng sinh viên ↗
+              </a>
               <Navigation mobile />
             </>
           )}

@@ -62,7 +62,7 @@ export function animateHub(main, small, curtain) {
         0.05,
       );
     }
-    const services = section.querySelectorAll(".service-card, #hub-units a");
+    const services = section.querySelectorAll(".service-slot:not([data-out]) .service-card, #tien-ich .service-card, #hub-units a");
     if (services.length) {
       entrance(services[0], curtain.hidden ? 0.04 : 0.44).from(services, {
         opacity: 0,
@@ -78,9 +78,9 @@ export function animateHub(main, small, curtain) {
       entrance(app, curtain.hidden || small ? 0 : 0.42)
         .fromTo(
           app,
-          { clipPath: "inset(0 0 100% 0 round 24px)" },
+          { clipPath: "inset(0 0 100% 0 round 8px)" },
           {
-            clipPath: "inset(0 0 0% 0 round 24px)",
+            clipPath: "inset(0 0 0% 0 round 8px)",
             duration: 0.82,
             clearProps: "clipPath",
           },

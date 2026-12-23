@@ -1,3 +1,4 @@
+import { datedNotices } from "../posts";
 import { Services } from "./Services";
 import { Feeds } from "./Feeds";
 import { HubHeader, MobileHeader, Contacts } from "./HubChrome";
@@ -9,7 +10,7 @@ export default function Hub() {
       <MobileHeader />
       <main className="max-w-7xl mx-auto flex flex-col hub-body">
         <Services />
-        <Feeds full={false} />
+        <Feeds notices={datedNotices} full={false} />
         <Overview />
       </main>
       <Contacts />

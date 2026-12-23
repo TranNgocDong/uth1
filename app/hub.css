@@ -274,30 +274,6 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .services-frame[data-compact] .app-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 4px 12px;
-    text-align: left;
-    padding: 14px;
-  }
-  .services-frame[data-compact] .app-card img {
-    grid-row: span 2;
-    width: 88px;
-    height: 88px;
-    border-radius: 12px;
-  }
-  .services-frame[data-compact] .app-card h3 {
-    align-self: end;
-    font-size: 16px;
-  }
-  .services-frame[data-compact] .app-card p {
-    align-self: start;
-    font-size: 12px;
-    line-height: 1.45;
-  }
-}
 .news-window.date-cover {
   display: grid;
   place-items: center;

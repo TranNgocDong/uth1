@@ -1,10 +1,10 @@
 # Tra cứu ngành học UTH
 
-Dữ liệu trong `app/ui/programs.json` gồm 15 lựa chọn tiêu biểu. Mỗi thẻ mở trang thông tin do trường hoặc viện đào tạo công bố. Cần kiểm tra thông báo mới nhất trước khi đăng ký, nhất là thời hạn, điều kiện và học phí.
+[Danh mục 64 mã chính quy](MAJORS.md) được kết hợp với 6 chương trình sau đại học và liên kết quốc tế trong `app/ui/programs.json`. Mỗi chương trình có một trang đọc nội bộ và nguồn đối chiếu. Cần kiểm tra hạn, điều kiện và học phí theo từng thông báo của trường.
 
 ## Đại học chính quy
 
-Mã tuyển sinh của trường là **UTH** theo [mục 1.2 của thông báo năm 2026](https://ut.edu.vn/thong-bao-moi/thong-tin-tuyen-sinh-nam-2026-29511.html). Chín mã xét tuyển dưới đây được đối chiếu với [danh sách điểm chuẩn năm 2026 của Phòng Đào tạo](https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/). Một ngành có thể có nhiều mã theo chương trình, chuyên ngành hoặc địa điểm học. Mỗi thẻ giới thiệu một lựa chọn cụ thể.
+Mã tuyển sinh của trường là **UTH** theo [mục 1.2 của thông báo năm 2026](https://ut.edu.vn/thong-bao-moi/thong-tin-tuyen-sinh-nam-2026-29511.html). Chín ví dụ dưới đây được đối chiếu với [danh sách điểm chuẩn năm 2026 của Phòng Đào tạo](https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/). Một ngành có thể có nhiều mã theo chương trình, chuyên ngành hoặc địa điểm học. Mỗi thẻ giới thiệu một lựa chọn cụ thể.
 
 | Mã xét tuyển 2026 | Giới thiệu ngành hoặc chuyên ngành tại UTH | Chương trình |
 | --- | --- | --- |

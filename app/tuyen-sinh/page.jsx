@@ -1,13 +1,14 @@
 import Detail from "../ui/Detail";
-import { Programs } from "../ui/Lists";
+import { Programs } from "../ui/Programs";
 import { Hero } from "../ui/Media";
+export const metadata = { title: "Tra ngành và điểm chuẩn 2026 | UTH Hub" };
 export default function Page() {
   return (
     <Detail index={1}>
-      <section className="p-8 rounded-xl bg-light-primary-container text-light-on-primary grid grid-cols-12 gap-6 items-center">
+      <section className="admissions p-8 rounded-xl bg-light-primary-container text-light-on-primary grid grid-cols-12 gap-6 items-center">
         <div className="col-span-12 lg:col-span-8 flex flex-col gap-2">
           <span className="font-mono text-mono-md text-accent">
-            TUYỂN SINH 2026 · MÃ TRƯỜNG UTH
+            Tuyển sinh 2026 · Mã trường UTH
           </span>
           <h1 className="font-display text-display-md leading-tight">
             Chọn ngành học tại UTH
@@ -18,17 +19,15 @@ export default function Page() {
             trình và địa điểm học.
           </p>
           <div className="flex flex-wrap gap-4 mt-2 text-label-lg text-accent">
-            <a href="https://ut.edu.vn/thong-bao-moi/thong-tin-tuyen-sinh-nam-2026-29511.html">
-              Thông tin tuyển sinh 2026 ↗
-            </a>
-            <a href="https://tuyensinh.ut.edu.vn/thong-bao-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-tai-uth-nam-2026/">
-              Mã xét tuyển và điểm chuẩn ↗
-            </a>
+            <a href="#chuong-trinh">Tra điểm chuẩn ↓</a>
+            <a href="/hoc-phi">Tính học phí →</a>
+            <a href="/hoc-bong">Học bổng →</a>
+            <a href="/phu-huynh">Góc phụ huynh →</a>
           </div>
         </div>
         <div className="col-span-12 lg:col-span-4 flex flex-col gap-2 bg-light-on-tertiary-container/60 p-5 rounded-xl border border-accent/30">
           <span className="font-mono text-mono-md text-accent">
-            TRUNG TÂM TƯ VẤN – TUYỂN SINH
+            Trung tâm Tư vấn – Tuyển sinh
           </span>
           <a href="tel:02835128986" className="font-headline text-headline-md">
             028 3512 8986

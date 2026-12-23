@@ -1,173 +1,131 @@
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  GraduationCap,
+  Menu,
+  Search,
+  MapPin,
+} from "lucide-react";
 import { Brand } from "./Brand";
 import { Navigation, Theme } from "./Navigation";
+import { addresses, portal } from "../content";
+
 export function HubHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant desktop-only">
-      <div className="max-w-7xl mx-auto px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
-        <div className="flex items-center gap-gutter-md">
+    <header className="masthead sticky top-0 z-40 desktop-only">
+      <div className="mast-inner max-w-7xl mx-auto px-6">
+        <Link className="mast-brand" href="/hub" aria-label="Trang chủ UTH Hub">
           <Brand />
-          <div className="flex flex-col">
-            <span className="font-title text-title-md text-light-primary dark:text-dark-primary">
-              UTH HUB · CỔNG THÔNG TIN
-            </span>
-            <span className="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP.HCM
-            </span>
-          </div>
-        </div>
-        <div className="flex items-center gap-gutter-sm shrink-0 whitespace-nowrap">
-          <a
-            href="/"
-            className="gap-gutter-xs px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors inline-flex items-center"
-            data-back-experience=""
-          >
-            <span
-              aria-hidden="true"
-              className="material-symbols-outlined text-[18px]"
-            >
-              arrow_back
-            </span>
-            <span>
-              <span className="max-[1100px]:hidden">Quay lại </span>UTH
-              Experience
-            </span>
+          <span>
+            Cổng thông tin
+            <small>Trường Đại học Giao thông vận tải TP.HCM</small>
+          </span>
+        </Link>
+        <div className="mast-tools">
+          <a href="/" data-back-experience="">
+            <ArrowLeft size={16} /> UTH Experience
           </a>
-          <button
-            aria-label="Tìm kiếm"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"
-            data-open-search=""
-            type="button"
-          >
-            <span
-              aria-hidden="true"
-              className="material-symbols-outlined text-[20px]"
-            >
-              search
-            </span>
+          <button aria-label="Tìm kiếm" data-open-search="">
+            <Search size={19} />
           </button>
           <a
-            className="px-3 h-10 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md inline-flex items-center"
-            data-lang-toggle=""
             href="https://ut.edu.vn/en/"
-            type="button"
+            aria-label="English version"
+            lang="en"
           >
-            VI / EN
+            EN <ArrowUpRight size={13} aria-hidden="true" />
           </a>
           <Theme />
           <a
-            className="inline-flex items-center gap-gutter-xs px-5 py-2 rounded-full bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary font-label text-label-lg hover:opacity-90"
-            href="https://portal.ut.edu.vn/"
-            rel="noopener noreferrer"
+            className="primary"
+            href={portal}
             target="_blank"
+            rel="noopener noreferrer"
           >
-            <span
-              aria-hidden="true"
-              className="material-symbols-outlined text-[18px]"
-            >
-              school
-            </span>
-            <span>Cổng sinh viên</span>
+            <GraduationCap size={19} /> Cổng sinh viên
           </a>
         </div>
       </div>
-
       <Navigation />
     </header>
   );
 }
 export function MobileHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-gutter-sm mobile-only">
-      <button
-        className="flex items-center gap-2 text-left"
-        data-drawer=""
-        aria-label="Mở menu UTH Hub"
-      >
-        <span aria-hidden="true" className="material-symbols-outlined">
-          menu
-        </span>
-        <Brand compact />
-      </button>
-      <div className="flex items-center gap-gutter-xs">
-        <a
-          href="/"
-          className="px-3 h-11 rounded-full border border-light-outline-variant font-label text-label-sm inline-flex items-center"
-          data-back-experience=""
-        >
-          Experience
-        </a>
-        <a
-          className="px-4 h-11 rounded-full bg-light-secondary text-light-on-secondary inline-flex items-center font-label text-label-sm"
-          href="https://portal.ut.edu.vn/"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          Cổng SV
-        </a>
+    <header className="masthead sticky top-0 z-40 mobile-only">
+      <div className="mast-inner px-4">
+        <Link href="/hub" aria-label="Trang chủ UTH Hub">
+          <Brand compact />
+        </Link>
+        <div className="mast-tools">
+          <a href="/" data-back-experience="">
+            <ArrowLeft size={16} /> Experience
+          </a>
+          <button aria-label="Tìm kiếm" data-open-search="">
+            <Search size={19} />
+          </button>
+          <button data-drawer="" aria-label="Mở menu UTH Hub">
+            <Menu size={22} />
+          </button>
+        </div>
       </div>
     </header>
   );
 }
 export function Contacts() {
   return (
-    <footer
-      className="bg-light-inverse-surface text-light-inverse-on-surface border-t border-light-outline-variant"
-      id="hub-footer"
-    >
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-12 gap-gutter-lg">
-        <div className="col-span-12 lg:col-span-4 flex flex-col gap-gutter-sm">
-          <h2 className="font-headline text-headline-md text-accent">
-            Trường Đại học Giao thông vận tải TP.HCM (UTH)
-          </h2>
-          <p className="font-body text-body-md text-light-on-primary/80">
-            Tuyển sinh: <a href="tel:02835128986">028 3512 8986</a> · Đào tạo:{" "}
-            <a href="tel:02838992862">028 3899 2862</a> · Văn thư:{" "}
-            <a href="tel:02838991373">028 3899 1373</a>
-          </p>
-          <p className="font-body text-body-md text-light-on-primary/80">
-            Email: <a href="mailto:ut-hcmc@ut.edu.vn">ut-hcmc@ut.edu.vn</a> ·
-            Website: <a href="https://ut.edu.vn/">https://ut.edu.vn/</a>
-          </p>
-          <div className="flex items-center gap-gutter-sm pt-2 font-label text-label-sm text-accent">
+    <footer id="hub-footer">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="footer-grid">
+          <div>
+            <Link href="/hub" aria-label="Trang chủ UTH Hub">
+              <Brand />
+            </Link>
+            <h2>
+              Trường Đại học Giao thông vận tải
+              <br />
+              Thành phố Hồ Chí Minh
+            </h2>
+            <a href="mailto:ut-hcmc@ut.edu.vn">ut-hcmc@ut.edu.vn</a>
+            <a href="tel:02835128986">Tuyển sinh · 028 3512 8986</a>
+            <a href="tel:02838992862">Đào tạo · 028 3899 2862</a>
+            <a href="tel:02838991373">Văn thư · 028 3899 1373</a>
+          </div>
+          <div>
+            <h3>
+              <Link href="/co-so-vat-chat">Các cơ sở của UTH →</Link>
+            </h3>
+            {addresses.map((address) => (
+              <p key={address}>
+                <MapPin size={15} aria-hidden="true" />
+                {address}
+              </p>
+            ))}
+          </div>
+          <div>
+            <h3>Kết nối với UTH</h3>
+            <Link href="/don-vi">Danh bạ đơn vị</Link>
+            <Link href="/phu-huynh">Dành cho phụ huynh</Link>
             <a href="https://www.facebook.com/TruongDHGiaothongvantaiTPHCM">
-              Facebook
+              Facebook <ArrowUpRight size={15} />
             </a>
-            <span>·</span>
             <a href="https://www.youtube.com/TruongDHGiaothongvantaiTPHCM">
-              YouTube
+              YouTube <ArrowUpRight size={15} />
             </a>
-            <span>·</span>
-            <a href="https://ut.edu.vn/rss.php">RSS</a>
+            <a href="https://ut.edu.vn/rss.php">
+              RSS <ArrowUpRight size={15} />
+            </a>
           </div>
         </div>
-        <div className="col-span-12 lg:col-span-5 flex flex-col gap-gutter-xs font-label text-label-sm text-light-on-primary/85">
-          <h3 className="font-title text-title-md text-light-on-primary mb-1">
-            Hệ thống 6 cơ sở đào tạo
-          </h3>
-          <p>CS1: Số 2, đường Võ Oanh, P. Thạnh Mỹ Tây, TP.HCM</p>
-          <p>CS2: Số 10, đường số 12, P. An Khánh, TP.HCM</p>
-          <p>CS3: Số 70, đường Tô Ký, P. Trung Mỹ Tây, TP.HCM</p>
-          <p>CS4: Số 17, đường 3 tháng 2, P. Phước Thắng, TP.HCM</p>
-          <p>CS5: Số 33, đường Đào Trí, P. Phú Thuận, TP.HCM</p>
-          <p>CS6: Cơ sở thực hành, xã Bình An, Đồng Nai</p>
-        </div>
-        <div className="col-span-12 lg:col-span-3 flex flex-col items-start lg:items-end justify-between gap-gutter-md">
-          <a
-            href="/"
-            className="px-5 py-2.5 rounded-full bg-accent text-light-on-tertiary-container font-label text-label-lg inline-flex items-center"
-            data-back-experience=""
-          >
-            Quay lại UTH Experience
+        <div className="footer-base">
+          <span>
+            UTH Hub · Bản thiết kế tham khảo. Website chính thức tại{" "}
+            <a href="https://ut.edu.vn/">ut.edu.vn ↗</a>
+          </span>
+          <a href="/" data-back-experience="">
+            ← UTH Experience
           </a>
-          <a
-            className="px-4 py-2 rounded-full border border-light-on-primary/30 font-label text-label-sm text-light-on-primary"
-            href="#uth-hub"
-          >
-            Quay về đầu UTH Hub ↑
-          </a>
-          <p className="font-label text-label-sm text-light-on-primary/70">
-            © 2026 Bản quyền Trường ĐH GTVT TP.HCM
-          </p>
         </div>
       </div>
     </footer>

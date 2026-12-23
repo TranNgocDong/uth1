@@ -9,6 +9,7 @@ import Motion from "./ui/Motion";
 import { Curtain } from "./ui/Curtain";
 import { Overlays } from "./ui/Navigation";
 import "./globals.css";
+import "./editorial.css";
 
 export const metadata = {
   title: "UTH | Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh",

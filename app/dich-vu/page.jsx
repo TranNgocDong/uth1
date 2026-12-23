@@ -1,6 +1,7 @@
 import { ArrowUpRight, Plus } from "lucide-react";
 import Detail from "../ui/Detail";
 import { services } from "../content";
+import { servicePaths } from "../records";
 import { guides } from "../guides";
 
 const descriptions = [
@@ -20,12 +21,13 @@ const descriptions = [
   "Theo dõi thông báo chung do UTH công bố.",
 ];
 
+export const metadata = { title: "Tra cứu và dịch vụ sinh viên | UTH Hub" };
 export default function Page() {
   return (
     <Detail index={4}>
       <section className="card grid gap-6 p-6 md:grid-cols-2 items-center">
         <div className="flex flex-col gap-3">
-          <span className="eyebrow">DÀNH CHO NGƯỜI HỌC VÀ NHÀ TUYỂN DỤNG</span>
+          <span className="eyebrow">Học vụ</span>
           <h1 className="font-display text-display-md leading-tight">
             Tra cứu văn bằng và chứng chỉ UTH
           </h1>
@@ -56,7 +58,7 @@ export default function Page() {
         className="support-guide grid lg:grid-cols-3 items-start gap-6"
       >
         <div className="flex flex-col gap-3 items-start">
-          <span className="eyebrow">DÀNH CHO SINH VIÊN</span>
+          <span className="eyebrow">Sinh viên</span>
           <h2 className="font-headline text-headline-lg">
             Hướng dẫn thường dùng
           </h2>
@@ -92,19 +94,19 @@ export default function Page() {
           ))}
         </div>
       </section>
-      <section className="flex flex-col gap-4">
+      <section id="tien-ich" className="flex flex-col gap-4">
         <div>
-          <span className="eyebrow">HỆ SINH THÁI TIỆN ÍCH TRỰC TUYẾN</span>
+          <span className="eyebrow">Tiện ích</span>
           <h2 className="font-headline text-headline-lg">
             Dịch vụ dành cho sinh viên và cán bộ
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {services.map(([label, url, Icon], i) => (
+          {services.map(([label, , Icon], i) => (
             <a
               key={label}
               className="service-card card flex flex-col p-5 gap-2 text-title-md"
-              href={url}
+              href={servicePaths[i]}
             >
               <span className="wash" aria-hidden="true" />
               <Icon size={24} className="ink" />
