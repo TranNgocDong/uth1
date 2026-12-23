@@ -522,11 +522,6 @@
   border-top: 1px solid #fcf6e91f;
   font-size: 16px;
 }
-.story-links span {
-  min-width: 42px;
-  font-size: 12px;
-  color: #efcf98;
-}
 .story-links svg {
   margin-left: auto;
   opacity: 0.4;
@@ -583,9 +578,6 @@
   }
   [data-story] #m-hero .story-copy {
     padding-top: 0;
-  }
-  .story-links span {
-    min-width: 55px;
   }
 }
 @media (max-width: 410px) {

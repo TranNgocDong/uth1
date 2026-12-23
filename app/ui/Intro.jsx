@@ -119,7 +119,7 @@ export function DesktopIntro() {
             <div className="story-copy contents">
               <div className="col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
                 <span className="font-mono text-mono-md text-accent">
-                  01 / 09 · NHẬN DIỆN THƯƠNG HIỆU UTH
+                  NHẬN DIỆN THƯƠNG HIỆU UTH
                 </span>
                 <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
                   Dấu ấn UTH
@@ -166,7 +166,7 @@ export function DesktopIntro() {
             </div>
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
               <span className="font-mono text-mono-md text-accent">
-                02 / 09 · CON NGƯỜI UTH
+                CON NGƯỜI UTH
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
                 Sinh viên làm nghiên cứu
@@ -196,7 +196,7 @@ export function DesktopIntro() {
             </div>
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
               <span className="font-mono text-mono-md text-accent">
-                04 / 09 · ĐÀO TẠO CHUYÊN MÔN
+                ĐÀO TẠO CHUYÊN MÔN
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
                 Thực hành trên buồng lái mô phỏng
@@ -215,7 +215,7 @@ export function DesktopIntro() {
           >
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
               <span className="font-mono text-mono-md text-accent">
-                05 / 09 · KHOA HỌC &amp; CÔNG NGHỆ
+                KHOA HỌC &amp; CÔNG NGHỆ
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
                 Mô phỏng đường sắt tốc độ cao
@@ -251,7 +251,7 @@ export function DesktopIntro() {
             </div>
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
               <span className="font-mono text-mono-md text-accent">
-                06 / 09 · HỢP TÁC QUỐC TẾ
+                HỢP TÁC QUỐC TẾ
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
                 Hợp tác với Hàn Quốc
@@ -270,7 +270,7 @@ export function DesktopIntro() {
           >
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
               <span className="font-mono text-mono-md text-accent">
-                07 / 09 · ĐỜI SỐNG SINH VIÊN
+                ĐỜI SỐNG SINH VIÊN
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
                 Ngày hội bóng đá sinh viên
@@ -306,7 +306,7 @@ export function DesktopIntro() {
             </div>
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
               <span className="font-mono text-mono-md text-accent">
-                08 / 09 · CƠ SỞ VẬT CHẤT
+                CƠ SỞ VẬT CHẤT
               </span>
               <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
                 Hệ thống 6 cơ sở TP.HCM &amp; Đồng Nai
@@ -328,7 +328,7 @@ export function DesktopIntro() {
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
-                09 / 09 · TIN TỨC &amp; DỊCH VỤ
+                TIN TỨC &amp; DỊCH VỤ
               </span>
               <h2 className="font-display text-display-md text-light-on-primary leading-tight">
                 Cổng thông tin UTH
@@ -414,7 +414,7 @@ export function MobileIntro() {
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
-                01 / 09 · NHẬN DIỆN THƯƠNG HIỆU
+                NHẬN DIỆN THƯƠNG HIỆU
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
                 Dấu ấn UTH
@@ -437,7 +437,7 @@ export function MobileIntro() {
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
-                02 / 09 · CON NGƯỜI UTH
+                CON NGƯỜI UTH
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
                 Sinh viên làm nghiên cứu
@@ -461,7 +461,7 @@ export function MobileIntro() {
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
-                04 – 05 / 09 · ĐÀO TẠO &amp; CÔNG NGHỆ
+                ĐÀO TẠO &amp; CÔNG NGHỆ
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
                 Từ hàng hải đến đường sắt
@@ -484,7 +484,7 @@ export function MobileIntro() {
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
-                06 – 08 / 09 · QUỐC TẾ, SINH VIÊN &amp; 6 CƠ SỞ
+                QUỐC TẾ, SINH VIÊN &amp; 6 CƠ SỞ
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
                 Ngày hội bóng đá sinh viên
@@ -504,7 +504,7 @@ export function MobileIntro() {
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
-                09 / 09 · TIN TỨC &amp; DỊCH VỤ
+                TIN TỨC &amp; DỊCH VỤ
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
                 Cổng thông tin UTH

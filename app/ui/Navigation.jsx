@@ -188,8 +188,8 @@ const topics = [
 ];
 const mobileTopics = [
   ...topics.slice(0, 3),
-  ["04", "Đào tạo và công nghệ", "04–05"],
-  ["06", "Quốc tế và sinh viên", "06–08"],
+  ["04", "Đào tạo và công nghệ"],
+  ["06", "Quốc tế và sinh viên"],
   topics[8],
 ];
 function StoryMenu({ mobile, active }) {
@@ -209,7 +209,7 @@ function StoryMenu({ mobile, active }) {
         </a>
       </div>
       <nav aria-label="Chủ đề giới thiệu" className="story-links">
-        {(mobile ? mobileTopics : topics).map(([id, label, number]) => {
+        {(mobile ? mobileTopics : topics).map(([id, label]) => {
           const target = "topic-" + id;
           return (
             <a
@@ -217,7 +217,6 @@ function StoryMenu({ mobile, active }) {
               href={"#" + target}
               aria-current={active === target ? "step" : undefined}
             >
-              <span className="font-mono">{number || id}</span>
               {label}
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
