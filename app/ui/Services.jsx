@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useSwap } from "../motion";
+import { useServices } from "./useServices";
+import { ArrowUpRight } from "lucide-react";
 import { services, app } from "../content";
 import { Icon } from "./Navigation";
 import catalog from "./catalog.json";
@@ -17,7 +18,12 @@ const destinations = [
   services[12][1],
 ];
 export function Services() {
-  const [group, set, ref] = useSwap("services");
+  const [group, set, ref] = useServices();
+  const shown = cards.map(
+    ([, , , types]) => !group || types.split(" ").includes(groups[group][0]),
+  );
+  const count = shown.filter(Boolean).length;
+  let slot = 0;
   return (
     <section id="hub-services" className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -37,32 +43,55 @@ export function Services() {
               aria-pressed={i === group}
               onClick={() => set(i)}
             >
+              {i === group && (
+                <span
+                  className="filter-ink"
+                  data-flip-id="active-service"
+                  aria-hidden="true"
+                />
+              )}
               {label}
             </button>
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-12 gap-6">
-        <div ref={ref} className="motion-box col-span-12 lg:col-span-9">
-          <div key={group} className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {cards.map(
-              ([icon, title, desc, types], i) =>
-                (!group || types.split(" ").includes(groups[group][0])) && (
-                  <Link
-                    key={icon}
-                    href={destinations[i]}
-                    className="service-card card flex flex-col p-5 gap-1"
-                  >
+      <div
+        className="services-frame"
+        data-compact={count <= 2 ? "" : undefined}
+        ref={ref}
+      >
+        <div className="service-grid">
+          {cards.map(([icon, title, desc], i) => {
+            const visible = shown[i];
+            const remaining = visible ? count - slot++ : 0;
+            return (
+              <div
+                key={icon}
+                className="service-slot"
+                data-out={visible ? undefined : ""}
+                data-wide={count % 3 === 2 && remaining <= 2 ? "" : undefined}
+                data-last={count % 2 && remaining === 1 ? "" : undefined}
+                data-single={count === 1 ? "" : undefined}
+                inert={!visible}
+              >
+                <Link
+                  href={destinations[i]}
+                  className="service-card card flex flex-col p-5 gap-1"
+                >
+                  <span className="wash" aria-hidden="true" />
+                  <div className="service-icons">
                     <Icon>{icon}</Icon>
-                    <h3 className="text-title-md">{title}</h3>
-                    <p className="text-label-sm muted">{desc}</p>
-                  </Link>
-                ),
-            )}
-          </div>
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-title-md">{title}</h3>
+                  <p className="text-label-sm muted">{desc}</p>
+                </Link>
+              </div>
+            );
+          })}
         </div>
         <a
-          className="col-span-12 lg:col-span-3 p-6 rounded-xl bg-light-primary-container text-light-on-primary flex flex-col items-center justify-center text-center gap-4"
+          className="app-card p-6 rounded-xl bg-light-primary-container text-light-on-primary flex flex-col items-center justify-center text-center gap-4"
           href={app}
         >
           <img
@@ -73,7 +102,7 @@ export function Services() {
           />
           <h3 className="text-title-lg text-accent">APP UTH</h3>
           <p className="text-body-md text-light-on-primary/85">
-            Quét mã QR để cài đặt ứng dụng sinh viên UTH trên iOS và Android.
+            Quét mã QR để tải ứng dụng cho iOS và Android.
           </p>
         </a>
       </div>

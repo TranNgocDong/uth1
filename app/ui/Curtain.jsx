@@ -1,4 +1,5 @@
 "use client";
+import { Brand } from "./Brand";
 import { useLayoutEffect, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "gsap";
@@ -89,23 +90,8 @@ export function Curtain() {
       hidden
       id="hub-transition-curtain"
     >
-      <div
-        className="w-20 h-20 rounded-2xl bg-accent text-light-on-tertiary-container flex items-center justify-center shadow-2xl"
-        id="curtain-crest"
-      >
-        <svg className="w-12 h-12" fill="none" viewBox="0 0 36 36">
-          <path
-            d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z"
-            stroke="currentColor"
-            strokeWidth="2.4"
-          ></path>
-          <path
-            d="M11 13H25M18 13V25M13 21C15.5 23.5 20.5 23.5 23 21"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="2.4"
-          ></path>
-        </svg>
+      <div id="curtain-crest">
+        <Brand />
       </div>
       <div className="flex flex-col items-center gap-gutter-xs text-center px-6">
         <span

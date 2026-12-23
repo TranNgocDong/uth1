@@ -1,6 +1,7 @@
 @import "./tokens.css";
 @import "./media.css";
 @import "./story.css";
+@import "./hub.css";
 :root {
   --paper: #f8f5ed;
   --ink: #07161b;
@@ -158,9 +159,6 @@ a.rounded-full:active {
 .primary {
   padding: 10px 20px;
   @apply text-label-lg;
-}
-#hub-services .chip[aria-pressed="true"] {
-  border: 0;
 }
 .primary,
 .selected,
@@ -394,7 +392,7 @@ a.rounded-full:active {
   }
 }
 @media (hover: hover) {
-  .card:hover,
+  .card:not(.service-card, .news-card, .lead-story):hover,
   .panel:hover {
     border-color: var(--brand);
     translate: 0 -3px;
@@ -439,10 +437,6 @@ a.rounded-full:active {
     flex-wrap: wrap;
     justify-content: start;
   }
-  #uth-hub header.desktop-only > div > div:last-child {
-    flex-wrap: nowrap;
-    white-space: nowrap;
-  }
   #uth-hub header.desktop-only > div > div:first-child > div:last-child {
     display: none;
   }
@@ -467,7 +461,7 @@ a.rounded-full:active {
     padding-inline: 12px;
     gap: 8px;
   }
-  .detail header > div > a > div:first-child {
+  .detail header > div > a > div {
     display: none;
   }
   .detail header .text-title-md {
@@ -508,9 +502,6 @@ a.rounded-full:active {
   }
   .service-filters .chip {
     padding-inline: 4px;
-  }
-  .service-card:last-child:nth-child(odd) {
-    grid-column: 1/-1;
   }
 
   .partners h2 {

@@ -248,14 +248,9 @@ export function Overlays() {
     if (!panel) return;
     dialog.showModal();
     dialog.querySelector("input")?.focus();
-    const pause = () => {
-      if (document.hidden) dialog.querySelector("video")?.pause();
-    };
-    document.addEventListener("visibilitychange", pause);
     const before = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("visibilitychange", pause);
       document.body.style.overflow = before;
       dialog.close();
     };
@@ -264,7 +259,7 @@ export function Overlays() {
     menu: "Menu UTH (8 nhóm)",
     story: "Khám phá UTH",
     search: "Tìm kiếm toàn website UTH",
-    film: "Phim giới thiệu UTH · Hải trình 38 năm",
+    film: "Phim giới thiệu UTH",
     consult: "Đăng ký tư vấn xét tuyển",
   };
   return (
@@ -316,23 +311,23 @@ export function Overlays() {
           {panel === "search" && <Search />}
           {panel === "film" && (
             <>
-              <video
-                onError={(e) => {
-                  e.currentTarget.hidden = true;
-                  e.currentTarget.nextElementSibling.hidden = false;
-                }}
-                controls
-                playsInline
-                autoPlay
-                muted
-                poster="/uth/6.webp"
-                src="/uth/hai-trinh.mp4"
+              <iframe
+                className="aspect-video w-full rounded-md"
+                title="UTH – Nơi sư tử vươn mình, chắp cánh cho thế hệ tiên phong"
+                src="https://www.youtube-nocookie.com/embed/s6HNGkpZ99g?autoplay=1&rel=0"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
               />
-              <img hidden src="/uth/6.webp" alt="Khuôn viên UTH" />
-              <p>
-                Trường Đại học Giao thông vận tải TP.HCM — Kiến thức · Kỹ năng ·
-                Sáng tạo · Hội nhập
-              </p>
+              <a
+                className="text-accent inline-flex items-center gap-2 self-start"
+                href="https://www.youtube.com/watch?v=s6HNGkpZ99g"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Xem trên kênh YouTube của UTH{" "}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </>
           )}
           {panel === "consult" && (

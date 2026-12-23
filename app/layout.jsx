@@ -15,7 +15,7 @@ export const metadata = {
   description:
     "Bản thiết kế trang chủ UTH. Tin tức, thông báo, tuyển sinh và dịch vụ sinh viên.",
   robots: { index: false, follow: false },
-  icons: { icon: "/uth-icon.png" },
+  icons: { icon: "/brand/uth-mark.png" },
 };
 export default function Layout({ children }) {
   return (

@@ -1,4 +1,5 @@
 import { links, services, orgs, menus, portal } from "./content";
+import photos from "./news-images.json";
 import archive from "./archive.json";
 export const normalize = (s) =>
   s
@@ -22,16 +23,26 @@ const summaries = [
   "Góc nhìn của chuyên gia quốc tế về phát triển hàng hải bền vững.",
   "Những kết quả nổi bật của sinh viên tại giải thưởng nghiên cứu khoa học.",
 ];
-export const news = [
-  ...[60, 61, 62, 64].map((k, i) => [
-    ...links[k],
-    "/uth" + i + ".webp",
-    (i === 3 ? "14" : "16") + "/12/2026 · " + tags[i].toUpperCase(),
-    summaries[i],
-  ]),
-  links[63],
-  ...archive.news,
-];
+function dateKey(date = "") {
+  return date.split("/").reverse().join("");
+}
+export const news = [...links.slice(60, 65), ...archive.news]
+  .map(([title, url]) => {
+    const { src, date = "", alt, cover } = photos[url] || {};
+    const tag = [60, 61, 62, 64].findIndex((k) => links[k][1] === url);
+    return [
+      title,
+      url,
+      src,
+      date + (tag < 0 ? "" : " · " + tags[tag].toUpperCase()),
+      summaries[tag],
+      alt,
+      cover,
+    ];
+  })
+  .sort((a, b) =>
+    dateKey(photos[b[1]]?.date).localeCompare(dateKey(photos[a[1]]?.date)),
+  );
 export const notices = [
   ...links
     .slice(66, 73)

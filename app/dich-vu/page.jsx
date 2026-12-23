@@ -41,9 +41,10 @@ export default function Page() {
           {services.map(([label, url, Icon]) => (
             <a
               key={label}
-              className="card flex flex-col p-5 gap-2 text-title-md"
+              className="service-card card flex flex-col p-5 gap-2 text-title-md"
               href={url}
             >
+              <span className="wash" aria-hidden="true" />
               <Icon size={24} className="ink" />
               {label}
             </a>

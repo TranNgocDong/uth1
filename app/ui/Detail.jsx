@@ -1,3 +1,4 @@
+import { Brand } from "./Brand";
 import Link from "next/link";
 import { pages } from "../records";
 import { portal } from "../content";
@@ -15,26 +16,7 @@ export default function Detail({ index, children }) {
       <header className="sticky top-0 z-40 surface border-b border-light-outline-variant">
         <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-4 border-b border-light-outline-variant">
           <Link className="flex items-center gap-4" href="/hub">
-            <div className="w-10 h-10 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
-              <svg
-                aria-hidden="true"
-                className="w-6 h-6"
-                fill="none"
-                viewBox="0 0 36 36"
-              >
-                <path
-                  d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                />
-                <path
-                  d="M11 13H25M18 13V25M13 21C15.5 23.5 20.5 23.5 23 21"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="2.2"
-                />
-              </svg>
-            </div>
+            <Brand />
             <div className="flex flex-col">
               <span className="text-title-md ink">
                 UTH HUB · {titles[index]}

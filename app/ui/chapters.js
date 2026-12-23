@@ -73,19 +73,6 @@ export function createStory(root) {
         { y: 0, duration: 0.5, ease: "power3.out" },
         0.16,
       );
-    const mark = next.photo.querySelector(".story-mark");
-    if (mark)
-      next.tween.fromTo(
-        mark.querySelectorAll("path"),
-        { strokeDasharray: 1, strokeDashoffset: 1 },
-        {
-          strokeDashoffset: 0,
-          duration: 1.08,
-          stagger: 0.14,
-          ease: "power2.inOut",
-        },
-        0.1,
-      );
   }
 
   function render(progress, instant = false) {

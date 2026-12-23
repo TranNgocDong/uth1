@@ -1,29 +1,11 @@
+import { Brand } from "./Brand";
 import { Navigation, Theme } from "./Navigation";
 export function HubHeader() {
   return (
     <header className="sticky top-0 z-40 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant desktop-only">
       <div className="max-w-7xl mx-auto px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
         <div className="flex items-center gap-gutter-md">
-          <div className="w-10 h-10 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
-            <svg
-              aria-hidden="true"
-              className="w-6 h-6"
-              fill="none"
-              viewBox="0 0 36 36"
-            >
-              <path
-                d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z"
-                stroke="currentColor"
-                strokeWidth="2.2"
-              ></path>
-              <path
-                d="M11 13H25M18 13V25M13 21C15.5 23.5 20.5 23.5 23 21"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="2.2"
-              ></path>
-            </svg>
-          </div>
+          <Brand />
           <div className="flex flex-col">
             <span className="font-title text-title-md text-light-primary dark:text-dark-primary">
               UTH HUB · CỔNG THÔNG TIN
@@ -33,7 +15,7 @@ export function HubHeader() {
             </span>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-gutter-sm">
+        <div className="flex items-center gap-gutter-sm shrink-0 whitespace-nowrap">
           <a
             href="/"
             className="gap-gutter-xs px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors inline-flex items-center"
@@ -45,7 +27,10 @@ export function HubHeader() {
             >
               arrow_back
             </span>
-            <span>Quay lại UTH Experience</span>
+            <span>
+              <span className="max-[1100px]:hidden">Quay lại </span>UTH
+              Experience
+            </span>
           </a>
           <button
             aria-label="Tìm kiếm"
@@ -94,16 +79,14 @@ export function MobileHeader() {
   return (
     <header className="sticky top-0 z-40 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-gutter-sm mobile-only">
       <button
-        className="flex flex-col text-left"
+        className="flex items-center gap-2 text-left"
         data-drawer=""
         aria-label="Mở menu UTH Hub"
       >
-        <span className="font-title text-title-md text-light-primary dark:text-dark-primary">
-          UTH HUB
+        <span aria-hidden="true" className="material-symbols-outlined">
+          menu
         </span>
-        <span className="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          PORTAL · 8 NHÓM MENU
-        </span>
+        <Brand compact />
       </button>
       <div className="flex items-center gap-gutter-xs">
         <a

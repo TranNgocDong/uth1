@@ -1,14 +1,23 @@
 "use client";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { news, notices } from "../records";
 import { useSwap } from "../motion";
+if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger, useGSAP);
 function Pager({ page, set, count, label, compact }) {
   const from = Math.min(
     Math.max(0, page - (compact ? 0 : 1)),
     Math.max(0, count - (compact ? 2 : 4)),
   );
   return (
-    <div className="flex gap-1 items-center" aria-label={label}>
+    <div
+      className="news-pager flex gap-1 items-center"
+      role="group"
+      aria-label={label}
+    >
       {from > 0 && (
         <button
           className="page-number"
@@ -31,7 +40,7 @@ function Pager({ page, set, count, label, compact }) {
           {i + 1}
         </button>
       ))}
-      {!compact && from + 4 < count && (
+      {from + (compact ? 2 : 4) < count && (
         <button
           className="page-number"
           aria-label={label + " trang sau"}
@@ -58,7 +67,7 @@ function Notices({ full }) {
           Văn bản &amp; Kế hoạch
         </h2>
       )}
-      <div className="motion-box" ref={ref}>
+      <div className="motion-box" ref={ref} aria-live="polite">
         <ul
           key={page}
           className="divide-y divide-light-outline-variant text-body-md"
@@ -94,31 +103,63 @@ function Notices({ full }) {
     </aside>
   );
 }
-function Card({ entry: [label, url, img, date, summary], compact, textOnly }) {
-  if (textOnly)
-    return (
-      <a href={url} className="card flex flex-col gap-gutter-xs p-6">
-        <span className="eyebrow tabular-nums">{date}</span>
-        <h3 className="text-title-lg">{label}</h3>
-        <p className="muted text-body-md">{summary}</p>
-      </a>
-    );
+function Photo({ entry: [, , src, , , alt, cover], lead = false }) {
+  const image = useRef(null);
+  useGSAP(
+    () => {
+      if (!image.current) return;
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const el = image.current;
+        gsap.fromTo(
+          el,
+          { yPercent: -4 },
+          {
+            yPercent: 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.45,
+            },
+          },
+        );
+      });
+      return () => media.revert();
+    },
+    { dependencies: [src], revertOnUpdate: true },
+  );
+  if (!src)
+    return cover ? (
+      <span className="news-window date-cover" aria-hidden="true">
+        {cover}
+      </span>
+    ) : null;
   return (
-    <a href={url} className="card overflow-hidden flex flex-col">
-      {img && (
-        <img
-          src={img}
-          alt=""
-          loading="lazy"
-          className="w-full h-44 object-cover"
-        />
-      )}
-      <div className="p-5 flex flex-col gap-1">
-        {date && <span className="eyebrow">{date}</span>}
+    <span className={lead ? "news-window news-lead" : "news-window"}>
+      <img
+        ref={image}
+        src={src}
+        alt={alt || ""}
+        loading={lead ? "eager" : "lazy"}
+      />
+    </span>
+  );
+}
+function Card({ entry, compact }) {
+  const [label, url, , date, summary] = entry;
+  return (
+    <a href={url} className="news-card card overflow-hidden flex flex-col">
+      <Photo entry={entry} />
+      <div className="news-copy p-5 flex flex-col gap-2 flex-1">
+        <span className="eyebrow">{date}</span>
         <h3
-          className={compact ? "text-title-md line-clamp-2" : "text-title-md"}
+          className={
+            compact && summary ? "text-title-md line-clamp-2" : "text-title-md"
+          }
         >
-          {label}
+          <span>{label}</span>
         </h3>
         {summary && (
           <p
@@ -129,23 +170,35 @@ function Card({ entry: [label, url, img, date, summary], compact, textOnly }) {
             {summary}
           </p>
         )}
+        <span className="news-more text-label-sm">
+          Đọc bài <span aria-hidden="true">↗</span>
+        </span>
       </div>
     </a>
   );
 }
 export function Feeds({ full = false }) {
-  const [page, set, ref] = useSwap("feed");
+  const [page, set, ref] = useSwap("news");
   const list = full ? news.slice(1) : news;
-  const textOnly = !full && page === 1;
+  const count = Math.ceil(list.length / 2);
+  const touch = useRef(null);
+  function swipe(event) {
+    const start = touch.current;
+    touch.current = null;
+    if (!start || event.touches.length) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(60, 1.6 * Math.abs(dy))) {
+      const next = page - Math.sign(dx);
+      if (next >= 0 && next < count) set(next);
+    }
+  }
   return (
     <>
       {full && (
-        <section className="card grid lg:grid-cols-2 gap-6 p-6 items-center">
-          <img
-            src={news[0][2]}
-            className="rounded-lg w-full h-72 object-cover"
-            alt=""
-          />
+        <section className="lead-story card grid lg:grid-cols-2 gap-6 p-6 items-center">
+          <Photo entry={news[0]} lead />
           <div className="flex flex-col items-start gap-3">
             <span className="eyebrow">{news[0][3]}</span>
             <h1 className="font-display text-headline-lg">{news[0][0]}</h1>
@@ -173,36 +226,40 @@ export function Feeds({ full = false }) {
             label="Tin tức – Sự kiện"
             page={page}
             set={set}
-            count={full ? Math.ceil(list.length / 2) : 2}
+            count={count}
           />
         </div>
         <div className="grid md:grid-cols-3 gap-6">
-          <div
-            className={
-              textOnly ? "motion-box md:col-span-3" : "motion-box md:col-span-2"
-            }
-            ref={ref}
-          >
-            <div key={page} className="grid sm:grid-cols-2 gap-6">
-              {list.slice(page * 2, page * 2 + 2).map((entry) => (
-                <Card
-                  key={entry[1]}
-                  entry={entry}
-                  compact={!full}
-                  textOnly={textOnly}
-                />
-              ))}
+          <div className="md:col-span-2">
+            <div
+              className="motion-box"
+              ref={ref}
+              aria-live="polite"
+              onTouchStart={(e) => {
+                touch.current = e.touches.length === 1 ? e.touches[0] : null;
+              }}
+              onTouchCancel={() => {
+                touch.current = null;
+              }}
+              onTouchEnd={swipe}
+            >
+              <div key={page} className="grid sm:grid-cols-2 gap-6">
+                {list.slice(page * 2, page * 2 + 2).map((entry) => (
+                  <Card key={entry[1]} entry={entry} compact={!full} />
+                ))}
+              </div>
             </div>
-            {full && (
-              <a
-                className="block mt-4"
-                href="https://ut.edu.vn/tin-tuc-su-kien-1/"
-              >
-                Xem thêm
-              </a>
-            )}
+            <Link
+              className="news-all ink text-label-lg"
+              href={full ? "https://ut.edu.vn/tin-tuc-su-kien-1/" : "/tin-tuc"}
+            >
+              {full
+                ? "Tin tức trên website trường"
+                : "Tất cả tin tức và thông báo"}{" "}
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          {!textOnly && <Notices full={full} />}
+          <Notices full={full} />
         </div>
       </section>
     </>

@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { createStory } from "./chapters";
+import { animateHub, serviceHover } from "./hubMotion";
 import Lenis from "lenis";
 import { useRef } from "react";
 import { ArrowUp } from "lucide-react";
@@ -88,29 +89,20 @@ export default function Motion() {
             c.mobile ? "#m-experience" : "#uth-experience",
           );
           if (intro && c.roomy) story = createStory(intro);
-          for (const el of document.querySelectorAll(
-            "#uth-hub main section,.detail main>section,footer",
-          )) {
-            if (!el.offsetWidth) continue;
-            gsap.from(el, {
-              immediateRender: false,
-              y: small ? 10 : 22,
-              opacity: 0.55,
-              duration: small ? 0.36 : 0.64,
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-              scrollTrigger: {
-                trigger: el,
-                start: "clamp(top 93%)",
-                once: true,
-                fastScrollEnd: true,
-              },
-            });
-          }
+          const main = document.querySelector(".paper main");
+          const dispose = main && animateHub(main, small, curtain);
           return () => {
+            dispose?.();
             story?.destroy();
             story = null;
           };
+        },
+      );
+      media.add(
+        "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
+        () => {
+          const main = document.querySelector(".paper main");
+          if (main) return serviceHover(main);
         },
       );
       const scrollToEl = (el, instant = false) => {

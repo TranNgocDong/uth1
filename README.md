@@ -19,11 +19,12 @@ Mở [localhost](http://localhost:3000). Để kiểm tra bản tối ưu, dừn
 - `app/ui/chapters.js` và `app/story.css` đặt các chủ đề vào một khung ảnh toàn màn hình. Vị trí cuộn điều khiển chuyển động ảnh. Mỗi lần đổi chủ đề, GSAP hoàn tất chuyển cảnh để chữ không bị chồng khi dừng cuộn. Các mục trong menu và liên kết chia sẻ cùng dùng vị trí cuộn tương ứng. Khi bật giảm chuyển động, màn hình quá thấp hoặc thiết bị tắt JavaScript, các mục được trình bày theo thứ tự đọc.
 - `app/ui/Motion.jsx` điều phối GSAP, ScrollTrigger, liên kết theo mục và các liên kết cũ. `app/ui/Curtain.jsx` giữ hiệu ứng mở tròn khi chuyển giữa hai trang. Thời gian chuyển cảnh tham khảo UTH-Tour.mp4. Chế độ giảm chuyển động của hệ điều hành tắt các hiệu ứng này.
 - Trang giới thiệu nằm ở `/`, còn trang dịch vụ nằm ở `/hub`. Dùng `/#topic-05` để mở một chủ đề. Liên kết cũ `/#uth-hub` sẽ chuyển đến `/hub`. Các trang chi tiết gồm `/tuyen-sinh`, `/don-vi`, `/tin-tuc` và `/dich-vu`.
+- Trên UTH Hub, `app/ui/hubMotion.js` dùng ScrollTrigger và SplitText để mở tiêu đề và ảnh khi cuộn. `app/ui/useServices.js` dùng Flip để chuyển các ô dịch vụ giữa các bộ lọc. Người dùng có thể vuốt ngang trên bản tin bằng điện thoại hoặc chọn số trang. Chế độ giảm chuyển động giữ nguyên các thao tác này và tắt hiệu ứng.
 
 ## Nội dung
 
-Các liên kết ảnh trong HTML Stitch yêu cầu đăng nhập Google. Ảnh thay thế được lấy từ tư liệu UTH-Hai-Trinh.html, bộ ảnh tin tức trong dự án và [ảnh phòng mô phỏng do UTH cung cấp](https://giaoduc.net.vn/nhieu-du-an-duong-sat-day-nhanh-tien-do-csgddh-chu-trong-dao-tao-nhan-luc-duong-sat-toc-do-cao-post257965.gd). Phim giới thiệu chỉ mở khi người dùng chọn xem.
-
-`app/data.json`, `app/content.js`, `app/records.js` và `app/archive.json` chứa bản lưu tin, danh bạ, banner và liên kết của [trường](https://ut.edu.vn/). Tin tức chưa tự đồng bộ. Đối chiếu thông tin chương trình trong `app/ui/programs.json` với thông báo tuyển sinh trước khi dùng chính thức. Đăng nhập và tra cứu văn bằng mở cổng của trường. Biểu mẫu tư vấn tạo bản nháp email để người dùng tự gửi.
+- [Logo và biểu trưng](LOGOS.md) lấy từ Cổng sinh viên UTH. [Ảnh và phim giới thiệu](PHOTOS.md) có ghi chú về nguồn và các giới hạn xác minh. Phim trên YouTube chỉ tải sau khi bấm xem.
+- [Nguồn ảnh bản tin](NEWS.md) và `app/news-images.json` lưu ngày, ảnh và mô tả theo từng liên kết. Bài kỷ niệm Ngày Nhà giáo Việt Nam dùng dòng chữ 20.11 vì chưa có ảnh đã xác minh.
+- `app/data.json`, `app/content.js`, `app/records.js` và `app/archive.json` chứa bản lưu tin, danh bạ, banner và liên kết của [trường](https://ut.edu.vn/). Tin tức chưa tự đồng bộ. Đối chiếu thông tin chương trình trong `app/ui/programs.json` với thông báo tuyển sinh trước khi dùng chính thức. Đăng nhập và tra cứu văn bằng mở cổng của trường. Biểu mẫu tư vấn tạo bản nháp email để người dùng tự gửi.
 
 Bản minh họa tại [uth1.vercel.app](https://uth1.vercel.app/) tắt lập chỉ mục tìm kiếm.

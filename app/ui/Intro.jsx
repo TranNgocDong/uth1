@@ -1,3 +1,4 @@
+import { Brand } from "./Brand";
 import {
   ArrowDown,
   ArrowRight,
@@ -15,19 +16,7 @@ function BannerControls() {
         href="#exp-hero"
         aria-label="UTH · Về đầu trang giới thiệu"
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 36 36"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" />
-          <path d="M11 13H25M18 13V25M13 21C15.5 23.5 20.5 23.5 23 21" />
-        </svg>
-        UTH
+        <Brand />
       </a>
       <button
         type="button"
@@ -94,7 +83,7 @@ export function DesktopIntro() {
               className="absolute inset-0 w-full h-full object-cover opacity-55"
               decoding="async"
               fetchPriority="high"
-              src="/uth/6.webp"
+              src="/uth/7.webp"
             />
             <div className="absolute inset-0 bg-linear-to-r from-light-on-tertiary-container/95 via-light-on-tertiary-container/75 to-light-on-tertiary-container/40"></div>
           </div>
@@ -126,25 +115,7 @@ export function DesktopIntro() {
             id="topic-01"
           >
             <div className="story-photo story-extra" aria-hidden="true">
-              <img src="/uth/7.webp" alt="" loading="lazy" decoding="async" />
-              <svg
-                className="story-mark"
-                fill="none"
-                viewBox="0 0 36 36"
-                stroke="currentColor"
-                strokeWidth=".32"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path
-                  pathLength="1"
-                  d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z"
-                />
-                <path
-                  pathLength="1"
-                  d="M11 13H25M18 13V25M13 21C15.5 23.5 20.5 23.5 23 21"
-                />
-              </svg>
+              <img src="/uth/5.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="story-copy contents">
               <div className="col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
@@ -152,12 +123,12 @@ export function DesktopIntro() {
                   01 / 09 · NHẬN DIỆN THƯƠNG HIỆU UTH
                 </span>
                 <h2 className="font-headline text-display-md text-light-on-primary leading-tight">
-                  Biểu tượng lục giác &amp; Hải trình tri thức
+                  Dấu ấn UTH
                 </h2>
                 <p className="font-body text-body-lg text-light-on-primary/80">
-                  Khối lục giác UTH kết tinh sự vững chãi của công trình cầu
-                  đường, nhịp chuyển động của đường sắt và mũi tàu vươn ra biển
-                  lớn, định hình bản sắc đại học công lập trọng điểm phía Nam.
+                  Từ giảng đường đến những chuyến thực tập trên biển, sinh viên
+                  Trường Đại học Giao thông vận tải TP.HCM học cách kết nối kiến
+                  thức với công việc thực tế.
                 </p>
               </div>
               <div className="col-span-12 lg:col-span-7 grid grid-cols-2 gap-gutter-md">
@@ -187,11 +158,11 @@ export function DesktopIntro() {
           >
             <div className="story-photo col-span-12 lg:col-span-7">
               <img
-                alt="Giảng viên và sinh viên UTH trong hoạt động học thuật"
+                alt="Sinh viên UTH trong khuôn viên trường"
                 className="w-full h-80 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
-                src="/uth/5.webp"
+                src="/uth/4.webp"
               />
             </div>
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
@@ -221,14 +192,14 @@ export function DesktopIntro() {
                 1988 – 2026: Hành trình 38 năm
               </h2>
               <p className="font-body text-body-lg text-light-on-primary/80">
-                Từ Phân hiệu Đại học Hàng hải (1988) đến quyết định thành lập
-                Trường Đại học Giao thông vận tải TP.HCM (2001) và tiên phong
-                thành lập Viện Đường sắt tốc độ cao (2025).
+                Khóa đầu tiên nhập học năm 1988. Ba năm sau, Phân hiệu Đại học
+                Hàng hải ra đời. Ngày 26/4/2001, Trường Đại học Giao thông vận
+                tải TP.HCM chính thức được thành lập.
               </p>
             </div>
             <div className="story-photo col-span-12 lg:col-span-7">
               <img
-                alt="Dấu mốc lịch sử hình thành UTH từ năm 1988"
+                alt="Tư liệu về lễ khai giảng tại UTH"
                 className="w-full h-80 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
@@ -299,11 +270,11 @@ export function DesktopIntro() {
           >
             <div className="story-photo col-span-12 lg:col-span-7">
               <img
-                alt="Tàu phục vụ đào tạo hàng hải tại UTH"
+                alt="Đại diện UTH làm việc với Tổng Lãnh sự quán Hàn Quốc tại TP.HCM"
                 className="w-full h-80 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
-                src="/uth/0.webp"
+                src="/uth/uth-korea.webp"
               />
             </div>
             <div className="story-copy col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
@@ -340,11 +311,11 @@ export function DesktopIntro() {
             </div>
             <div className="story-photo col-span-12 lg:col-span-7">
               <img
-                alt="Hoạt động sinh viên năng động tại UTH"
+                alt="Sinh viên biểu diễn tại lễ khai mạc Giải bóng đá sinh viên UTH 2026"
                 className="w-full h-80 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
-                src="/uth0.webp"
+                src="/uth/uth-students.webp"
               />
             </div>
           </article>
@@ -382,7 +353,7 @@ export function DesktopIntro() {
             id="topic-09"
           >
             <div className="story-photo story-extra" aria-hidden="true">
-              <img src="/uth/6.webp" alt="" loading="lazy" decoding="async" />
+              <img src="/uth/7.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
@@ -445,7 +416,7 @@ export function MobileIntro() {
               className="absolute inset-0 w-full h-full object-cover opacity-55"
               decoding="async"
               fetchPriority="high"
-              src="/uth/6.webp"
+              src="/uth/7.webp"
             />
             <div className="absolute inset-0 bg-linear-to-t from-light-on-tertiary-container via-light-on-tertiary-container/70 to-transparent"></div>
           </div>
@@ -470,18 +441,18 @@ export function MobileIntro() {
         <div className="px-4 py-10 flex flex-col gap-10">
           <article className="flex flex-col gap-gutter-xs" id="m-topic-01">
             <div className="story-photo story-extra" aria-hidden="true">
-              <img src="/uth/7.webp" alt="" loading="lazy" decoding="async" />
+              <img src="/uth/5.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
                 01 / 09 · NHẬN DIỆN THƯƠNG HIỆU
               </span>
               <h2 className="font-headline text-headline-lg-mobile">
-                Biểu tượng lục giác &amp; Hải trình tri thức
+                Dấu ấn UTH
               </h2>
               <p className="font-body text-body-md text-light-on-primary/80">
-                Bản sắc đại học công lập trọng điểm về giao thông vận tải, hàng
-                hải và logistics.
+                Trường Đại học Giao thông vận tải TP.HCM đào tạo nhân lực cho
+                các ngành giao thông vận tải, hàng hải và logistics.
               </p>
             </div>
           </article>
@@ -492,7 +463,7 @@ export function MobileIntro() {
                 className="w-full h-44 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
-                src="/uth/5.webp"
+                src="/uth/4.webp"
               />
             </div>
             <div className="story-copy contents">
@@ -511,7 +482,7 @@ export function MobileIntro() {
           <article className="flex flex-col gap-gutter-sm" id="m-topic-03">
             <div className="story-photo contents">
               <img
-                alt="Lịch sử UTH 1988"
+                alt="Tư liệu về lễ khai giảng tại UTH"
                 className="w-full h-44 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
@@ -526,8 +497,9 @@ export function MobileIntro() {
                 Hành trình 38 năm phát triển
               </h2>
               <p className="font-body text-body-md text-light-on-primary/80">
-                Từ Phân hiệu Hàng hải (1988) đến ĐH GTVT TP.HCM (2001) và Viện
-                Đường sắt tốc độ cao (2025).
+                Khóa đầu tiên nhập học năm 1988. Phân hiệu Đại học Hàng hải ra
+                đời năm 1991, tiền thân của Trường Đại học Giao thông vận tải
+                TP.HCM ngày nay.
               </p>
             </div>
           </article>
@@ -561,7 +533,7 @@ export function MobileIntro() {
                 className="w-full h-44 object-cover rounded-xl border border-light-on-primary/20"
                 decoding="async"
                 loading="lazy"
-                src="/uth0.webp"
+                src="/uth/uth-students.webp"
               />
             </div>
             <div className="story-copy contents">
@@ -581,7 +553,7 @@ export function MobileIntro() {
             id="m-topic-09"
           >
             <div className="story-photo story-extra" aria-hidden="true">
-              <img src="/uth/6.webp" alt="" loading="lazy" decoding="async" />
+              <img src="/uth/7.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div className="story-copy contents">
               <span className="font-mono text-mono-md text-accent">
