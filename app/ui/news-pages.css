@@ -20,7 +20,7 @@
   align-items: start;
   gap: clamp(28px, 4vw, 70px);
   padding-top: clamp(20px, 2.5vw, 40px);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule-strong);
 }
 .press-spread .press-main,
 .press-spread .press-secondary {
@@ -51,8 +51,8 @@
   left: 0;
   z-index: 1;
   display: block;
-  color: #fff;
-  background: #c52138;
+  color: var(--on);
+  background: var(--brand);
   clip-path: polygon(
     0 0,
     100% 0,
@@ -144,8 +144,8 @@
   place-items: center;
   background:
     radial-gradient(#b6c6c854 0.8px, transparent 1px) 0 0/8px 8px,
-    #142226;
-  color: #fff;
+    var(--low);
+  color: var(--signal);
   font:
     700 clamp(28px, 3.2vw, 48px)/1 var(--display, "Chakra Petch"),
     var(--font-body);
@@ -171,7 +171,7 @@
 /* Flat tool strip and dated ledger shared by both archives. */
 .paper .press-archive {
   gap: 0;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule-strong);
   padding-top: clamp(20px, 2.5vw, 40px);
 }
 .press-query {
@@ -240,7 +240,7 @@
   text-underline-offset: 4px;
 }
 .press-rows {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule-strong);
 }
 .press-rows > p {
   padding-block: 24px;

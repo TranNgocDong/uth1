@@ -1,16 +1,8 @@
 /* The portal uses the same type, clipped controls and registration grid as /hub. */
 .paper.detail {
-  --paper: #f3f3ef;
-  --ink: #141b1e;
-  --brand: #112a30;
-  --accent-ink: #006660;
-  --on: #fff;
-  --low: #e6ebe8;
-  --line: #14273038;
-  --signal: #c92338;
-  --gold: var(--signal);
-  --base: var(--paper);
-  --text: var(--ink);
+  --accent-ink: var(--signal);
+  --color-light-primary: var(--brand);
+  --color-dark-primary: var(--brand);
   --edge: clamp(42px, 3.45vw, 62px);
   --cut: polygon(
     0 0,
@@ -27,16 +19,6 @@
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-}
-.dark .paper.detail {
-  --paper: #0e2025;
-  --ink: #f1f1eb;
-  --low: #162b30;
-  --line: #f1f1eb40;
-  --signal: #ff6879;
-  --brand: #a9dfda;
-  --on: #0e2025;
-  --accent-ink: #96e2d9;
 }
 .paper.detail :focus-visible {
   outline: 2px solid var(--signal);
@@ -122,14 +104,17 @@
 }
 .detail .gate-menu nav a:hover,
 .detail .gate-menu [aria-current="page"] {
-  color: #ff7d87;
+  color: var(--signal);
   background: none;
+}
+.detail .gate-menu [aria-current="page"] {
+  border-color: currentColor;
 }
 .detail .gate-menu header .uth-logo {
   border-radius: 0;
 }
 .menu-catalog {
-  border-block: 1px solid #fff4;
+  border-block: 1px solid var(--line);
   padding: 4px 0;
 }
 .menu-catalog summary {
@@ -151,7 +136,7 @@
 .menu-catalog a {
   font-size: 14px;
   padding: 8px 12px;
-  color: #ccdcdf;
+  color: var(--muted);
 }
 .menu-catalog a svg {
   flex: none;
@@ -159,13 +144,18 @@
 .menu-catalog summary:hover,
 .menu-catalog[open] > summary,
 .menu-catalog details[open] > summary {
-  color: #ff7d87;
+  color: var(--signal);
 }
 .menu-catalog[open] > summary svg,
 .menu-catalog details[open] > summary svg {
   rotate: 45deg;
 }
 
+.paper.detail .portal-main h2,
+.portal-actions > :not(.primary) svg,
+.portal-head :is(a, button) svg {
+  color: var(--signal);
+}
 .paper.detail .font-headline,
 .detail .portal-main .font-display {
   font: 700 clamp(26px, 2.4vw, 44px)/1.18 var(--display);
@@ -179,8 +169,8 @@
   color: var(--muted);
 }
 .paper.detail .primary {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--brand);
+  color: var(--on);
   clip-path: var(--cut);
   border-radius: 0;
   border: 0;
@@ -195,8 +185,8 @@
 }
 .paper.detail .primary:focus-visible,
 .paper.detail .primary:hover {
-  background: #bc2035;
-  color: white;
+  background: var(--brand-hover);
+  color: var(--on);
 }
 .paper.detail .primary:focus-visible {
   text-decoration: underline;
@@ -213,19 +203,19 @@
 }
 .paper.detail .field:focus {
   outline: 0;
-  border-color: var(--ink);
-  box-shadow: inset 0 -1px var(--ink);
+  border-color: var(--brand);
+  box-shadow: inset 0 -1px var(--brand);
 }
 .paper.detail .chip {
   border-radius: 0;
   padding: 9px 15px;
 }
 .paper.detail .chip[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--brand);
+  color: var(--on);
 }
 .paper.detail .chip:hover:not([aria-pressed="true"]) {
-  border-color: var(--ink);
+  border-color: var(--brand);
 }
 
 /* One opening composition, regardless of whether it carries a scene or a news photo. */
@@ -236,7 +226,7 @@
   gap: 4%;
   min-height: clamp(390px, 35vw, 580px);
   padding-block: clamp(32px, 3.8vw, 65px);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
   position: relative;
 }
 .portal-hero::after {
@@ -247,8 +237,10 @@
   width: 10px;
   height: 10px;
   background:
-    linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat,
-    linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+    linear-gradient(var(--rule-strong), var(--rule-strong)) center / 1px 100%
+      no-repeat,
+    linear-gradient(var(--rule-strong), var(--rule-strong)) center / 100% 1px
+      no-repeat;
 }
 .portal-intro {
   min-width: 0;
@@ -262,6 +254,7 @@
   color: var(--signal);
 }
 .portal-intro h1 {
+  color: var(--title);
   font: 700 clamp(50px, 5.55vw, 96px)/1.035 var(--display);
   letter-spacing: -0.05em;
   text-transform: uppercase;
@@ -273,7 +266,7 @@
 .portal-intro h1::after {
   content: "";
   display: inline-block;
-  background: var(--signal);
+  background: var(--mark);
   width: 0.13em;
   height: 0.13em;
   margin-left: 0.055em;
@@ -326,7 +319,7 @@
   inset: -7% -3%;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(circle, var(--muted) 0.7px, transparent 0.95px) 0
+  background: radial-gradient(circle, var(--title) 0.7px, transparent 0.95px) 0
     0/11px 11px;
   opacity: 0.23;
   mask-image: radial-gradient(ellipse, #000 30%, transparent 75%);
@@ -367,7 +360,7 @@
   transform: none;
   height: 32px;
   margin-top: clamp(6px, 1.2vw, 20px);
-  box-shadow: 0 5px 12px #0d222519;
+  box-shadow: 0 4px 12px #0664690d;
   border-radius: 2px;
 }
 .portal-object .gate-compass .gate-ruler {
@@ -375,10 +368,6 @@
 }
 .portal-object .gate-compass button:focus-visible {
   outline-offset: -2px;
-}
-.dark .portal-object .gate-compass {
-  background: #071216;
-  border: 1px solid #ffffff24;
 }
 .portal-compact {
   grid-template-columns: 1.18fr 1fr;
@@ -508,7 +497,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding-block: 12px 15px;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
   margin: 0;
 }
 .portal-next a,
@@ -538,10 +527,10 @@
   font-size: 15px;
 }
 
-/* The dark footer keeps the short index within reach on long documents. */
+/* Short index and contact information */
 .detail #hub-footer {
-  background: #121d20;
-  color: #f5f6f2;
+  background: var(--low);
+  color: var(--ink);
 }
 .portal-bottom {
   padding: clamp(28px, 3.3vw, 60px) 0 24px;
@@ -557,7 +546,12 @@
 }
 .portal-end {
   padding-bottom: 28px;
-  border-bottom: 1px solid #ffffff38;
+  border-bottom: 1px solid var(--line);
+}
+.portal-end a:first-child,
+.portal-cols h2,
+.portal-cols nav svg {
+  color: var(--brand);
 }
 .portal-end a:first-child {
   font: 700 clamp(23px, 2.2vw, 39px)/1.15 var(--display);
@@ -581,22 +575,24 @@
   margin-bottom: 12px;
 }
 .portal-cols section a {
-  color: #c9d1d2;
+  color: var(--muted);
 }
 .detail .portal-cols nav {
   padding: 0;
 }
 .portal-cols nav a {
   padding: 7px 0;
-  border-bottom: 1px solid #ffffff24;
+  border-bottom: 1px solid var(--line);
 }
 .portal-footer a:is(:hover, :focus-visible) {
-  color: #ff8587 !important;
+  color: var(--brand-hover) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   background: none !important;
 }
 .portal-address {
   padding-block: 14px;
-  border-block: 1px solid #ffffff38;
+  border-block: 1px solid var(--line);
 }
 .portal-address summary {
   cursor: pointer;
@@ -606,14 +602,14 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 24px;
   margin: 16px 0;
-  color: #d5dfe0;
+  color: var(--muted);
 }
 .portal-base {
   justify-content: flex-start;
   flex-wrap: wrap;
   gap: 14px 22px;
   margin-top: 24px;
-  color: #c6d2d4;
+  color: var(--muted);
   font-size: 13px;
 }
 .portal-base span {
@@ -625,16 +621,14 @@ body:has(.detail) .return-top {
     --portal-cut,
     polygon(0 0, 100% 0, 100% 75%, 75% 100%, 0 100%)
   );
-  background: #172327;
-  color: #fff;
+  background: var(--brand);
+  color: var(--on);
   box-shadow: none;
 }
 body:has(.detail) .return-top:hover {
-  background: #c92338;
+  background: var(--brand-hover);
 }
 body:has(.detail) .overlay:is(.search, .consult) {
-  background: #f3f3ef;
-  color: #141b1e;
   border-radius: 0;
   clip-path: polygon(
     0 0,
@@ -644,10 +638,6 @@ body:has(.detail) .overlay:is(.search, .consult) {
     0 100%
   );
 }
-.dark body:has(.detail) .overlay:is(.search, .consult) {
-  background: #132328;
-  color: #f3f3ef;
-}
 body:has(.detail)
   .overlay
   :is(.field, .primary, .choices a, .results a, .circle) {
@@ -655,9 +645,6 @@ body:has(.detail)
 }
 body:has(.detail) .overlay h3 {
   font: 700 22px var(--display, "Chakra Petch", sans-serif);
-}
-#hub-transition-curtain[data-section] {
-  background: #131e22;
 }
 #hub-transition-curtain[data-section] #curtain-title {
   font:
@@ -676,7 +663,7 @@ body:has(.detail) .overlay h3 {
   gap: clamp(28px, 4vw, 64px);
 }
 .student-index .student-group h2 {
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
   padding-bottom: 20px;
   margin: 0;
 }
@@ -752,17 +739,17 @@ body:has(.detail) .overlay h3 {
   font-size: 16px;
 }
 .detail #hub-services .service-filters .chip[aria-pressed="true"] {
-  color: var(--paper);
+  color: var(--on);
   border: 0;
 }
 .detail #hub-services .filter-ink {
-  background: var(--ink);
+  background: var(--brand);
   border-radius: 0;
   clip-path: var(--cut);
 }
 .portal-app {
-  background: #162225;
-  color: #fff;
+  background: var(--low);
+  color: var(--ink);
   display: flex;
   align-items: center;
   gap: 18px;
@@ -782,7 +769,7 @@ body:has(.detail) .overlay h3 {
 .portal-app p {
   font-size: 13px;
   line-height: 1.6;
-  color: #d5dede;
+  color: var(--muted);
   font-weight: 400;
   margin-top: 6px;
 }
@@ -790,13 +777,13 @@ body:has(.detail) .overlay h3 {
   display: inline;
 }
 .portal-app:hover {
-  background: #005f5c;
+  background: var(--tint);
 }
 .service-list {
   position: relative;
   overflow: clip;
   overflow-anchor: none;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule-strong);
 }
 .detail #hub-services .service-card {
   display: grid;
@@ -814,7 +801,7 @@ body:has(.detail) .overlay h3 {
 }
 .detail #hub-services .service-card .material-symbols-outlined {
   font-size: 28px;
-  color: var(--ink);
+  color: var(--brand);
   font-variation-settings: "wght" 320;
 }
 .detail #hub-services .service-card h3 {
@@ -828,7 +815,7 @@ body:has(.detail) .overlay h3 {
 }
 .service-list .service-icons {
   margin: 0;
-  color: var(--ink);
+  color: var(--brand);
 }
 .service-list .service-card .wash {
   background: var(--panel);
@@ -837,7 +824,7 @@ body:has(.detail) .overlay h3 {
   color: var(--signal);
 }
 .service-faq {
-  border-block: 1px solid var(--ink);
+  border-block: 1px solid var(--rule-strong);
 }
 .service-faq .guide[open] summary {
   color: var(--signal);
@@ -1174,7 +1161,7 @@ body:has(.detail) .overlay h3 {
 .portal-slides {
   margin-top: 24px;
   clip-path: var(--cut);
-  background: #121d20;
+  background: var(--low);
 }
 .portal-slides button {
   border-radius: 0;
@@ -1193,8 +1180,8 @@ body:has(.detail) .overlay h3 {
   color: var(--ink);
 }
 .detail .partners .pager:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--brand);
+  color: var(--on);
 }
 .detail .partners .panel:hover {
   translate: none;

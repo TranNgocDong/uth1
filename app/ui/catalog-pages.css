@@ -79,6 +79,10 @@
   position: relative;
   display: block;
 }
+.index-search svg,
+.index-arrow {
+  color: var(--brand);
+}
 .index-search svg {
   position: absolute;
   left: 15px;
@@ -97,7 +101,7 @@
 }
 .paper.detail .index-search .field {
   padding-left: 44px;
-  border-color: var(--ink);
+  border-color: var(--rule-strong);
 }
 .index-groups,
 .index-resources {
@@ -129,7 +133,7 @@
 .index-tally {
   justify-content: space-between;
   gap: 8px;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--rule-strong);
   padding-bottom: 12px;
 }
 .index-tally span,

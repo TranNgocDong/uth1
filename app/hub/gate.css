@@ -1,9 +1,67 @@
+/* The portal and its dialogs share the UTH logo hues. Keep the intro independent. */
+body:has(#uth-hub) {
+  --paper: #f8fcfb;
+  --panel: #fff;
+  --low: #e4f5f3;
+  --tint: #d1eeeb;
+  --ink: #204348;
+  --muted: #4b686b;
+  --line: #bad9d7;
+  --rule-strong: #609493;
+  --title: #008689;
+  --mark: #ed1b24;
+  --brand: #007a7d;
+  --brand-hover: #006569;
+  --on: #fff;
+  --signal: #007478;
+  --gold: var(--signal);
+  background: var(--paper);
+  color: var(--ink);
+}
+.dark body:has(#uth-hub) {
+  --paper: #12363b;
+  --panel: #1a4247;
+  --low: #204d51;
+  --tint: #285c60;
+  --ink: #eefaf9;
+  --muted: #c2dddc;
+  --line: #416e71;
+  --rule-strong: #659699;
+  --title: #6de1da;
+  --mark: #ff727b;
+  --brand: #77ded6;
+  --brand-hover: #aaeee8;
+  --on: #10393d;
+  --signal: #86e2db;
+}
+body:has(#uth-hub) :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+body:has(#uth-hub) :is(.field, .press-query label, .press-query select) {
+  border-color: var(--rule-strong);
+}
+body:has(#uth-hub) .field:focus {
+  border-color: var(--brand);
+}
+body:has(#uth-hub) :focus-visible {
+  outline-color: var(--brand);
+}
+body:has(#uth-hub) .overlay:is(.search, .consult)::backdrop,
+.gate-menu::backdrop {
+  background: #0b4a505e;
+  backdrop-filter: blur(5px);
+}
+body:has(#uth-hub) .overlay:is(.search, .consult) h3 {
+  color: var(--signal);
+}
+body:has(#uth-hub) #hub-transition-curtain[data-section] {
+  background: var(--low);
+}
+body:has(#uth-hub) #hub-transition-curtain[data-section] #curtain-title {
+  color: var(--signal);
+}
 .gate {
-  --base: #f3f3ef;
-  --text: #141b1e;
-  --quiet: #445256;
-  --signal: #ce2539;
-  --divider: #152e3540;
   --gutter: clamp(28px, 4vw, 90px);
   --edge: clamp(42px, 3.45vw, 62px);
   --dock: clamp(78px, 11svh, 136px);
@@ -16,8 +74,8 @@
   );
   position: relative;
   isolation: isolate;
-  background: var(--base);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
   width: 100%;
   height: 100dvh;
   min-height: 590px;
@@ -25,16 +83,9 @@
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
-.dark .gate {
-  --base: #0e2025;
-  --text: #f1f1eb;
-  --divider: #f3f5ea42;
-  --quiet: #c6d4d6;
-  --signal: #fa4d5e;
-}
 .gate ::selection {
-  background: var(--text);
-  color: var(--base);
+  background: var(--brand);
+  color: var(--on);
 }
 .gate :focus-visible {
   outline-color: var(--signal);
@@ -72,7 +123,7 @@
   gap: 10px;
 }
 .gate-back {
-  color: var(--quiet);
+  color: var(--muted);
   font-size: 14px;
   font-weight: 500;
   padding-block: 9px;
@@ -96,21 +147,21 @@
   width: var(--edge);
   padding: 22px 0 clamp(30px, 4vh, 60px);
   gap: 17px;
-  background: var(--text);
-  color: var(--base);
+  background: var(--low);
+  color: var(--signal);
   clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%);
 }
 .gate-flags svg {
   transform: rotate(180deg);
 }
 .gate-flags a {
-  background: #cf2539;
-  color: #fff;
+  background: var(--brand);
+  color: var(--on);
 }
 .gate-flags > *:hover,
 .gate-flags > *:focus-visible {
-  background: #006563;
-  color: white;
+  background: var(--brand-hover);
+  color: var(--on);
 }
 
 .gate-intro {
@@ -125,6 +176,7 @@
   pointer-events: auto;
 }
 .gate-heading {
+  color: var(--title);
   font-family: "Chakra Petch", var(--font-body);
   font-weight: 700;
   line-height: 1.04;
@@ -142,7 +194,7 @@
   display: inline-block;
   width: 0.122em;
   height: 0.122em;
-  background: var(--signal);
+  background: var(--mark);
   margin-left: 0.05em;
 }
 .gate-search,
@@ -151,8 +203,8 @@
   font-size: clamp(14px, 1vw, 18px);
 }
 .gate-search {
-  background: var(--text);
-  color: var(--base);
+  background: var(--brand);
+  color: var(--on);
   font-weight: 500;
   clip-path: var(--cut);
   padding: 0 clamp(16px, 1.28vw, 26px);
@@ -168,8 +220,8 @@
 }
 .gate-search:hover,
 .gate-search:focus-visible {
-  background: #006662;
-  color: white;
+  background: var(--brand-hover);
+  color: var(--on);
 }
 .gate-quick {
   margin-top: clamp(15px, 2.7svh, 36px);
@@ -177,8 +229,13 @@
 }
 .gate-quick a {
   justify-content: space-between;
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 1px solid var(--line);
   min-height: clamp(42px, 5.55svh, 60px);
+}
+.gate-quick svg,
+.gate-sections svg,
+.gate-menu nav svg {
+  color: var(--brand);
 }
 .gate-quick svg {
   width: 16px;
@@ -211,7 +268,7 @@
   inset: 0 -4% 0 -10%;
   background-image: radial-gradient(
     circle,
-    var(--quiet) 0.7px,
+    var(--title) 0.7px,
     transparent 0.95px
   );
   background-size: 12px 12px;
@@ -256,13 +313,12 @@
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  background: #161d20;
-  color: white;
+  background: var(--low);
+  color: var(--signal);
+  border: 1px solid var(--line);
   height: clamp(34px, 2.6vw, 46px);
   border-radius: 3px;
-  box-shadow:
-    0 4px 8px #04151f17,
-    0 12px 28px #04151f1a;
+  box-shadow: 0 4px 12px #0664690d;
 }
 .gate-compass button {
   display: grid;
@@ -271,7 +327,7 @@
   aspect-ratio: 1;
 }
 .gate-compass button:hover {
-  background: #384347;
+  background: var(--tint);
 }
 .gate-compass .gate-ruler {
   position: relative;
@@ -285,7 +341,7 @@
   height: 28%;
   background: repeating-linear-gradient(
       90deg,
-      #abb2b9a8 0 1px,
+      var(--rule-strong) 0 1px,
       transparent 1px 10px
     )
     var(--heading, 0) 0/200% 100%;
@@ -297,14 +353,14 @@
   width: 2px;
   height: 46%;
   top: 27%;
-  background: #ff3449;
-  box-shadow: 0 0 0 2px #161d20;
+  background: var(--mark);
+  box-shadow: 0 0 0 2px var(--low);
 }
 .gate-hint {
   font: 500 clamp(11px, 0.84vw, 16px) var(--font-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--quiet);
+  color: var(--muted);
   position: absolute;
   bottom: 5%;
   right: calc(var(--gutter) - 2vw);
@@ -316,7 +372,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--divider);
+  border-top: 1px solid var(--line);
   height: var(--dock);
 }
 .gate-sections a {
@@ -355,15 +411,11 @@
   width: min(580px, 100%);
   height: 100dvh;
   overscroll-behavior: contain;
-  background: #121d20;
-  color: #f5f6f2;
+  background: var(--paper);
+  color: var(--ink);
 }
 .gate-menu[open] {
   animation: gate-open 0.45s cubic-bezier(0.2, 0.7, 0.23, 1) both;
-}
-.gate-menu::backdrop {
-  background: #06171980;
-  backdrop-filter: blur(5px);
 }
 @keyframes gate-open {
   from {
@@ -393,7 +445,7 @@
   padding: 12px 0;
 }
 .gate-menu nav a {
-  border-bottom: 1px solid #ffffff34;
+  border-bottom: 1px solid var(--line);
   padding: clamp(8px, 1.3svh, 14px) 0;
   font-size: clamp(19px, 3svh, 28px);
   letter-spacing: -0.03em;
@@ -411,7 +463,7 @@
   letter-spacing: 0;
 }
 .gate-menu :is(button, a):is(:hover, :focus-visible) {
-  color: #ff8587;
+  color: var(--signal);
 }
 .gate-menu a:hover svg {
   transform: translateX(4px);
@@ -420,17 +472,18 @@
   margin-top: auto;
 }
 .gate-menu footer button {
-  color: #142226;
-  background: white;
+  color: var(--signal);
+  background: var(--low);
 }
 .gate-menu footer a:first-child {
-  background: #c42439;
+  background: var(--brand);
   padding: 12px 18px;
   clip-path: var(--cut);
-  color: white;
+  color: var(--on);
 }
-.gate-menu footer a:first-child:hover {
-  background: #00716d;
+.gate-menu footer a:first-child:is(:hover, :focus-visible) {
+  color: var(--on);
+  background: var(--brand-hover);
 }
 @media (max-width: 1023px) {
   .gate {
@@ -555,7 +608,7 @@
   .gate-sections a {
     font-size: clamp(12px, 3.3vw, 18px);
     justify-content: space-between;
-    border-bottom: 1px solid var(--divider);
+    border-bottom: 1px solid var(--line);
   }
   .gate-sections a:nth-last-child(-n + 2) {
     border: 0;
@@ -655,7 +708,7 @@
   .gate-quick a {
     min-height: 31px;
     font-size: 12px;
-    border-bottom: 1px solid var(--divider);
+    border-bottom: 1px solid var(--line);
   }
   .gate-stage {
     position: absolute;
@@ -708,10 +761,11 @@
     display: grid;
     grid-template-columns: 46px minmax(0, 1fr) 46px;
     width: min(320px, 44vw);
-    background: #161d20;
-    color: white;
+    background: var(--low);
+    color: var(--signal);
+    border: 1px solid var(--line);
     border-radius: 3px;
-    box-shadow: 0 4px 10px #04151f14;
+    box-shadow: 0 4px 10px #0664690d;
     font-size: 14px;
     font-weight: 500;
   }
@@ -733,20 +787,20 @@
     position: absolute;
     content: "";
     inset: 26% 0;
-    border-inline: 1px solid #ffffff40;
+    border-inline: 1px solid var(--rule-strong);
   }
   .gate-gallery a svg {
-    color: #ff6974;
+    color: var(--signal);
     flex-shrink: 0;
   }
   .gate-gallery :is(a, button):active {
-    background: #006563;
+    background: var(--tint);
   }
   .gate-gesture {
     position: absolute;
     width: 100%;
     text-align: center;
-    color: var(--quiet);
+    color: var(--muted);
     top: calc(100% + 9px);
     font: 500 11px/1.25 var(--font-mono);
     pointer-events: none;
